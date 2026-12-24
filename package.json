@@ -1,5 +1,5 @@
 {
-  "name": "quantstudio",
+  "name": "otsumet",
   "version": "0.1.0",
   "private": true,
   "description": "Quantify western blots, immunofluorescence and confocal stacks with ImageJ-equivalent math, in a guided desktop app for macOS and Windows.",
@@ -20,10 +20,10 @@
     "audit:licenses": "node scripts/audit-licenses.mjs",
     "test:scripts": "node --test scripts/*.test.mjs"
   },
-  "homepage": "https://example.com",
+  "homepage": "https://otsumet.com",
   "author": "Erdem Bayraktar",
   "repository": {
-    "url": "git+https://github.com/your-org/quantstudio.git"
+    "url": "git+https://github.com/microbiorna/otsumet.git"
   },
   "devDependencies": {
     "json-schema-to-typescript": "^16.0.0",

@@ -3,7 +3,7 @@ ifeq ($(OS),Windows_NT)
 PY := .venv/Scripts/python.exe
 endif
 
-.PHONY: setup dev web app test engine-test ui-test e2e types demo-data fiji-reference site-data build-sidecar rebrand
+.PHONY: setup dev web package-web app test engine-test ui-test e2e types demo-data fiji-reference site-data build-sidecar rebrand
 
 setup:            ## .venv and npm packages
 	python3 -m venv .venv
@@ -17,6 +17,9 @@ dev:              ## engine + interface in the browser
 
 web:              ## website on port 3417
 	npm run dev -w apps/web
+
+package-web:      ## website as a zip for cPanel: dist/<slug>-web-cpanel.zip
+	node scripts/package-web-cpanel.mjs
 
 app: build-sidecar ## native installer for this computer (needs Rust)
 	cd apps/desktop && npx tauri build

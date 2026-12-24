@@ -6,8 +6,9 @@ import { afterEach, beforeEach, test } from "node:test";
 import { patchToml, replaceBrand, run, slugify } from "./rebrand.mjs";
 
 const BRAND = {
-  name: "OldName", slug: "oldname", tagline: "t", description: "d", domain: "old.example", email: "hi@old.example",
-  githubUrl: "https://github.com/o/oldname", bundleIdentifier: "com.old.app", copyrightHolder: "Ada", copyrightYear: "2026", version: "0.1.0",
+  name: "OldName", slug: "oldname", tagline: "t", description: "d", domain: "old.example", url: "https://old.example",
+  supportEmail: "hi@old.example", licensingEmail: "sales@old.example", repoUrl: "https://github.com/o/oldname",
+  releasesBaseUrl: "https://github.com/o/oldname/releases/latest/download", bundleId: "com.old.app", copyrightHolder: "Ada", copyrightYear: "2026", version: "0.1.0",
 };
 let root;
 const read = (p) => readFileSync(join(root, p), "utf8");
@@ -31,7 +32,9 @@ test("one command renames manifests, prose and config, then passes --check", () 
   assert.equal(tauri.productName, "Lumetry Pro");
   assert.deepEqual(tauri.app.windows[0], { title: "Lumetry Pro", width: 9 });
   assert.match(read("README.md"), /^# Lumetry Pro\n/);
-  assert.equal(JSON.parse(read("brand.config.json")).domain, "lumetry.app");
+  const config = JSON.parse(read("brand.config.json"));
+  assert.equal(config.domain, "lumetry.app");
+  assert.equal(config.url, "https://lumetry.app");
   assert.equal(run(root, ["--check"], () => {}), 0);
 });
 
@@ -44,6 +47,13 @@ test("--check fails on drift and on brand names hardcoded in source", () => {
   assert.ok(lines.includes("hardcoded brand name: apps/desktop/src/a.tsx:1"));
 });
 
+test("a new repository moves the download address with it", () => {
+  run(root, ["--repo", "https://github.com/new/place"], () => {});
+  assert.equal(JSON.parse(read("brand.config.json")).releasesBaseUrl, "https://github.com/new/place/releases/latest/download");
+  assert.match(read("README.md"), /https:\/\/github\.com\/new\/place hi@old\.example/);
+  assert.throws(() => run(root, ["--releases", "http://cdn.example/"], () => {}), /https/);
+});
+
 test("--dry-run writes nothing", () => {
   const before = read("package.json");
   run(root, ["--name", "Zed", "--dry-run"], () => {});
@@ -51,6 +61,7 @@ test("--dry-run writes nothing", () => {
 });
 
 test("replacement is single-pass, so a new value containing an old one is not rewritten", () => {
+  assert.equal(replaceBrand("a@x", { supportEmail: "a@x", licensingEmail: "a@x" }, { supportEmail: "s@y", licensingEmail: "l@y" }), "s@y");
   assert.equal(replaceBrand("A old", { name: "A", slug: "old" }, { name: "old A", slug: "x" }), "old A x");
 });
 

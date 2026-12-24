@@ -1,8 +1,8 @@
-# QuantStudio Commercial License
+# Otsumet Commercial License
 
 Copyright © 2026 Erdem Bayraktar. All rights reserved.
 
-QuantStudio is dual-licensed. You may use it under **either**:
+Otsumet is dual-licensed. You may use it under **either**:
 
 1. the **GNU Affero General Public License v3.0** ([LICENSE](LICENSE)), at no cost; or
 2. this **Commercial License**, granted by the copyright holder for a fee.
@@ -28,7 +28,7 @@ Results you produce (measurements, figures, reports, protocols) belong to you un
 
 - **"Licensor"** means Erdem Bayraktar.
 - **"Licensee"** means the person or legal entity named in the Order.
-- **"Software"** means QuantStudio in source and binary form, including the desktop application, the analysis engine, and their documentation, in the versions covered by the Order.
+- **"Software"** means Otsumet in source and binary form, including the desktop application, the analysis engine, and their documentation, in the versions covered by the Order.
 - **"Order"** means a quote, invoice, checkout record or signed agreement that names the edition, the number of seats or sites, the term, and the fee.
 - **"Seat"** means one named individual who may use the Software on the devices they control.
 
@@ -90,4 +90,4 @@ An Order signed by both parties prevails over this document. If a provision is u
 ---
 
 **This document describes the terms on offer. A commercial license takes effect only through an Order.**
-To request a quote or an invoice, write to hello@example.com or visit https://example.com/pricing.
+To request a quote or an invoice, write to licensing@otsumet.com or visit https://otsumet.com/pricing.

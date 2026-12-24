@@ -25,9 +25,12 @@ const FLAGS = {
   tagline: "tagline",
   description: "description",
   domain: "domain",
-  email: "email",
-  github: "githubUrl",
-  identifier: "bundleIdentifier",
+  url: "url",
+  "support-email": "supportEmail",
+  "licensing-email": "licensingEmail",
+  repo: "repoUrl",
+  releases: "releasesBaseUrl",
+  "bundle-id": "bundleId",
   holder: "copyrightHolder",
   year: "copyrightYear",
   version: "version",
@@ -39,7 +42,7 @@ const REQUIRED = Object.values(FLAGS);
 const PROSE = ["README.md", "COMMERCIAL-LICENSE.md", "CONTRIBUTING.md", "CLAUDE.md"];
 
 /** Values safe to search and replace in prose, longest match first. */
-const PROSE_KEYS = ["githubUrl", "bundleIdentifier", "email", "domain", "name", "slug", "copyrightHolder"];
+const PROSE_KEYS = ["releasesBaseUrl", "repoUrl", "bundleId", "supportEmail", "licensingEmail", "url", "domain", "name", "slug", "copyrightHolder"];
 
 /** Source trees that must never contain a hardcoded brand name. */
 const SCAN_ROOTS = ["apps/desktop/src", "apps/desktop/src-tauri/src", "apps/web/app", "apps/web/components", "apps/web/lib", "services/engine/engine", "packages/shared-types/src"];
@@ -66,9 +69,10 @@ export function parseArgs(argv) {
 export function validate(brand) {
   for (const key of REQUIRED) if (typeof brand[key] !== "string" || !brand[key].trim()) throw new Error(`brand.config.json: "${key}" is missing`);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(brand.slug)) throw new Error(`slug "${brand.slug}" must be lowercase kebab-case`);
-  if (!/^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(brand.bundleIdentifier)) throw new Error(`bundleIdentifier "${brand.bundleIdentifier}" must be reverse-DNS`);
+  if (!/^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(brand.bundleId)) throw new Error(`bundleId "${brand.bundleId}" must be reverse-DNS`);
   if (!/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(brand.version)) throw new Error(`version "${brand.version}" must be semver`);
-  if (!/^[^@\s]+@[^@\s]+$/.test(brand.email)) throw new Error(`email "${brand.email}" is not an address`);
+  for (const key of ["supportEmail", "licensingEmail"]) if (!/^[^@\s]+@[^@\s]+$/.test(brand[key])) throw new Error(`${key} "${brand[key]}" is not an address`);
+  for (const key of ["url", "repoUrl", "releasesBaseUrl"]) if (!/^https:\/\/[^\s]+[^\s/]$/.test(brand[key])) throw new Error(`${key} "${brand[key]}" must start with https:// and not end with a slash`);
 }
 
 /** Replace every old value with its new one in a single pass, so results are never re-replaced. */
@@ -77,7 +81,7 @@ export function replaceBrand(text, prev, next) {
     .map((k) => [prev[k], next[k]])
     .sort((a, b) => b[0].length - a[0].length);
   if (!pairs.length) return text;
-  const map = new Map(pairs);
+  const map = new Map(pairs.toReversed()); // if two old values are equal, the earlier key wins
   const pattern = new RegExp(pairs.map(([o]) => o.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "g");
   return text.replace(pattern, (m) => map.get(m));
 }
@@ -91,22 +95,22 @@ const setPath = (obj, path, value) => {
 
 const manifests = (b) => ({
   "package.json": {
-    name: b.slug, version: b.version, description: b.description, homepage: `https://${b.domain}`,
-    author: b.copyrightHolder, "repository.url": `git+${b.githubUrl}.git`,
+    name: b.slug, version: b.version, description: b.description, homepage: b.url,
+    author: b.copyrightHolder, "repository.url": `git+${b.repoUrl}.git`,
   },
   "apps/desktop/package.json": { name: `${b.slug}-desktop`, version: b.version, description: `${b.name} desktop app` },
   "apps/web/package.json": { name: `${b.slug}-web`, version: b.version, description: `${b.name} website` },
   "apps/desktop/src-tauri/tauri.conf.json": {
-    productName: b.name, mainBinaryName: b.slug, version: b.version, identifier: b.bundleIdentifier,
+    productName: b.name, mainBinaryName: b.slug, version: b.version, identifier: b.bundleId,
     "app.windows.0.title": b.name, "bundle.publisher": b.copyrightHolder,
     "bundle.copyright": `© ${b.copyrightYear} ${b.copyrightHolder}`,
     "bundle.shortDescription": b.tagline, "bundle.longDescription": b.description,
-    "bundle.homepage": `https://${b.domain}`,
+    "bundle.homepage": b.url,
   },
 });
 
 const tomls = (b) => ({
-  "apps/desktop/src-tauri/Cargo.toml": { version: b.version, description: `${b.name} desktop shell`, authors: [b.copyrightHolder], repository: b.githubUrl },
+  "apps/desktop/src-tauri/Cargo.toml": { version: b.version, description: `${b.name} desktop shell`, authors: [b.copyrightHolder], repository: b.repoUrl },
   "services/engine/pyproject.toml": { version: b.version, description: `${b.name} image analysis engine` },
 });
 
@@ -175,7 +179,10 @@ export function run(root, argv, log = console.log) {
   const configPath = join(root, "brand.config.json");
   const lockPath = join(root, "scripts/brand.lock.json");
   const brand = JSON.parse(readFileSync(configPath, "utf8"));
-  if (args.values.name && !args.values.slug) args.values.slug = slugify(args.values.name);
+  const given = args.values;
+  if (given.name && !given.slug) given.slug = slugify(given.name);
+  if (given.domain && !given.url) given.url = `https://${given.domain}`;
+  if (given.repoUrl && !given.releasesBaseUrl) given.releasesBaseUrl = `${given.repoUrl}/releases/latest/download`;
   Object.assign(brand, args.values);
   validate(brand);
 

@@ -1,4 +1,4 @@
-# QuantStudio
+# Otsumet
 
 Western blot, immunofluorescence and confocal quantification with ImageJ's math and without ImageJ's interface. A native desktop app for macOS and Windows, built on an open Python engine.
 
@@ -43,6 +43,7 @@ make dev
 | `make test` | Everything CI runs: engine, Fiji cross-check, types, linters, builds, license audit |
 | `make app` | Builds the native installer for this computer (needs Rust) |
 | `make build-sidecar` | Packages the Python engine into one binary |
+| `make package-web` | Builds the website and packs it for cPanel: `dist/otsumet-web-cpanel.zip` |
 | `make web` | Runs the website at http://localhost:3417 |
 | `make fiji-reference` | Re-records the reference numbers from your own Fiji |
 | `make rebrand` | Applies `brand.config.json` everywhere |
@@ -57,13 +58,15 @@ make dev
 | `packages/shared-types` | TypeScript types generated from the engine's models |
 | `tests` | Engine tests and the validation suite |
 
-## Renaming the product
+## Brand settings
 
-The name is a placeholder. One command changes it across the repository:
+Name, addresses and download location live in [`brand.config.json`](brand.config.json). After editing it, `make rebrand` updates every file that cannot read it directly. To serve installers from another place, change one value:
 
 ```bash
-npm run rebrand -- --name "New Name" --domain newname.com --email hello@newname.com
+npm run rebrand -- --releases https://downloads.example.org/latest
 ```
+
+Set `repoPublic` to `true` once the repository is public; the website then shows the source links.
 
 ## License
 

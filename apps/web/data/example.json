@@ -30,7 +30,7 @@
   "percent": 62.5,
   "threshold": 6004.0
  },
- "methods": "Images were analyzed in {{name}} v{{version}} ({{holder}}, https://{{domain}}). All measurements were made on the raw 16-bit pixel values in double precision; display adjustments did not affect quantification. Densitometry was performed on 8 lanes. Lane intensity profiles were obtained by averaging pixel values across each lane, and the signal of each band was calculated as the area between the profile and a straight baseline joining the valleys on either side of the peak, equivalent to the ImageJ Gel Analyzer (Schneider et al., 2012). Band signals were normalized to GAPDH in the same lane. Values are expressed as fold change relative to the mean of the Control group. The pixel size was 65 \u00b5m.",
+ "methods": "Images were analyzed in {{name}} v{{version}} ({{holder}}, {{url}}). All measurements were made on the raw 16-bit pixel values in double precision; display adjustments did not affect quantification. Densitometry was performed on 8 lanes. Lane intensity profiles were obtained by averaging pixel values across each lane, and the signal of each band was calculated as the area between the profile and a straight baseline joining the valleys on either side of the peak, equivalent to the ImageJ Gel Analyzer (Schneider et al., 2012). Band signals were normalized to GAPDH in the same lane. Values are expressed as fold change relative to the mean of the Control group. The pixel size was 65 \u00b5m.",
  "audit": {
   "sha256": "b1417ab6e0a882596317fdfaf96cdd1c02df1e17ae5cdc7206312b0661a07536",
   "dtype": "uint16",

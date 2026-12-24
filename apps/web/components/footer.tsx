@@ -1,12 +1,15 @@
 import Link from "next/link";
-import { brand, nav, releases } from "@/lib/site";
+import { brand, nav } from "@/lib/site";
 import { Mark } from "./mark";
 
 export function Footer() {
   const columns: { title: string; links: [string, string][] }[] = [
     { title: "Product", links: [["Download", "/download/"], ...nav.map((n) => [n.label, n.href] as [string, string])] },
     { title: "Evidence", links: [["Equivalence report", "/docs/#equivalence"], ["Formulas", "/docs/#regions"], ["How to cite", "/docs/#cite"]] },
-    { title: "Project", links: [["Source code", brand.githubUrl], ["Releases", releases], ["Email", `mailto:${brand.email}`]] },
+    {
+      title: "Contact",
+      links: [["Support", `mailto:${brand.supportEmail}`], ["Licenses and invoices", `mailto:${brand.licensingEmail}`], ...(brand.repoPublic ? [["Source code", brand.repoUrl] as [string, string]] : [])],
+    },
   ];
   return (
     <footer className="mt-24 border-t">

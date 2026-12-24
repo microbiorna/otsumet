@@ -46,3 +46,21 @@ One line per decision. Newest phase last.
 - **İmzalama isteğe bağlı:** Apple sırları tanımlı değilse kurulum dosyaları imzasız çıkar ve işletim sistemi uyarı gösterir.
 - **LGPL/MPL istisnaları yalnızca derleme araçları için:** `audit-licenses.mjs` içinde gerekçeleriyle listeli.
 - **İş akışları GitHub için:** Şu anki `origin` GitHub değil; oraya taşınana kadar çalışmazlar.
+
+## Otsumet: ad değişikliği, cPanel paketi, ilk sürüm adayı
+- **Ad:** Geçici "QuantStudio" adı her yerden kaldırıldı; tek kaynak `brand.config.json`. Bu dosyadaki eski kayıtlar tarihçe olarak duruyor.
+- **`releasesBaseUrl` tek satır:** İndirme bağlantıları bu değerden kurulur; dosyalar başka yere taşınırsa yalnızca o satır değişir, ardından `make rebrand`.
+- **`repoPublic: false`:** GitHub deposu özel olduğu için sitede kaynak kod bağlantısı gösterilmiyor. Depo açılınca `true` yapılmalı; `releases/latest/download` adresleri de ancak o zaman ziyaretçiye çalışır ve `-rc` sürümlerini hiçbir zaman göstermez.
+- **GitHub erişimi HTTPS ile:** Bu makinede GitHub'a tanımlı SSH anahtarı yok. Uzak adres istenen `git@github.com:...` olarak duruyor; yalnızca bu depoya ait bir `insteadOf` kuralı ve `gh` kimlik yardımcısı üzerinden gidiyor. Anahtar üretilmedi, sisteme yazılmadı.
+- **Git kimliği:** `hello@otsumet.com`; kişisel e-posta depolara gitmiyor.
+- **Teklif formu sunucusuz:** Proforma tarayıcıda oluşur; yazdırma/PDF, hazır e-posta ve kopyalama. "Vergi faturası değildir" yazar; satıcının adresi ve vergi numarası bilinmediği için belgede yok.
+- **`.htaccess` alan adı içermez:** Her yönlendirme tek adımda biter; `/.well-known/` AutoSSL yenilemesi için HTTP'de açık kalır. Yerel Apache 2.4'te zip açılarak sınandı; LiteSpeed'de sınanmadı.
+- **Zip'i Node yazıyor:** `zip` komutu Windows'ta yok ve tarihleri değiştirir; aynı girdi aynı dosyayı verir.
+- **Rust proje içinde:** `cargo` yalnızca `.toolchain/` altına kuruldu (git dışı), sistem yoluna dokunulmadı.
+- **`backgroundThrottling: disabled`:** WebKit, görünmeyen pencereyi askıya alıyordu; ekran kilitliyken arayüz motora hiç bağlanamadı. Küçültülmüş pencerede toplu analiz de bu yüzden dururdu.
+- **Windows'ta stdin yoklanır, okunmaz:** Bekleyen bir okuma, yüklenirken stdin'e bakan kitaplıkları kilitleyebilir.
+- **Uygulama CI'da gerçekten açılıyor:** `scripts/smoke-app.mjs` derlenen uygulamayı başlatır ve arayüzün kendi motoruna ulaştığını bekler.
+- **macOS paketi ad-hoc imzalı:** İmzasız uygulama Apple Silicon'da "hasarlı" görünür. Apple sertifikası gelene kadar Gatekeeper yine de uyarır.
+- **Derleme testlerle yan yana, yayın ikisinden sonra:** Eski "önce test" kuralının yerine; hata daha erken görünür, testi geçmeyen etiket yine yayımlanmaz.
+- **`-rcN` etiketleri ön sürümdür:** Uygulama sürümü `0.1.0` kalır, çünkü MSI sayısal olmayan sürüm eki kabul etmez.
+- **`option-ext` (MPL-2.0) istisnası:** Tauri'nin kullanıcı klasörlerini bulmak için kullandığı küçük paket uygulamaya giriyor. MPL yalnızca kendi dosyalarını bağlar, dosya değiştirilmedi; ticari lisansı etkilemez. Diğer MPL paketleri yalnızca derlemede kullanılıyor.

@@ -21,17 +21,17 @@ export function Plans() {
     },
     {
       name: "Academic Pro", who: "One researcher", price: period === "year" ? "$120" : "$15", per: period === "year" ? "per year" : "per month", note: period === "year" ? "$10 a month, billed once a year" : "Cancel whenever you like", strong: true,
-      action: link ? <Button asChild variant="solid" className="w-full"><a href={link}>Buy Academic Pro</a></Button> : <QuoteDialog plan={`Academic Pro, ${period === "year" ? "yearly" : "monthly"}`} trigger={<Button variant="solid" className="w-full">Get Academic Pro</Button>} />,
+      action: link ? <Button asChild variant="solid" className="w-full"><a href={link}>Buy Academic Pro</a></Button> : <QuoteDialog plan={period === "year" ? "pro-year" : "pro-month"} trigger={<Button variant="solid" className="w-full">Get Academic Pro</Button>} />,
       items: ["Everything in Free", "Whole folders in one run", "Excel workbooks", "Figures as SVG and 300 dpi PNG", "Claude, OpenAI or Ollama as assistant"],
     },
     {
       name: "Lab", who: "One principal investigator and their group", price: "$800", per: "per year", note: "Every group member, one invoice",
-      action: <QuoteDialog plan="Lab, yearly" trigger={<Button className="w-full">Official quote or invoice</Button>} />,
+      action: <QuoteDialog plan="lab" trigger={<Button className="w-full">Request official quote</Button>} />,
       items: ["Everything in Academic Pro", "All members of the group", "Shared protocols, so everyone measures alike", "Offline license for computers without internet", "Purchase orders accepted"],
     },
     {
       name: "Enterprise", who: "Biotech, pharma, core facilities, OEM", price: "Custom", per: "", note: "Commercial license, not AGPL",
-      action: <QuoteDialog plan="Biotech / Enterprise" trigger={<Button className="w-full">Ask for a quote</Button>} />,
+      action: <QuoteDialog plan="enterprise" trigger={<Button className="w-full">Ask for a quote</Button>} />,
       items: ["Commercial and closed-source use", "On-premises and air-gapped sites", "Embedding in your own product", "Help with validation documents", "Support terms in writing"],
     },
   ];

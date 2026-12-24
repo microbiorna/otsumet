@@ -9,6 +9,7 @@ with the recorded Fiji output, and the examples are real recipes, results and au
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 import zipfile
@@ -133,8 +134,10 @@ def field() -> None:
     crop[np.isin(crop, border)] = 0  # only whole cells can be measured
     ids = [int(i) for i in np.unique(crop) if i]
     out = WEB / "public/demo"
-    (out / "field.bin").write_bytes(planes.astype("<u2").tobytes() + crop.astype(np.uint8).tobytes())
+    raw = planes.astype("<u2").tobytes() + crop.astype(np.uint8).tobytes()
+    (out / "field.bin").write_bytes(raw)
     meta = {
+        "version": hashlib.sha256(raw).hexdigest()[:12],  # part of the address, so browsers may cache it for good
         "width": w, "height": h, "pixelSizeUm": image.pixel_size_um, "cells": ids, "first": int(crop[crop > 0][len(crop[crop > 0]) // 2]),
         "channels": [
             {"name": c.name, "color": c.color, "min": round(c.display_min), "max": round(c.display_max), "top": int(planes[c.index].max()), "background": result["summary"][c.index]["background"]}
@@ -146,7 +149,7 @@ def field() -> None:
     for plane, c in zip(planes, meta["channels"], strict=True):
         rgb += np.clip((plane.astype(float) - c["min"]) / (c["max"] - c["min"]), 0, 1)[..., None] * [int(c["color"][i : i + 2], 16) for i in (1, 3, 5)]
     poster = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
-    poster.save(out / "field.webp", quality=82, method=6)
+    poster.save(WEB / "assets/field.webp", quality=82, method=6)
     full = image.data[0, 3]
     wide = np.zeros((512, 512, 3))
     for plane, c in zip(full, meta["channels"], strict=True):
@@ -173,7 +176,7 @@ def example() -> dict:
     record = export.audit(wb_run)
 
     b = export.brand()
-    generic = lambda s: s.replace(b["name"], "{{name}}").replace(b["domain"], "{{domain}}").replace(b["copyrightHolder"], "{{holder}}").replace(f"v{b['version']}", "v{{version}}")  # noqa: E731
+    generic = lambda s: s.replace(b["name"], "{{name}}").replace(b["url"], "{{url}}").replace(b["copyrightHolder"], "{{holder}}").replace(f"v{b['version']}", "v{{version}}")  # noqa: E731
     return {
         "request": text, "steps": answer.steps,
         "recipe": params.model_dump(exclude_defaults=True) | {"segmentation": params.segmentation.model_dump(include={"method", "min_area_px", "use_watershed"})},

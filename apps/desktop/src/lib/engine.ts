@@ -7,8 +7,8 @@ import { invoke } from "@tauri-apps/api/core";
 import { isTauri } from "./platform";
 
 export class EngineError extends Error {
-  constructor(message: string, readonly status: number) {
-    super(message);
+  constructor(message: string, readonly status: number, cause?: unknown) {
+    super(message, { cause });
   }
 }
 
@@ -46,7 +46,7 @@ async function send(method: string, path: string, body?: unknown, signal?: Abort
   } catch (e) {
     if (e instanceof DOMException && e.name === "AbortError") throw e;
     connection = null; // the native shell starts a new engine on the next request
-    throw new EngineError("The analysis engine stopped. Open the image again to continue; your files are unchanged.", 0);
+    throw new EngineError("The analysis engine stopped. Open the image again to continue; your files are unchanged.", 0, e);
   }
   if (!response.ok) {
     const detail = await response.json().then((d: { detail?: unknown }) => d.detail, () => null);

@@ -1,4 +1,4 @@
-# QuantStudio — working notes for agents and developers
+# Otsumet — working notes for agents and developers
 
 Scientific image quantification: Python engine + Tauri/React desktop app + Next.js site, in one monorepo.
 
@@ -10,9 +10,10 @@ make dev            # engine + desktop UI in the browser (http://localhost:1420)
 make test           # everything CI runs
 make engine-test    # pytest only
 make types          # regenerate packages/shared-types from the pydantic models
+make package-web    # build the site and zip it for cPanel -> dist/
 make demo-data      # regenerate synthetic images, ground truth and .ijm macros
 make fiji-reference # run the macros in a local Fiji and refresh fiji_reference/
-make build-sidecar  # PyInstaller -> apps/desktop/src-tauri/binaries/
+make build-sidecar  # PyInstaller, smoke test -> apps/desktop/src-tauri/binaries/
 make rebrand        # apply brand.config.json
 ```
 

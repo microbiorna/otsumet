@@ -8,12 +8,13 @@ import { brand } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(`https://${brand.domain}`),
+  metadataBase: new URL(brand.url),
   title: { default: `${brand.name}: ${brand.tagline}`, template: `%s | ${brand.name}` },
   description: brand.description,
   applicationName: brand.name,
   authors: [{ name: brand.copyrightHolder }],
-  openGraph: { type: "website", siteName: brand.name, title: brand.name, description: brand.description },
+  alternates: { canonical: "./" },
+  openGraph: { type: "website", url: "./", siteName: brand.name, title: brand.name, description: brand.description },
   twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = { colorScheme: "dark light", themeColor: "#090B0E" };

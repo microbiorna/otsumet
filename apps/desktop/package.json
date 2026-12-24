@@ -1,5 +1,5 @@
 {
-  "name": "quantstudio-desktop",
+  "name": "otsumet-desktop",
   "version": "0.1.0",
   "private": true,
   "license": "AGPL-3.0-only",
@@ -42,5 +42,5 @@
     "tailwind-merge": "^3.7.3",
     "zustand": "^5.1.1"
   },
-  "description": "QuantStudio desktop app"
+  "description": "Otsumet desktop app"
 }

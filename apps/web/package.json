@@ -1,11 +1,14 @@
 {
-  "name": "quantstudio-web",
+  "name": "otsumet-web",
   "version": "0.1.0",
   "private": true,
   "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {
+    "copy:legal": "node ../../scripts/copy-legal.mjs",
+    "predev": "npm run -s copy:legal",
     "dev": "next dev --port 3417",
+    "prebuild": "npm run -s copy:legal",
     "build": "next build",
     "start": "npx --yes serve@14 out -l 3417",
     "typecheck": "tsc --noEmit",
@@ -32,5 +35,5 @@
     "react-dom": "^19.3.1",
     "tailwind-merge": "^3.7.3"
   },
-  "description": "QuantStudio website"
+  "description": "Otsumet website"
 }

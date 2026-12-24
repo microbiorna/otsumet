@@ -2,6 +2,7 @@
 
 import { Eye, EyeOff } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import poster from "@/assets/field.webp";
 import field from "@/data/field.json";
 import { cn } from "@/lib/utils";
 
@@ -43,7 +44,7 @@ export function Instrument() {
 
   useEffect(() => {
     const stop = new AbortController();
-    fetch("/demo/field.bin", { signal: stop.signal })
+    fetch(`/demo/field.bin?v=${field.version}`, { signal: stop.signal })
       .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
       .then((buffer) => {
         const n = W * H;
@@ -109,7 +110,7 @@ export function Instrument() {
     <figure className="overflow-hidden rounded-xl border border-line-strong bg-panel lg:grid lg:grid-cols-[minmax(0,1fr)_340px]" aria-label="Interactive demonstration: contrast does not change measurements">
       <div className="relative bg-black">
         <canvas
-          ref={canvas} width={W} height={H} className="block aspect-[416/234] w-full bg-[url(/demo/field.webp)] bg-cover bg-center object-cover lg:aspect-auto lg:h-full lg:min-h-full" aria-label="Fluorescence image of cells. Click a cell to measure it." role="img"
+          ref={canvas} width={W} height={H} style={{ backgroundImage: `url(${poster.src})` }} className="block aspect-[416/234] w-full bg-cover bg-center object-cover lg:aspect-auto lg:h-full lg:min-h-full" aria-label="Fluorescence image of cells. Click a cell to measure it." role="img"
           onPointerMove={(e) => setCursor(locate(e))} onPointerLeave={() => setCursor(null)}
           onClick={(e) => {
             const [x, y] = locate(e);

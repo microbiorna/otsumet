@@ -25,6 +25,10 @@ apps/desktop/src-tauri/gen/
 apps/desktop/src-tauri/binaries/*
 !apps/desktop/src-tauri/binaries/.gitkeep
 
+# Packages for upload, and texts copied from the root for the website
+/dist/
+apps/web/public/legal/
+
 # Engine
 services/engine/dist/
 services/engine/build/
@@ -50,3 +54,6 @@ Thumbs.db
 # Written by next build
 apps/web/AGENTS.md
 apps/web/CLAUDE.md
+
+# Optional project-local Rust (scripts and docs use it when present)
+/.toolchain/

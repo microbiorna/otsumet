@@ -15,11 +15,13 @@ export default function DownloadPage() {
           <h2 className="text-3xl">Build it from source</h2>
           <p className="mt-4 text-muted">You need Python 3.12, Node 22 and Rust. A build from source has every feature unlocked, as the AGPL intends.</p>
         </div>
-        <div className="grid min-w-0 grid-cols-1 gap-4">
-          <Command label="Get the code" text={`git clone ${brand.githubUrl}.git`} />
-          <Command label="Install dependencies" text={`cd ${brand.githubUrl.split("/").pop()} && make setup`} />
-          <Command label="Build the installer for this computer" text="make app" />
-        </div>
+        {brand.repoPublic ? (
+          <div className="grid min-w-0 grid-cols-1 gap-4">
+            <Command label="Get the code" text={`git clone ${brand.repoUrl}.git`} />
+            <Command label="Install dependencies" text={`cd ${brand.slug} && make setup`} />
+            <Command label="Build the installer for this computer" text="make app" />
+          </div>
+        ) : <p className="max-w-[60ch] text-muted">The source code is released under the AGPL together with the first public version. Until then, write to <a className="underline underline-offset-4" href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a> if you want to review it.</p>}
       </section>
     </div>
   );

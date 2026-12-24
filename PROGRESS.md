@@ -33,6 +33,13 @@
 - [x] Lisans denetimi
 - [x] Tüm test ve build'ler baştan sona yeşil
 
-### Bu makinede doğrulanamayanlar
-- [ ] `cargo check` ve kurulum dosyaları (`.dmg`, `.msi`, `.exe`): Rust yok, hiç derlenmedi
-- [ ] GitHub Actions iş akışları: hiç çalıştırılmadı (yalnızca YAML sözdizimi kontrol edildi)
+## Otsumet — ad değişikliği ve ilk sürüm adayı
+- [x] Ad, alan adı, e-postalar ve paket kimliği
+- [x] Sunucusuz teklif formu, `.htaccess`, `make package-web`
+- [x] Rust kabuğu: macOS arm64'te derlendi, paketlendi ve çalıştırıldı; Intel ve Windows için `cargo check`
+- [x] Sürüm hattı: önbellek, motor ve uygulama duman testi, `SHA256SUMS.txt`, `-rc` ön sürümleri
+- [ ] GitHub Actions'ta üç platform yeşil
+
+### Henüz doğrulanamayanlar
+- [ ] İmzalı ve noter onaylı macOS paketi, imzalı Windows paketi: sertifika yok
+- [ ] `.htaccess` LiteSpeed üzerinde: yalnızca Apache'de sınandı

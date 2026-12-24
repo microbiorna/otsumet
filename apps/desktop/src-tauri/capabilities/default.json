@@ -1,7 +1,38 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "What the interface may ask the native shell to do. Starting the engine happens in Rust and is not exposed here.",
-  "windows": ["main"],
-  "permissions": ["core:default", "core:window:allow-start-dragging", "dialog:allow-open", "dialog:allow-save"]
+  "description": "What the interface may ask the native shell to do. The engine is started from Rust; the sidecar entries only pin which program and which argument would ever be allowed.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "dialog:allow-open",
+    "dialog:allow-save",
+    {
+      "identifier": "shell:allow-spawn",
+      "allow": [
+        {
+          "name": "binaries/engine",
+          "sidecar": true,
+          "args": [
+            "--watch-stdin"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "shell:allow-execute",
+      "allow": [
+        {
+          "name": "binaries/engine",
+          "sidecar": true,
+          "args": [
+            "--watch-stdin"
+          ]
+        }
+      ]
+    }
+  ]
 }

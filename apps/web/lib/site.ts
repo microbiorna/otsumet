@@ -4,9 +4,8 @@ export const brand = brandConfig;
 
 /** Fills the brand into text that scripts/make-site-data.py stored with placeholders. */
 export const fill = (text: string) =>
-  text.replaceAll("{{name}}", brand.name).replaceAll("{{domain}}", brand.domain).replaceAll("{{holder}}", brand.copyrightHolder).replaceAll("{{version}}", brand.version);
+  text.replaceAll("{{name}}", brand.name).replaceAll("{{url}}", brand.url).replaceAll("{{holder}}", brand.copyrightHolder).replaceAll("{{version}}", brand.version);
 
-export const releases = `${brand.githubUrl}/releases`;
 
 export type Platform = "mac-arm" | "mac-intel" | "windows";
 interface Target { os: string; chip: string; detail: string; files: [{ label: string; name: string }, ...{ label: string; name: string }[]] }
@@ -21,7 +20,8 @@ export const downloads: Record<Platform, Target> = {
   },
 };
 
-export const fileUrl = (name: string) => `${releases}/download/v${brand.version}/${encodeURIComponent(name.replaceAll(" ", "."))}`;
+/** Installers and checksums live under one address, set by releasesBaseUrl in brand.config.json. */
+export const fileUrl = (name: string) => `${brand.releasesBaseUrl}/${encodeURIComponent(name.replaceAll(" ", "."))}`;
 
 export const nav = [
   { href: "/docs/", label: "Docs" },

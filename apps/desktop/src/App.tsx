@@ -1,3 +1,4 @@
+import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useState } from "react";
 import { Batch } from "@/components/Batch";
 import { PathPrompt } from "@/components/PathPrompt";
@@ -8,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { TooltipProvider } from "@/components/ui/controls";
 import { camera } from "@/canvas/view-store";
 import { connect, engine } from "@/lib/engine";
-import { hasCommand, onFilesDropped } from "@/lib/platform";
+import { hasCommand, isTauri, onFilesDropped } from "@/lib/platform";
 import { applyTheme, usePrefs } from "@/state/prefs";
 import { openImage, redo, removeSelected, run, setPlane, toggleChannel, undo, useStudio, type Tool } from "@/state/studio";
 
@@ -63,7 +64,11 @@ export function App() {
     connect().then(async () => {
       usePrefs.getState().setLicense(await engine.license());
       setState("ready");
-    }).catch((e: unknown) => setState({ failed: e instanceof Error ? e.message : String(e) }));
+    }).catch((e: unknown) => {
+      const failed = e instanceof Error ? e.message : String(e);
+      setState({ failed });
+      if (isTauri) void invoke("report_failure", { message: `${failed} (${e instanceof Error && e.cause ? String(e.cause) : "no further detail"})` });
+    });
   };
   useEffect(start, []);
   useEffect(() => {

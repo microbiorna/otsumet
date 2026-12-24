@@ -67,7 +67,11 @@ impl Engine {
                     CommandEvent::Stderr(line) => log.push_str(&String::from_utf8_lossy(&line)),
                     CommandEvent::Error(e) => return Err(e),
                     CommandEvent::Terminated(status) => {
-                        return Err(format!("it exited with code {}. {}", status.code.unwrap_or(-1), tail(&log)));
+                        return Err(format!(
+                            "it exited with code {}. {}",
+                            status.code.unwrap_or(-1),
+                            tail(&log)
+                        ));
                     }
                     _ => {}
                 }
@@ -75,14 +79,20 @@ impl Engine {
             Err("it closed its output unexpectedly".to_string())
         })
         .await
-        .map_err(|_| "The analysis engine did not start in time. Close other programs and try again.".to_string())?
+        .map_err(|_| {
+            "The analysis engine did not start in time. Close other programs and try again."
+                .to_string()
+        })?
         .map_err(|e| format!("The analysis engine failed to start: {e}"))?;
 
         let connection = Connection {
             url: format!("http://127.0.0.1:{}", handshake.port),
             token: handshake.token,
         };
-        *running = Some(Running { connection: connection.clone(), _child: child });
+        *running = Some(Running {
+            connection: connection.clone(),
+            _child: child,
+        });
 
         // Keep reading, so the engine never blocks on a full pipe, and notice when it stops.
         // The next request from the interface then starts a new one.
@@ -91,14 +101,19 @@ impl Engine {
         tauri::async_runtime::spawn(async move {
             while let Some(event) = events.recv().await {
                 match event {
-                    CommandEvent::Stderr(line) => eprintln!("engine: {}", String::from_utf8_lossy(&line).trim_end()),
+                    CommandEvent::Stdout(line) | CommandEvent::Stderr(line) => {
+                        eprintln!("engine: {}", String::from_utf8_lossy(&line).trim_end())
+                    }
                     CommandEvent::Terminated(_) => break,
                     _ => {}
                 }
             }
             let engine = app.state::<Engine>();
             let mut running = engine.running.lock().await;
-            if running.as_ref().is_some_and(|r| r.connection.token == token) {
+            if running
+                .as_ref()
+                .is_some_and(|r| r.connection.token == token)
+            {
                 *running = None;
             }
         });
@@ -119,6 +134,9 @@ fn tail(log: &str) -> &str {
 }
 
 #[tauri::command]
-pub async fn engine_connection(app: AppHandle, engine: State<'_, Engine>) -> Result<Connection, String> {
+pub async fn engine_connection(
+    app: AppHandle,
+    engine: State<'_, Engine>,
+) -> Result<Connection, String> {
     engine.connect(&app).await
 }

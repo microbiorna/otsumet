@@ -3,7 +3,7 @@
 import { Download } from "lucide-react";
 import { useEffect, useState } from "react";
 import release from "@/data/release.json";
-import { downloads, fileUrl, releases, type Platform } from "@/lib/site";
+import { brand, downloads, fileUrl, type Platform } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Copy } from "./copy";
 import { Button } from "./ui/button";
@@ -32,7 +32,7 @@ export function Downloads() {
   return (
     <>
       {!release.published && (
-        <p className="mt-9 max-w-[70ch] border-l-2 border-text pl-4">Version {release.version} has not been published yet, so these links do not work until it is. You can <a href="#source" className="underline underline-offset-4">build it from source</a> today.</p>
+        <p className="mt-9 max-w-[70ch] border-l-2 border-text pl-4">Version {release.version} is being tested and has not been published yet. Write to <a href={`mailto:${brand.supportEmail}?subject=${encodeURIComponent(`Tell me when ${brand.name} is available`)}`} className="underline underline-offset-4">{brand.supportEmail}</a> to hear when it is, or to try it early.</p>
       )}
       <ul className="mt-9 border-t">
         {order.map((id) => {
@@ -44,7 +44,9 @@ export function Downloads() {
                 <p className="mt-1 text-muted">{d.detail}{id === mine && <span className="text-text">. This looks like your computer.</span>}</p>
               </div>
               <div className="flex flex-wrap gap-2.5">
-                {d.files.map((f, i) => <Button key={f.name} asChild variant={id === mine && i === 0 ? "solid" : "outline"}><a href={fileUrl(f.name)}><Download aria-hidden />{f.label}</a></Button>)}
+                {d.files.map((f, i) => (release.published
+                  ? <Button key={f.name} asChild variant={id === mine && i === 0 ? "solid" : "outline"}><a href={fileUrl(f.name)}><Download aria-hidden />{f.label}</a></Button>
+                  : <Button key={f.name} disabled><Download aria-hidden />{f.label}</Button>))}
               </div>
             </li>
           );
@@ -60,7 +62,7 @@ export function Downloads() {
             {Object.values(downloads).flatMap((d) => d.files).map((f) => (
               <div key={f.name} className="border-b py-3">
                 <dt className="num text-sm break-all">{f.name}</dt>
-                <dd className="num mt-1 text-sm break-all text-muted">{HASHES[f.name] ?? <span className="font-sans break-normal">Listed when the release is published, and in <a className="underline underline-offset-4" href={releases}>SHA256SUMS.txt</a></span>}</dd>
+                <dd className="num mt-1 text-sm break-all text-muted">{HASHES[f.name] ?? <span className="font-sans break-normal">Listed when the version is published</span>}</dd>
               </div>
             ))}
           </dl>

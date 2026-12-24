@@ -44,12 +44,12 @@ export default function Licensing() {
         <section>
           <h2 className="text-2xl">What the AGPL asks of you</h2>
           <p className="mt-4 text-muted">Use is unrestricted. If you give the program to others, or let them use a modified version over a network, you must offer them the complete source under the same license. Images you analyze and results you export are not affected.</p>
-          <p className="mt-4"><a href={`${brand.githubUrl}/blob/main/LICENSE`} className="underline decoration-line-strong underline-offset-4 hover:decoration-text">Read the AGPL-3.0</a></p>
+          <p className="mt-4"><a href="/legal/AGPL-3.0.txt" className="underline decoration-line-strong underline-offset-4 hover:decoration-text">Read the AGPL-3.0</a></p>
         </section>
         <section>
           <h2 className="text-2xl">When to choose the commercial license</h2>
           <p className="mt-4 text-muted">When you sell a product that contains the engine, run it as a service, need written terms, or work under a policy that rules out the AGPL. It takes effect with a signed order.</p>
-          <p className="mt-4"><a href={`${brand.githubUrl}/blob/main/COMMERCIAL-LICENSE.md`} className="underline decoration-line-strong underline-offset-4 hover:decoration-text">Read the commercial terms</a></p>
+          <p className="mt-4"><a href="/legal/commercial-license.txt" className="underline decoration-line-strong underline-offset-4 hover:decoration-text">Read the commercial terms</a></p>
         </section>
         <section>
           <h2 className="text-2xl">Why both are possible</h2>
@@ -59,7 +59,7 @@ export default function Licensing() {
           <h2 className="text-2xl">Not sure?</h2>
           <p className="mt-4 text-muted">Describe what you plan to do and you will get a straight answer. If the free license is enough, we will say so.</p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <QuoteDialog plan="Commercial license" trigger={<Button variant="solid">Ask about a commercial license</Button>} />
+            <QuoteDialog plan="commercial" trigger={<Button variant="solid">Ask about a commercial license</Button>} />
             <Button asChild><Link href="/pricing/">See pricing</Link></Button>
           </div>
         </section>

@@ -48,15 +48,14 @@ if (built.status !== 0) fail("PyInstaller failed.");
 const ext = windows ? ".exe" : "";
 const source = join(work, "dist", `engine${ext}`);
 const target = join(root, "apps/desktop/src-tauri/binaries", `engine-${triple}${ext}`);
+if (!process.argv.includes("--skip-test")) {
+  await smokeTest(source);
+  console.log("Smoke test passed: the binary starts, analyzes the demo images and exits with its parent.");
+}
 mkdirSync(dirname(target), { recursive: true });
 copyFileSync(source, target);
 chmodSync(target, 0o755);
 console.log(`${target} (${(statSync(target).size / 1e6).toFixed(0)} MB)`);
-
-if (!process.argv.includes("--skip-test")) {
-  await smokeTest(target);
-  console.log("Smoke test passed: the binary starts, analyses the demo blot and exits with its parent.");
-}
 
 /** Runs a real analysis in the packaged binary; missing hidden imports only show up here. */
 async function smokeTest(binary) {

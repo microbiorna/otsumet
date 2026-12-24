@@ -5,8 +5,9 @@ from __future__ import annotations
 import json
 from functools import lru_cache
 from pathlib import Path
+from typing import Any
 
 
 @lru_cache
-def brand() -> dict[str, str]:
+def brand() -> dict[str, Any]:
     return json.loads((Path(__file__).parent / "brand.json").read_text(encoding="utf-8"))

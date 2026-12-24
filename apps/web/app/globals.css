@@ -94,6 +94,14 @@ input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.15); }
 @keyframes pop-in { from { opacity: 0; transform: translateY(6px) scale(0.985); } }
 @keyframes fade-in { from { opacity: 0; } }
 
+/* Printing an open quote gives just the document: black on white, no page around it. */
+@media print {
+  :root, [data-theme] { --bg: #fff; --panel: #fff; --raised: #fff; --text: #000; --muted: #333; --faint: #555; --line: #bbb; --line-strong: #888; color-scheme: light; }
+  body:has([data-proforma]) > :not([data-dialog]), [data-print="hide"] { display: none !important; }
+  [data-dialog] { position: static !important; width: auto !important; max-height: none !important; overflow: visible !important; border: 0 !important; padding: 0 !important; animation: none !important; }
+  [data-proforma] { border: 0 !important; padding: 0 !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

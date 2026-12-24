@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const shots = process.argv.includes("--screenshots") ? join(root, "apps/web/public/app") : null;
+const shots = process.argv.includes("--screenshots") ? join(root, "apps/web/assets/app") : null;
 if (shots) mkdirSync(shots, { recursive: true });
 const URL_ = "http://localhost:1420";
 

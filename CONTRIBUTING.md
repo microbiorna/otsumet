@@ -1,15 +1,15 @@
-# Contributing to QuantStudio
+# Contributing to Otsumet
 
 Bug reports, validation data and code are welcome. Two rules are not negotiable, because the project depends on them: **contributions need a signed CLA**, and **measurements must stay equivalent to ImageJ**.
 
 ## Contributor License Agreement (required)
 
-QuantStudio is offered under the AGPL-3.0 and under a commercial license. Offering both is only possible if the copyright holder has sufficient rights in every line, so no external contribution can be merged without a CLA.
+Otsumet is offered under the AGPL-3.0 and under a commercial license. Offering both is only possible if the copyright holder has sufficient rights in every line, so no external contribution can be merged without a CLA.
 
 **To sign**, add this line to every commit message (`git commit -s` adds the second one):
 
 ```
-CLA: I agree to the QuantStudio CLA v1.0
+CLA: I agree to the Otsumet CLA v1.0
 Signed-off-by: Your Name <you@example.org>
 ```
 
@@ -24,7 +24,7 @@ By signing, you agree that for every contribution you submit to this project:
 5. **Third-party material is disclosed.** You name the source and license of anything you did not write.
 6. **No warranty.** You provide the contribution as is.
 
-If you contribute on behalf of an organization, write to hello@example.com for the corporate version.
+If you contribute on behalf of an organization, write to hello@otsumet.com for the corporate version.
 
 ## Never copy GPL code
 

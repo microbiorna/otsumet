@@ -124,7 +124,7 @@ def methods(a: Analysis) -> str:
     """A paragraph written from the recorded parameters, ready for a manuscript."""
     p, r, img = a.params, a.result, a.image
     bits = {"uint8": "8-bit", "uint16": "16-bit", "float32": "32-bit floating-point"}.get(img["dtype"], img["dtype"])
-    cite = f"{brand()['name']} v{__version__} ({brand()['copyrightHolder']}, https://{brand()['domain']})"
+    cite = f"{brand()['name']} v{__version__} ({brand()['copyrightHolder']}, {brand()['url']})"
     raw = f"Images were analyzed in {cite}. All measurements were made on the raw {bits} pixel values in double precision; display adjustments did not affect quantification."
     if a.kind == "western_blot":
         lanes = len(p["lanes"])

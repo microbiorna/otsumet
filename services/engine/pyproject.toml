@@ -1,7 +1,7 @@
 [project]
 name = "analysis-engine"
 version = "0.1.0"
-description = "QuantStudio image analysis engine"
+description = "Otsumet image analysis engine"
 requires-python = ">=3.12"
 license = "AGPL-3.0-only"
 dependencies = [

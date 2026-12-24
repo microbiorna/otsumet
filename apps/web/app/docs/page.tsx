@@ -40,10 +40,10 @@ const BIBTEX = `@software{${key}${brand.copyrightYear},
   title   = {${brand.name}},
   version = {${brand.version}},
   year    = {${brand.copyrightYear}},
-  url     = {https://${brand.domain}}
+  url     = {${brand.url}}
 }`;
 const [first, ...last] = brand.copyrightHolder.split(" ");
-const APA = `${last.join(" ")}, ${first?.[0]}. (${brand.copyrightYear}). ${brand.name} (Version ${brand.version}) [Computer software]. https://${brand.domain}`;
+const APA = `${last.join(" ")}, ${first?.[0]}. (${brand.copyrightYear}). ${brand.name} (Version ${brand.version}) [Computer software]. ${brand.url}`;
 
 function Snippet({ label, text }: { label: string; text: string }) {
   return (
@@ -163,7 +163,7 @@ export default function Docs() {
           </Section>
 
           <Section id="equivalence" title="Fiji equivalence report">
-            <p>The reference numbers come from Fiji with ImageJ {provenance.imagej} and Coloc 2 {provenance.coloc2}, recorded on {provenance.generated}. The images, the ImageJ macros that measured them and Fiji’s output are in the repository under <C>tests/validation</C>. The comparison runs on every change to the code.</p>
+            <p>The reference numbers come from Fiji with ImageJ {provenance.imagej} and Coloc 2 {provenance.coloc2}, recorded on {provenance.generated}. The images, the ImageJ macros that measured them and Fiji’s output are part of the source code, under <C>tests/validation</C>. The comparison runs on every change to the code.</p>
             <Table wide head={["Operation", "Compared", "Largest difference"]} rows={comparisons.map((c) => [c.name, c.compared, c.difference])} />
             <p>The remaining differences are rounding: ImageJ calculates backgrounds in 32-bit floating point and rounds 16-bit results to whole gray levels. For Costes’ thresholds, Coloc 2’s own two search modes differ by one gray level on the same images.</p>
             <h3>Where we differ on purpose</h3>

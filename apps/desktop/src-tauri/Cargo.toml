@@ -1,10 +1,10 @@
 [package]
 name = "desktop-shell"
 version = "0.1.0"
-description = "QuantStudio desktop shell"
+description = "Otsumet desktop shell"
 authors = ["Erdem Bayraktar"]
 license = "AGPL-3.0-only"
-repository = "https://github.com/your-org/quantstudio"
+repository = "https://github.com/microbiorna/otsumet"
 edition = "2024"
 rust-version = "1.95"
 

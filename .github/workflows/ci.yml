@@ -4,31 +4,40 @@ on:
   pull_request:
   workflow_call:
 permissions: { contents: read }
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: "3.14", cache: pip, cache-dependency-path: services/engine/requirements.lock }
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
       - run: make setup
       - run: make test
       - run: make e2e
+
   shell:
-    # The Rust shell. tauri-build insists that the sidecar and the web build exist, so placeholders stand in.
-    strategy: { matrix: { os: [macos-latest, windows-latest] } }
+    # A quick look at the Rust shell on both systems. Tags skip it: the release builds the whole app there anyway.
+    if: github.ref_type != 'tag'
+    strategy:
+      fail-fast: false
+      matrix: { os: [macos-latest, windows-latest] }
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     defaults: { run: { shell: bash } }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
-      - uses: swatinem/rust-cache@v2
+        with: { components: clippy }
+      - uses: Swatinem/rust-cache@v2
         with: { workspaces: apps/desktop/src-tauri }
-      - run: |
+      - name: Stand in for the engine and the interface, which tauri-build insists on
+        run: |
           mkdir -p apps/desktop/dist && echo '<!doctype html>' > apps/desktop/dist/index.html
           triple=$(rustc -vV | sed -n 's/host: //p'); ext=$([ "$RUNNER_OS" = Windows ] && echo .exe || true)
           touch "apps/desktop/src-tauri/binaries/engine-$triple$ext"
-      - run: cargo check
+      - run: cargo clippy --locked -- -D warnings
         working-directory: apps/desktop/src-tauri

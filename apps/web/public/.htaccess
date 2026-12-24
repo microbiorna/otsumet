@@ -1,0 +1,63 @@
+# Static website on Apache or LiteSpeed shared hosting (cPanel). No Node.js is involved.
+# No domain is written here: the rules work for whichever host serves the files.
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+FileETag MTime Size
+
+<IfModule mod_mime.c>
+  AddType text/javascript .js
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+  AddType font/woff2 .woff2
+  AddType application/octet-stream .bin
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # cPanel renews its certificates through this folder, over plain HTTP.
+  RewriteRule ^\.well-known/ - [L]
+
+  # www.example -> example, straight to HTTPS so that no visitor is redirected twice.
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # HTTP -> HTTPS. The second condition prevents a loop when a proxy in front ends the TLS connection.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # One address per page: /pricing/index.html, /pricing.html and /pricing all lead to /pricing/.
+  RewriteCond %{THE_REQUEST} \s/+([^?\s]*/)?index\.html[?\s]
+  RewriteRule ^(.*/)?index\.html$ https://%{HTTP_HOST}/$1 [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+  RewriteRule ^(.+)\.html$ https://%{HTTP_HOST}/$1/ [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI}/ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # Pages, and the .txt page data that in-site navigation loads: check for a new version every time.
+  <FilesMatch "\.(html|txt|xml)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  # Scripts, styles, fonts and images carry a content hash in their address, so they never change.
+  <FilesMatch "\.(js|css|woff2|webp|png|svg|ico|bin)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml text/xml image/svg+xml application/octet-stream
+</IfModule>
