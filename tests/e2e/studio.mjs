@@ -11,6 +11,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { stripVTControlCharacters } from "node:util";
 import { chromium } from "playwright-core";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -28,7 +29,9 @@ const stop = () => {
 process.on("exit", stop);
 await new Promise((ok, no) => {
   const timer = setTimeout(() => no(new Error("the dev server did not start in 60 s; is port 1420 in use?")), 60_000);
-  server.stdout.on("data", (d) => String(d).includes("localhost:1420") && (clearTimeout(timer), ok()));
+  let log = "";
+  // Vite colors its output on CI, with an escape code in the middle of the address.
+  server.stdout.on("data", (d) => stripVTControlCharacters((log += d)).includes("localhost:1420") && (clearTimeout(timer), ok()));
   server.once("exit", (c) => no(new Error(`the dev server exited with code ${c}`)));
 });
 
