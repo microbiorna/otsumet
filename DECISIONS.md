@@ -40,3 +40,9 @@ One line per decision. Newest phase last.
 - **İndirme sayfası dürüst:** İlk sürüm yayımlanana kadar (`data/release.json`) bağlantıların çalışmadığını söyler; yayından sonra `scripts/publish-hashes.mjs` SHA-256 değerlerini yazar.
 - **Port 3417:** 3000 ve 3100 bu makinede başka bir proje tarafından kullanılıyor.
 - **Amerikan yazımı:** ImageJ terimleriyle (gray, normalized) tutarlı.
+
+## Faz 5
+- **Yayın, testler geçmeden derlenmez:** `release.yml` önce `ci.yml`'i çalıştırır; etiket `brand.config.json` sürümüyle aynı olmalı.
+- **İmzalama isteğe bağlı:** Apple sırları tanımlı değilse kurulum dosyaları imzasız çıkar ve işletim sistemi uyarı gösterir.
+- **LGPL/MPL istisnaları yalnızca derleme araçları için:** `audit-licenses.mjs` içinde gerekçeleriyle listeli.
+- **İş akışları GitHub için:** Şu anki `origin` GitHub değil; oraya taşınana kadar çalışmazlar.

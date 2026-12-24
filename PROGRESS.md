@@ -29,6 +29,10 @@
 - [x] Build ve görsel kontrol (axe: 0 ihlal; mobil ve masaüstü, iki tema)
 
 ## Faz 5 — Yayın hattı ve son doğrulama
-- [ ] Kök `package.json`, `Makefile`, `ci.yml`, `release.yml`
-- [ ] Lisans denetimi
-- [ ] Tüm test ve build'ler baştan sona yeşil
+- [x] Kök `package.json`, `Makefile`, `ci.yml`, `release.yml`
+- [x] Lisans denetimi
+- [x] Tüm test ve build'ler baştan sona yeşil
+
+### Bu makinede doğrulanamayanlar
+- [ ] `cargo check` ve kurulum dosyaları (`.dmg`, `.msi`, `.exe`): Rust yok, hiç derlenmedi
+- [ ] GitHub Actions iş akışları: hiç çalıştırılmadı (yalnızca YAML sözdizimi kontrol edildi)
