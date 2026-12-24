@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Copy, Mail, Pencil, Printer } from "lucide-react";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { longDate, makeQuote, money, PLANS, quoteMail, quoteText, TERMS, type PlanId, type Quote, type Request } from "@/lib/quote";
 import { brand } from "@/lib/site";
 import { Mark } from "./mark";
@@ -51,21 +51,27 @@ export function QuoteDialog({ plan, trigger }: { plan: PlanId; trigger: ReactNod
 
 function Proforma({ quote, onEdit }: { quote: Quote; onEdit: () => void }) {
   const [copied, setCopied] = useState<"yes" | "failed" | null>(null);
+  const paper = useRef<HTMLElement>(null);
+  // The form was scrolled down to its button, so the quote would open in the middle.
+  useEffect(() => {
+    paper.current?.focus({ preventScroll: true });
+    paper.current?.closest("[data-dialog]")?.scrollTo(0, 0);
+  }, []);
   const { item, price, seats } = PLANS[quote.plan];
   const { to } = quote;
   const copy = () => navigator.clipboard.writeText(quoteText(quote)).then(() => setCopied("yes"), () => setCopied("failed")).finally(() => setTimeout(() => setCopied(null), 2500));
   return (
     <div>
-      <article data-proforma className="rounded-lg border border-line-strong p-5 text-[15px] sm:p-6">
+      <article ref={paper} tabIndex={-1} aria-label="Proforma quote" data-proforma className="outline-none rounded-lg border border-line-strong p-5 text-[15px] sm:p-6">
         <header className="flex items-start justify-between gap-6">
           <p className="flex items-center gap-2.5 text-lg font-semibold"><Mark className="size-7" />{brand.name}</p>
-          <div className="text-right"><p className="font-semibold">Proforma quote</p><p className="num text-sm">{quote.number}</p></div>
+          <div className="text-right"><p className="font-semibold">Proforma quote</p><p className="num text-sm whitespace-nowrap">{quote.number}</p></div>
         </header>
         <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5">
           <div><dt className="text-sm text-faint">Date</dt><dd>{longDate(quote.date)}</dd></div>
           <div><dt className="text-sm text-faint">Valid until</dt><dd>{longDate(quote.validUntil)}</dd></div>
-          <div><dt className="text-sm text-faint">From</dt><dd>{brand.copyrightHolder}<br />{brand.name}, {brand.domain}<br /><span className="break-all">{brand.licensingEmail}</span></dd></div>
-          <div className="min-w-0"><dt className="text-sm text-faint">To</dt><dd className="break-words whitespace-pre-line">{to.institution}{"\n"}{to.address}{"\n"}Attn. {to.name}{"\n"}{to.email}{to.vat && `\nVAT or tax ID ${to.vat}`}{to.order && `\nPurchase order ${to.order}`}</dd></div>
+          <div className="col-span-2 sm:col-span-1 print:col-span-1"><dt className="text-sm text-faint">From</dt><dd>{brand.copyrightHolder}<br />{brand.name}, {brand.domain}<br /><span className="break-all">{brand.licensingEmail}</span></dd></div>
+          <div className="col-span-2 min-w-0 sm:col-span-1 print:col-span-1"><dt className="text-sm text-faint">To</dt><dd className="break-words whitespace-pre-line">{to.institution}{"\n"}{to.address}{"\n"}Attn. {to.name}{"\n"}{to.email}{to.vat && `\nVAT or tax ID ${to.vat}`}{to.order && `\nPurchase order ${to.order}`}</dd></div>
         </dl>
         <table className="mt-6 w-full">
           <thead><tr className="border-b text-left text-sm text-faint"><th scope="col" className="pb-2 font-normal">Item</th><th scope="col" className="pb-2 text-right font-normal">Quantity</th><th scope="col" className="pb-2 text-right font-normal">Unit price</th></tr></thead>

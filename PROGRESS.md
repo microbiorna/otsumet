@@ -38,7 +38,7 @@
 - [x] Sunucusuz teklif formu, `.htaccess`, `make package-web`
 - [x] Rust kabuğu: macOS arm64'te derlendi, paketlendi ve çalıştırıldı; Intel ve Windows için `cargo check`
 - [x] Sürüm hattı: önbellek, motor ve uygulama duman testi, `SHA256SUMS.txt`, `-rc` ön sürümleri
-- [ ] GitHub Actions'ta üç platform yeşil
+- [x] GitHub Actions'ta üç platform yeşil: `v0.1.0-rc2`
 
 ### Henüz doğrulanamayanlar
 - [ ] İmzalı ve noter onaylı macOS paketi, imzalı Windows paketi: sertifika yok
