@@ -64,3 +64,4 @@ One line per decision. Newest phase last.
 - **Derleme testlerle yan yana, yayın ikisinden sonra:** Eski "önce test" kuralının yerine; hata daha erken görünür, testi geçmeyen etiket yine yayımlanmaz.
 - **`-rcN` etiketleri ön sürümdür:** Uygulama sürümü `0.1.0` kalır, çünkü MSI sayısal olmayan sürüm eki kabul etmez.
 - **`option-ext` (MPL-2.0) istisnası:** Tauri'nin kullanıcı klasörlerini bulmak için kullandığı küçük paket uygulamaya giriyor. MPL yalnızca kendi dosyalarını bağlar, dosya değiştirilmedi; ticari lisansı etkilemez. Diğer MPL paketleri yalnızca derlemede kullanılıyor.
+- **Kurulumda lisans onay penceresi yok:** AGPL madde 9, programı çalıştırmak için kabul istemez; DMG'deki "Agree" penceresi toplu kurulumu da engelliyordu. Metin uygulamanın içinde `LICENSE.txt` olarak geliyor.

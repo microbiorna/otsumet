@@ -41,7 +41,9 @@
     "longDescription": "Quantify western blots, immunofluorescence and confocal stacks with ImageJ-equivalent math, in a guided desktop app for macOS and Windows.",
     "homepage": "https://otsumet.com",
     "license": "AGPL-3.0-only",
-    "licenseFile": "../../../LICENSE",
+    "resources": {
+      "../../../LICENSE": "LICENSE.txt"
+    },
     "externalBin": [
       "binaries/engine"
     ],
