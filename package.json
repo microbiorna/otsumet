@@ -24,5 +24,8 @@
   "author": "Erdem Bayraktar",
   "repository": {
     "url": "git+https://github.com/your-org/quantstudio.git"
+  },
+  "devDependencies": {
+    "json-schema-to-typescript": "^16.0.0"
   }
 }

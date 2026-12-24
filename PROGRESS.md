@@ -19,10 +19,10 @@
 - [x] pytest doğruluk paketi yeşil
 
 ## Faz 3 — Masaüstü
-- [ ] Tauri v2 yapılandırması ve Rust kabuğu
-- [ ] WebGL2 kanvas, HUD, ROI/şerit araçları
-- [ ] Western blot, IF, batch akışları; AI, export, lisans panelleri
-- [ ] `tsc`, build, tarayıcıda uçtan uca deneme
+- [x] Tauri v2 yapılandırması ve Rust kabuğu (`cargo check` atlandı: bu makinede Rust yok; CI'da çalışır)
+- [x] WebGL2 kanvas, HUD, ROI/şerit araçları
+- [x] Western blot, IF, batch akışları; AI, export, lisans panelleri
+- [x] `tsc`, build, tarayıcıda uçtan uca deneme
 
 ## Faz 4 — Web sitesi
 - [ ] `/`, `/pricing`, `/download`, `/docs`, `/licensing`

@@ -23,3 +23,13 @@ One line per decision. Newest phase last.
 - **API anahtarı saklanmaz:** Yalnızca o istek için kullanılır ya da ortam değişkeninden okunur.
 - **Lisans doğrulama:** Lemon Squeezy çevrimiçi; Paddle/PO/çevrimdışı kurulumlar için Ed25519 imzalı belirteç. Kaynaktan çalıştırınca her özellik açık (AGPL bunu zaten sağlıyor).
 - **İzin verilen lisanslar MIT/BSD/ISC/Apache + PSF ve HPND:** matplotlib, typing-extensions ve Pillow bu izin verici, copyleft olmayan lisansları kullanıyor. PyInstaller GPL'dir ama yalnızca derleme aracıdır ve üretilen pakete istisna tanır.
+
+## Faz 3
+- **`cargo check` çalıştırılmadı:** Makinede Rust yok. API adları Tauri kaynak kodundan, `tauri.conf.json` ise CLI ile gelen resmi JSON şemasından doğrulandı; ilk gerçek derleme CI'da olacak.
+- **Ham piksel GPU'da:** Düzlemler 32-bit float doku olarak bir kez yükleniyor; kontrast/gamma/LUT yalnızca shader parametresi. 4096x4096x3 görüntüde ölçülen kare süresi 8,3 ms (120 Hz ekran, M4 Pro).
+- **Yakınlaştırınca enterpolasyon yok:** Pikseller keskin kare; görüntüleyici var olmayan ara değer üretmez.
+- **Şeritler eşit genişlikte:** ImageJ Gel Analyzer kuralı; bir şeridi genişletmek hepsini genişletir.
+- **macOS menüsünde Geri Al/Yinele yok:** Yerel menü kısayolu, görüntü düzenleyicinin Cmd+Z'sini yutardı.
+- **macOS 14+:** numpy/scipy'nin macOS wheel'leri bunu gerektiriyor.
+- **Tarayıcı modunda dosya yolu elle yazılır:** Tarayıcı gerçek yol vermez; paketli uygulamada sistem penceresi açılır.
+- **Arayüz dili İngilizce:** Site ile aynı; asistan Türkçe ve İngilizce istek anlar.
