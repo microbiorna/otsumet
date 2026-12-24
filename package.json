@@ -1,0 +1,28 @@
+{
+  "name": "quantstudio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Quantify western blots, immunofluorescence and confocal stacks with ImageJ-equivalent math, in a guided desktop app for macOS and Windows.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "types": "node scripts/generate-types.mjs",
+    "rebrand": "node scripts/rebrand.mjs",
+    "build:sidecar": "node scripts/build-sidecar.mjs",
+    "audit:licenses": "node scripts/audit-licenses.mjs",
+    "test:scripts": "node --test scripts/*.test.mjs"
+  },
+  "homepage": "https://example.com",
+  "author": "Erdem Bayraktar",
+  "repository": {
+    "url": "git+https://github.com/your-org/quantstudio.git"
+  }
+}

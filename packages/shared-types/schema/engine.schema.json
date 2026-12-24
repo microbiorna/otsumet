@@ -1,0 +1,2679 @@
+{
+ "$defs": {
+  "AiProviderInfo": {
+   "properties": {
+    "detail": {
+     "title": "Detail",
+     "type": "string"
+    },
+    "id": {
+     "enum": [
+      "rules",
+      "anthropic",
+      "openai",
+      "ollama"
+     ],
+     "title": "Id",
+     "type": "string"
+    },
+    "label": {
+     "title": "Label",
+     "type": "string"
+    },
+    "models": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Models",
+     "type": "array"
+    },
+    "ready": {
+     "title": "Ready",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "id",
+    "label",
+    "ready",
+    "detail",
+    "models"
+   ],
+   "title": "AiProviderInfo",
+   "type": "object"
+  },
+  "AiRequest": {
+   "additionalProperties": false,
+   "properties": {
+    "api_key": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Used for this request only; never stored or logged.",
+     "title": "Api Key"
+    },
+    "image_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Image Id"
+    },
+    "model": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Model"
+    },
+    "provider": {
+     "default": "rules",
+     "enum": [
+      "rules",
+      "anthropic",
+      "openai",
+      "ollama"
+     ],
+     "title": "Provider",
+     "type": "string"
+    },
+    "text": {
+     "maxLength": 4000,
+     "minLength": 1,
+     "title": "Text",
+     "type": "string"
+    }
+   },
+   "required": [
+    "text"
+   ],
+   "title": "AiRequest",
+   "type": "object"
+  },
+  "AiResponse": {
+   "properties": {
+    "model": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Model"
+    },
+    "provider": {
+     "enum": [
+      "rules",
+      "anthropic",
+      "openai",
+      "ollama"
+     ],
+     "title": "Provider",
+     "type": "string"
+    },
+    "recipe": {
+     "$ref": "#/$defs/Recipe"
+    },
+    "steps": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Steps",
+     "type": "array"
+    },
+    "warnings": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Warnings",
+     "type": "array"
+    }
+   },
+   "required": [
+    "recipe",
+    "steps",
+    "provider",
+    "model",
+    "warnings"
+   ],
+   "title": "AiResponse",
+   "type": "object"
+  },
+  "AppliedThreshold": {
+   "properties": {
+    "histogram": {
+     "enum": [
+      "256",
+      "full"
+     ],
+     "title": "Histogram",
+     "type": "string"
+    },
+    "lower": {
+     "title": "Lower",
+     "type": "number"
+    },
+    "method": {
+     "title": "Method",
+     "type": "string"
+    },
+    "upper": {
+     "title": "Upper",
+     "type": "number"
+    }
+   },
+   "required": [
+    "method",
+    "histogram",
+    "lower",
+    "upper"
+   ],
+   "title": "AppliedThreshold",
+   "type": "object"
+  },
+  "BandModel": {
+   "additionalProperties": false,
+   "properties": {
+    "detected": {
+     "default": true,
+     "title": "Detected",
+     "type": "boolean"
+    },
+    "end": {
+     "title": "End",
+     "type": "integer"
+    },
+    "lane": {
+     "minimum": 1,
+     "title": "Lane",
+     "type": "integer"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "position": {
+     "title": "Position",
+     "type": "integer"
+    },
+    "start": {
+     "title": "Start",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "lane",
+    "name",
+    "start",
+    "end",
+    "position"
+   ],
+   "title": "BandModel",
+   "type": "object"
+  },
+  "BandResult": {
+   "properties": {
+    "area_px": {
+     "title": "Area Px",
+     "type": "integer"
+    },
+    "band": {
+     "title": "Band",
+     "type": "string"
+    },
+    "detected": {
+     "title": "Detected",
+     "type": "boolean"
+    },
+    "end": {
+     "title": "End",
+     "type": "integer"
+    },
+    "fold_change": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Fold Change"
+    },
+    "group": {
+     "title": "Group",
+     "type": "string"
+    },
+    "lane": {
+     "title": "Lane",
+     "type": "integer"
+    },
+    "lane_label": {
+     "title": "Lane Label",
+     "type": "string"
+    },
+    "mean": {
+     "title": "Mean",
+     "type": "number"
+    },
+    "normalized": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Normalized"
+    },
+    "position": {
+     "title": "Position",
+     "type": "integer"
+    },
+    "profile_area": {
+     "title": "Profile Area",
+     "type": "number"
+    },
+    "raw_int_den": {
+     "title": "Raw Int Den",
+     "type": "number"
+    },
+    "saturated_px": {
+     "title": "Saturated Px",
+     "type": "integer"
+    },
+    "start": {
+     "title": "Start",
+     "type": "integer"
+    },
+    "volume": {
+     "title": "Volume",
+     "type": "number"
+    }
+   },
+   "required": [
+    "lane",
+    "lane_label",
+    "group",
+    "band",
+    "start",
+    "end",
+    "position",
+    "detected",
+    "profile_area",
+    "volume",
+    "area_px",
+    "raw_int_den",
+    "mean",
+    "saturated_px",
+    "normalized",
+    "fold_change"
+   ],
+   "title": "BandResult",
+   "type": "object"
+  },
+  "Baseline": {
+   "properties": {
+    "band": {
+     "title": "Band",
+     "type": "string"
+    },
+    "end": {
+     "title": "End",
+     "type": "integer"
+    },
+    "start": {
+     "title": "Start",
+     "type": "integer"
+    },
+    "y0": {
+     "title": "Y0",
+     "type": "number"
+    },
+    "y1": {
+     "title": "Y1",
+     "type": "number"
+    }
+   },
+   "required": [
+    "band",
+    "start",
+    "end",
+    "y0",
+    "y1"
+   ],
+   "title": "Baseline",
+   "type": "object"
+  },
+  "BatchFile": {
+   "properties": {
+    "message": {
+     "default": "",
+     "title": "Message",
+     "type": "string"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "path": {
+     "title": "Path",
+     "type": "string"
+    },
+    "rows": {
+     "default": 0,
+     "title": "Rows",
+     "type": "integer"
+    },
+    "status": {
+     "enum": [
+      "pending",
+      "running",
+      "done",
+      "failed"
+     ],
+     "title": "Status",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "path",
+    "status"
+   ],
+   "title": "BatchFile",
+   "type": "object"
+  },
+  "BatchRequest": {
+   "additionalProperties": false,
+   "properties": {
+    "folder": {
+     "title": "Folder",
+     "type": "string"
+    },
+    "output_folder": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Output Folder"
+    },
+    "protocol": {
+     "$ref": "#/$defs/Protocol"
+    },
+    "recursive": {
+     "default": false,
+     "title": "Recursive",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "folder",
+    "protocol"
+   ],
+   "title": "BatchRequest",
+   "type": "object"
+  },
+  "BatchStatus": {
+   "properties": {
+    "completed": {
+     "title": "Completed",
+     "type": "integer"
+    },
+    "failed": {
+     "title": "Failed",
+     "type": "integer"
+    },
+    "files": {
+     "items": {
+      "$ref": "#/$defs/BatchFile"
+     },
+     "title": "Files",
+     "type": "array"
+    },
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "message": {
+     "default": "",
+     "title": "Message",
+     "type": "string"
+    },
+    "outputs": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Outputs",
+     "type": "array"
+    },
+    "state": {
+     "enum": [
+      "running",
+      "done",
+      "cancelled",
+      "failed"
+     ],
+     "title": "State",
+     "type": "string"
+    },
+    "total": {
+     "title": "Total",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "id",
+    "state",
+    "total",
+    "completed",
+    "failed",
+    "files",
+    "outputs"
+   ],
+   "title": "BatchStatus",
+   "type": "object"
+  },
+  "CalibrationRequest": {
+   "additionalProperties": false,
+   "properties": {
+    "pixel_size_um": {
+     "anyOf": [
+      {
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Pixel Size Um"
+    }
+   },
+   "title": "CalibrationRequest",
+   "type": "object"
+  },
+  "CellResult": {
+   "properties": {
+    "channels": {
+     "additionalProperties": {
+      "$ref": "#/$defs/RegionStats"
+     },
+     "title": "Channels",
+     "type": "object"
+    },
+    "label": {
+     "title": "Label",
+     "type": "integer"
+    },
+    "x": {
+     "title": "X",
+     "type": "number"
+    },
+    "y": {
+     "title": "Y",
+     "type": "number"
+    }
+   },
+   "required": [
+    "label",
+    "x",
+    "y",
+    "channels"
+   ],
+   "title": "CellResult",
+   "type": "object"
+  },
+  "ChannelHistogram": {
+   "properties": {
+    "bins": {
+     "items": {
+      "type": "integer"
+     },
+     "title": "Bins",
+     "type": "array"
+    },
+    "channel": {
+     "title": "Channel",
+     "type": "integer"
+    },
+    "max": {
+     "title": "Max",
+     "type": "number"
+    },
+    "min": {
+     "title": "Min",
+     "type": "number"
+    }
+   },
+   "required": [
+    "channel",
+    "bins",
+    "min",
+    "max"
+   ],
+   "title": "ChannelHistogram",
+   "type": "object"
+  },
+  "ChannelInfo": {
+   "properties": {
+    "color": {
+     "title": "Color",
+     "type": "string"
+    },
+    "display_max": {
+     "title": "Display Max",
+     "type": "number"
+    },
+    "display_min": {
+     "title": "Display Min",
+     "type": "number"
+    },
+    "index": {
+     "title": "Index",
+     "type": "integer"
+    },
+    "max": {
+     "title": "Max",
+     "type": "number"
+    },
+    "min": {
+     "title": "Min",
+     "type": "number"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    }
+   },
+   "required": [
+    "index",
+    "name",
+    "color",
+    "min",
+    "max",
+    "display_min",
+    "display_max"
+   ],
+   "title": "ChannelInfo",
+   "type": "object"
+  },
+  "ChannelSummary": {
+   "properties": {
+    "background": {
+     "title": "Background",
+     "type": "number"
+    },
+    "background_px": {
+     "title": "Background Px",
+     "type": "integer"
+    },
+    "channel": {
+     "title": "Channel",
+     "type": "integer"
+    },
+    "mean_ctcf": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Mean Ctcf"
+    },
+    "mean_intensity": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Mean Intensity"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "positive_count": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Positive Count"
+    },
+    "positive_percent": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Positive Percent"
+    },
+    "positivity_cutoff": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Positivity Cutoff"
+    },
+    "sd_ctcf": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Sd Ctcf"
+    }
+   },
+   "required": [
+    "channel",
+    "name",
+    "background",
+    "background_px",
+    "mean_ctcf",
+    "sd_ctcf",
+    "mean_intensity",
+    "positivity_cutoff",
+    "positive_count",
+    "positive_percent"
+   ],
+   "title": "ChannelSummary",
+   "type": "object"
+  },
+  "ColocalizationParams": {
+   "additionalProperties": false,
+   "properties": {
+    "channel_a": {
+     "default": 0,
+     "minimum": 0,
+     "title": "Channel A",
+     "type": "integer"
+    },
+    "channel_b": {
+     "default": 1,
+     "minimum": 0,
+     "title": "Channel B",
+     "type": "integer"
+    },
+    "projection": {
+     "default": "slice",
+     "enum": [
+      "slice",
+      "max",
+      "sum",
+      "mean"
+     ],
+     "title": "Projection",
+     "type": "string"
+    },
+    "roi": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Region"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "subtract_radius": {
+     "default": 0,
+     "maximum": 1000,
+     "minimum": 0,
+     "title": "Subtract Radius",
+     "type": "number"
+    },
+    "t": {
+     "default": 0,
+     "minimum": 0,
+     "title": "T",
+     "type": "integer"
+    },
+    "z": {
+     "default": 0,
+     "minimum": 0,
+     "title": "Z",
+     "type": "integer"
+    }
+   },
+   "title": "ColocalizationParams",
+   "type": "object"
+  },
+  "ColocalizationResult": {
+   "properties": {
+    "analysis_id": {
+     "title": "Analysis Id",
+     "type": "string"
+    },
+    "channel_a": {
+     "title": "Channel A",
+     "type": "integer"
+    },
+    "channel_b": {
+     "title": "Channel B",
+     "type": "integer"
+    },
+    "costes": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/CostesFit"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "m1": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "M1"
+    },
+    "m2": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "M2"
+    },
+    "n_pixels": {
+     "title": "N Pixels",
+     "type": "integer"
+    },
+    "params": {
+     "$ref": "#/$defs/ColocalizationParams"
+    },
+    "pearson": {
+     "title": "Pearson",
+     "type": "number"
+    },
+    "pearson_above": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Pearson Above"
+    },
+    "pearson_below": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Pearson Below"
+    },
+    "scatter": {
+     "$ref": "#/$defs/ScatterData"
+    },
+    "tm1": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Tm1"
+    },
+    "tm2": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Tm2"
+    },
+    "warnings": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Warnings",
+     "type": "array"
+    }
+   },
+   "required": [
+    "analysis_id",
+    "params",
+    "channel_a",
+    "channel_b",
+    "n_pixels",
+    "pearson",
+    "pearson_above",
+    "pearson_below",
+    "m1",
+    "m2",
+    "tm1",
+    "tm2",
+    "costes",
+    "scatter",
+    "warnings"
+   ],
+   "title": "ColocalizationResult",
+   "type": "object"
+  },
+  "CostesFit": {
+   "properties": {
+    "intercept": {
+     "title": "Intercept",
+     "type": "number"
+    },
+    "slope": {
+     "title": "Slope",
+     "type": "number"
+    },
+    "threshold_a": {
+     "title": "Threshold A",
+     "type": "number"
+    },
+    "threshold_b": {
+     "title": "Threshold B",
+     "type": "number"
+    }
+   },
+   "required": [
+    "slope",
+    "intercept",
+    "threshold_a",
+    "threshold_b"
+   ],
+   "title": "CostesFit",
+   "type": "object"
+  },
+  "DemoRequest": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "western_blot",
+      "immunofluorescence"
+     ],
+     "title": "Kind",
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind"
+   ],
+   "title": "DemoRequest",
+   "type": "object"
+  },
+  "DetectRequest": {
+   "additionalProperties": false,
+   "properties": {
+    "channel": {
+     "default": 0,
+     "minimum": 0,
+     "title": "Channel",
+     "type": "integer"
+    },
+    "dark_background": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Dark Background"
+    },
+    "expected_lanes": {
+     "anyOf": [
+      {
+       "maximum": 60,
+       "minimum": 1,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Expected Lanes"
+    },
+    "min_band_height": {
+     "default": 0.03,
+     "exclusiveMinimum": 0,
+     "maximum": 1,
+     "title": "Min Band Height",
+     "type": "number"
+    }
+   },
+   "title": "DetectRequest",
+   "type": "object"
+  },
+  "DetectResponse": {
+   "properties": {
+    "bands": {
+     "items": {
+      "$ref": "#/$defs/BandModel"
+     },
+     "title": "Bands",
+     "type": "array"
+    },
+    "dark_background": {
+     "title": "Dark Background",
+     "type": "boolean"
+    },
+    "lanes": {
+     "items": {
+      "$ref": "#/$defs/LaneModel"
+     },
+     "title": "Lanes",
+     "type": "array"
+    },
+    "warnings": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Warnings",
+     "type": "array"
+    }
+   },
+   "required": [
+    "lanes",
+    "bands",
+    "dark_background",
+    "warnings"
+   ],
+   "title": "DetectResponse",
+   "type": "object"
+  },
+  "ErrorResponse": {
+   "properties": {
+    "detail": {
+     "title": "Detail",
+     "type": "string"
+    }
+   },
+   "required": [
+    "detail"
+   ],
+   "title": "ErrorResponse",
+   "type": "object"
+  },
+  "ExportRequest": {
+   "additionalProperties": false,
+   "properties": {
+    "analysis_id": {
+     "title": "Analysis Id",
+     "type": "string"
+    },
+    "format": {
+     "enum": [
+      "csv",
+      "xlsx",
+      "svg",
+      "png",
+      "json",
+      "md"
+     ],
+     "title": "Format",
+     "type": "string"
+    },
+    "overwrite": {
+     "default": false,
+     "title": "Overwrite",
+     "type": "boolean"
+    },
+    "path": {
+     "title": "Path",
+     "type": "string"
+    }
+   },
+   "required": [
+    "analysis_id",
+    "format",
+    "path"
+   ],
+   "title": "ExportRequest",
+   "type": "object"
+  },
+  "ExportResponse": {
+   "properties": {
+    "bytes": {
+     "title": "Bytes",
+     "type": "integer"
+    },
+    "path": {
+     "title": "Path",
+     "type": "string"
+    }
+   },
+   "required": [
+    "path",
+    "bytes"
+   ],
+   "title": "ExportResponse",
+   "type": "object"
+  },
+  "GroupSummary": {
+   "properties": {
+    "band": {
+     "title": "Band",
+     "type": "string"
+    },
+    "group": {
+     "title": "Group",
+     "type": "string"
+    },
+    "mean": {
+     "title": "Mean",
+     "type": "number"
+    },
+    "n": {
+     "title": "N",
+     "type": "integer"
+    },
+    "sd": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Sd"
+    },
+    "sem": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Sem"
+    },
+    "values": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Values",
+     "type": "array"
+    }
+   },
+   "required": [
+    "band",
+    "group",
+    "n",
+    "mean",
+    "sd",
+    "sem",
+    "values"
+   ],
+   "title": "GroupSummary",
+   "type": "object"
+  },
+  "Health": {
+   "properties": {
+    "app": {
+     "title": "App",
+     "type": "string"
+    },
+    "cellpose": {
+     "title": "Cellpose",
+     "type": "boolean"
+    },
+    "cellpose_device": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Cellpose Device"
+    },
+    "status": {
+     "const": "ok",
+     "title": "Status",
+     "type": "string"
+    },
+    "supported_extensions": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Supported Extensions",
+     "type": "array"
+    },
+    "version": {
+     "title": "Version",
+     "type": "string"
+    }
+   },
+   "required": [
+    "status",
+    "app",
+    "version",
+    "cellpose",
+    "cellpose_device",
+    "supported_extensions"
+   ],
+   "title": "Health",
+   "type": "object"
+  },
+  "ImageInfo": {
+   "properties": {
+    "bit_depth": {
+     "title": "Bit Depth",
+     "type": "integer"
+    },
+    "channels": {
+     "items": {
+      "$ref": "#/$defs/ChannelInfo"
+     },
+     "title": "Channels",
+     "type": "array"
+    },
+    "dark_background": {
+     "title": "Dark Background",
+     "type": "boolean"
+    },
+    "dtype": {
+     "title": "Dtype",
+     "type": "string"
+    },
+    "format": {
+     "title": "Format",
+     "type": "string"
+    },
+    "height": {
+     "title": "Height",
+     "type": "integer"
+    },
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "lossy": {
+     "title": "Lossy",
+     "type": "boolean"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "path": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Path"
+    },
+    "pixel_size_um": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Pixel Size Um"
+    },
+    "series": {
+     "title": "Series",
+     "type": "integer"
+    },
+    "series_names": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Series Names",
+     "type": "array"
+    },
+    "sha256": {
+     "title": "Sha256",
+     "type": "string"
+    },
+    "time_points": {
+     "title": "Time Points",
+     "type": "integer"
+    },
+    "warnings": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Warnings",
+     "type": "array"
+    },
+    "width": {
+     "title": "Width",
+     "type": "integer"
+    },
+    "z_slices": {
+     "title": "Z Slices",
+     "type": "integer"
+    },
+    "z_step_um": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Z Step Um"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "path",
+    "format",
+    "sha256",
+    "width",
+    "height",
+    "channels",
+    "z_slices",
+    "time_points",
+    "bit_depth",
+    "dtype",
+    "pixel_size_um",
+    "z_step_um",
+    "series",
+    "series_names",
+    "lossy",
+    "dark_background",
+    "warnings"
+   ],
+   "title": "ImageInfo",
+   "type": "object"
+  },
+  "ImmunofluorescenceParams": {
+   "additionalProperties": false,
+   "properties": {
+    "background_roi": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Region"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "cell_expansion_px": {
+     "default": 0,
+     "maximum": 500,
+     "minimum": 0,
+     "title": "Cell Expansion Px",
+     "type": "number"
+    },
+    "measure_channels": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "integer"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Channels to measure; null means all.",
+     "title": "Measure Channels"
+    },
+    "nuclear_channel": {
+     "default": 0,
+     "minimum": 0,
+     "title": "Nuclear Channel",
+     "type": "integer"
+    },
+    "positivity": {
+     "items": {
+      "$ref": "#/$defs/PositivityRule"
+     },
+     "title": "Positivity",
+     "type": "array"
+    },
+    "projection": {
+     "default": "slice",
+     "enum": [
+      "slice",
+      "max",
+      "sum",
+      "mean"
+     ],
+     "title": "Projection",
+     "type": "string"
+    },
+    "segmentation": {
+     "$ref": "#/$defs/SegmentationParams"
+    },
+    "t": {
+     "default": 0,
+     "minimum": 0,
+     "title": "T",
+     "type": "integer"
+    },
+    "z": {
+     "default": 0,
+     "description": "Zero-based slice, used when projection is 'slice'.",
+     "minimum": 0,
+     "title": "Z",
+     "type": "integer"
+    }
+   },
+   "title": "ImmunofluorescenceParams",
+   "type": "object"
+  },
+  "ImmunofluorescenceResult": {
+   "properties": {
+    "analysis_id": {
+     "title": "Analysis Id",
+     "type": "string"
+    },
+    "cells": {
+     "items": {
+      "$ref": "#/$defs/CellResult"
+     },
+     "title": "Cells",
+     "type": "array"
+    },
+    "count": {
+     "title": "Count",
+     "type": "integer"
+    },
+    "params": {
+     "$ref": "#/$defs/ImmunofluorescenceParams"
+    },
+    "segmentation_engine": {
+     "enum": [
+      "threshold",
+      "cellpose"
+     ],
+     "title": "Segmentation Engine",
+     "type": "string"
+    },
+    "summary": {
+     "items": {
+      "$ref": "#/$defs/ChannelSummary"
+     },
+     "title": "Summary",
+     "type": "array"
+    },
+    "threshold": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/AppliedThreshold"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "warnings": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Warnings",
+     "type": "array"
+    }
+   },
+   "required": [
+    "analysis_id",
+    "params",
+    "count",
+    "cells",
+    "summary",
+    "threshold",
+    "segmentation_engine",
+    "warnings"
+   ],
+   "title": "ImmunofluorescenceResult",
+   "type": "object"
+  },
+  "LaneModel": {
+   "additionalProperties": false,
+   "properties": {
+    "group": {
+     "default": "",
+     "title": "Group",
+     "type": "string"
+    },
+    "index": {
+     "minimum": 1,
+     "title": "Index",
+     "type": "integer"
+    },
+    "label": {
+     "default": "",
+     "title": "Label",
+     "type": "string"
+    },
+    "width": {
+     "minimum": 2,
+     "title": "Width",
+     "type": "integer"
+    },
+    "x": {
+     "title": "X",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "index",
+    "x",
+    "width"
+   ],
+   "title": "LaneModel",
+   "type": "object"
+  },
+  "LaneProfile": {
+   "properties": {
+    "baselines": {
+     "items": {
+      "$ref": "#/$defs/Baseline"
+     },
+     "title": "Baselines",
+     "type": "array"
+    },
+    "lane": {
+     "title": "Lane",
+     "type": "integer"
+    },
+    "values": {
+     "items": {
+      "type": "number"
+     },
+     "title": "Values",
+     "type": "array"
+    }
+   },
+   "required": [
+    "lane",
+    "values",
+    "baselines"
+   ],
+   "title": "LaneProfile",
+   "type": "object"
+  },
+  "LicenseRequest": {
+   "additionalProperties": false,
+   "properties": {
+    "key": {
+     "maxLength": 2000,
+     "minLength": 8,
+     "title": "Key",
+     "type": "string"
+    }
+   },
+   "required": [
+    "key"
+   ],
+   "title": "LicenseRequest",
+   "type": "object"
+  },
+  "LicenseState": {
+   "properties": {
+    "features": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Features",
+     "type": "array"
+    },
+    "holder": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Holder"
+    },
+    "message": {
+     "default": "",
+     "title": "Message",
+     "type": "string"
+    },
+    "plan": {
+     "enum": [
+      "free",
+      "pro",
+      "lab",
+      "developer"
+     ],
+     "title": "Plan",
+     "type": "string"
+    },
+    "valid_until": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Valid Until"
+    }
+   },
+   "required": [
+    "plan",
+    "features"
+   ],
+   "title": "LicenseState",
+   "type": "object"
+  },
+  "MeasureRequest": {
+   "additionalProperties": false,
+   "properties": {
+    "background_region": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Region"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "channels": {
+     "anyOf": [
+      {
+       "items": {
+        "type": "integer"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Channels"
+    },
+    "projection": {
+     "default": "slice",
+     "enum": [
+      "slice",
+      "max",
+      "sum",
+      "mean"
+     ],
+     "title": "Projection",
+     "type": "string"
+    },
+    "regions": {
+     "items": {
+      "$ref": "#/$defs/RegionInput"
+     },
+     "title": "Regions",
+     "type": "array"
+    },
+    "t": {
+     "default": 0,
+     "minimum": 0,
+     "title": "T",
+     "type": "integer"
+    },
+    "z": {
+     "default": 0,
+     "minimum": 0,
+     "title": "Z",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "regions"
+   ],
+   "title": "MeasureRequest",
+   "type": "object"
+  },
+  "MeasureResponse": {
+   "properties": {
+    "analysis_id": {
+     "title": "Analysis Id",
+     "type": "string"
+    },
+    "background": {
+     "anyOf": [
+      {
+       "additionalProperties": {
+        "type": "number"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Background"
+    },
+    "results": {
+     "items": {
+      "$ref": "#/$defs/RegionResult"
+     },
+     "title": "Results",
+     "type": "array"
+    }
+   },
+   "required": [
+    "analysis_id",
+    "results"
+   ],
+   "title": "MeasureResponse",
+   "type": "object"
+  },
+  "OpenImageRequest": {
+   "additionalProperties": false,
+   "properties": {
+    "path": {
+     "title": "Path",
+     "type": "string"
+    },
+    "series": {
+     "default": 0,
+     "minimum": 0,
+     "title": "Series",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "path"
+   ],
+   "title": "OpenImageRequest",
+   "type": "object"
+  },
+  "PathRequest": {
+   "additionalProperties": false,
+   "properties": {
+    "path": {
+     "title": "Path",
+     "type": "string"
+    }
+   },
+   "required": [
+    "path"
+   ],
+   "title": "PathRequest",
+   "type": "object"
+  },
+  "PositivityRule": {
+   "additionalProperties": false,
+   "properties": {
+    "channel": {
+     "minimum": 0,
+     "title": "Channel",
+     "type": "integer"
+    },
+    "threshold": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Mean intensity cutoff per cell; null picks one automatically.",
+     "title": "Threshold"
+    }
+   },
+   "required": [
+    "channel"
+   ],
+   "title": "PositivityRule",
+   "type": "object"
+  },
+  "Protocol": {
+   "additionalProperties": false,
+   "description": "A saved, repeatable analysis. Exactly the parameter block that matches ``kind`` is used.",
+   "properties": {
+    "colocalization": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ColocalizationParams"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "immunofluorescence": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ImmunofluorescenceParams"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "kind": {
+     "enum": [
+      "western_blot",
+      "immunofluorescence",
+      "colocalization"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "name": {
+     "default": "Untitled protocol",
+     "title": "Name",
+     "type": "string"
+    },
+    "schema_version": {
+     "const": 1,
+     "default": 1,
+     "title": "Schema Version",
+     "type": "integer"
+    },
+    "western_blot": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/WesternBlotParams"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    }
+   },
+   "required": [
+    "kind"
+   ],
+   "title": "Protocol",
+   "type": "object"
+  },
+  "ProtocolFile": {
+   "additionalProperties": false,
+   "properties": {
+    "path": {
+     "title": "Path",
+     "type": "string"
+    },
+    "protocol": {
+     "$ref": "#/$defs/Protocol"
+    }
+   },
+   "required": [
+    "path",
+    "protocol"
+   ],
+   "title": "ProtocolFile",
+   "type": "object"
+  },
+  "Recipe": {
+   "additionalProperties": false,
+   "description": "What the assistant proposes: parameters only. It has no field that could hold a measurement.",
+   "properties": {
+    "assumptions": {
+     "description": "Choices made where the request was silent.",
+     "items": {
+      "type": "string"
+     },
+     "title": "Assumptions",
+     "type": "array"
+    },
+    "colocalization": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ColocalizationParams"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "immunofluorescence": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ImmunofluorescenceParams"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "kind": {
+     "anyOf": [
+      {
+       "enum": [
+        "western_blot",
+        "immunofluorescence",
+        "colocalization"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Kind"
+    },
+    "message": {
+     "default": "",
+     "description": "One or two sentences to the user, in the language of the request.",
+     "title": "Message",
+     "type": "string"
+    },
+    "understood": {
+     "description": "False when the request is not an analysis this app can run.",
+     "title": "Understood",
+     "type": "boolean"
+    },
+    "western_blot": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/WesternBlotParams"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    }
+   },
+   "required": [
+    "understood"
+   ],
+   "title": "Recipe",
+   "type": "object"
+  },
+  "Region": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "enum": [
+      "rect",
+      "ellipse",
+      "polygon"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "points": {
+     "items": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+     },
+     "title": "Points",
+     "type": "array"
+    }
+   },
+   "required": [
+    "kind",
+    "points"
+   ],
+   "title": "Region",
+   "type": "object"
+  },
+  "RegionInput": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "rect",
+      "ellipse",
+      "polygon"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "name": {
+     "default": "",
+     "title": "Name",
+     "type": "string"
+    },
+    "points": {
+     "items": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+     },
+     "title": "Points",
+     "type": "array"
+    }
+   },
+   "required": [
+    "kind",
+    "points",
+    "id"
+   ],
+   "title": "RegionInput",
+   "type": "object"
+  },
+  "RegionResult": {
+   "properties": {
+    "channel": {
+     "title": "Channel",
+     "type": "integer"
+    },
+    "id": {
+     "title": "Id",
+     "type": "string"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "stats": {
+     "$ref": "#/$defs/RegionStats"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "channel",
+    "stats"
+   ],
+   "title": "RegionResult",
+   "type": "object"
+  },
+  "RegionStats": {
+   "properties": {
+    "area": {
+     "title": "Area",
+     "type": "number"
+    },
+    "area_fraction": {
+     "title": "Area Fraction",
+     "type": "number"
+    },
+    "area_px": {
+     "title": "Area Px",
+     "type": "integer"
+    },
+    "circularity": {
+     "title": "Circularity",
+     "type": "number"
+    },
+    "ctcf": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Ctcf"
+    },
+    "feret": {
+     "title": "Feret",
+     "type": "number"
+    },
+    "feret_angle": {
+     "title": "Feret Angle",
+     "type": "number"
+    },
+    "int_den": {
+     "title": "Int Den",
+     "type": "number"
+    },
+    "max": {
+     "title": "Max",
+     "type": "number"
+    },
+    "mean": {
+     "title": "Mean",
+     "type": "number"
+    },
+    "median": {
+     "title": "Median",
+     "type": "number"
+    },
+    "min": {
+     "title": "Min",
+     "type": "number"
+    },
+    "min_feret": {
+     "title": "Min Feret",
+     "type": "number"
+    },
+    "mode": {
+     "title": "Mode",
+     "type": "number"
+    },
+    "perimeter": {
+     "title": "Perimeter",
+     "type": "number"
+    },
+    "positive": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Positive"
+    },
+    "raw_int_den": {
+     "title": "Raw Int Den",
+     "type": "number"
+    },
+    "std": {
+     "title": "Std",
+     "type": "number"
+    },
+    "x": {
+     "title": "X",
+     "type": "number"
+    },
+    "y": {
+     "title": "Y",
+     "type": "number"
+    }
+   },
+   "required": [
+    "area",
+    "area_px",
+    "mean",
+    "std",
+    "min",
+    "max",
+    "median",
+    "mode",
+    "int_den",
+    "raw_int_den",
+    "area_fraction",
+    "perimeter",
+    "circularity",
+    "feret",
+    "min_feret",
+    "feret_angle",
+    "x",
+    "y"
+   ],
+   "title": "RegionStats",
+   "type": "object"
+  },
+  "ReportResponse": {
+   "properties": {
+    "audit": {
+     "additionalProperties": true,
+     "title": "Audit",
+     "type": "object"
+    },
+    "methods": {
+     "title": "Methods",
+     "type": "string"
+    }
+   },
+   "required": [
+    "methods",
+    "audit"
+   ],
+   "title": "ReportResponse",
+   "type": "object"
+  },
+  "ScatterData": {
+   "properties": {
+    "counts": {
+     "items": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "title": "Counts",
+     "type": "array"
+    },
+    "x_max": {
+     "title": "X Max",
+     "type": "number"
+    },
+    "x_min": {
+     "title": "X Min",
+     "type": "number"
+    },
+    "y_max": {
+     "title": "Y Max",
+     "type": "number"
+    },
+    "y_min": {
+     "title": "Y Min",
+     "type": "number"
+    }
+   },
+   "required": [
+    "counts",
+    "x_min",
+    "x_max",
+    "y_min",
+    "y_max"
+   ],
+   "title": "ScatterData",
+   "type": "object"
+  },
+  "SegmentationParams": {
+   "additionalProperties": false,
+   "properties": {
+    "background_radius": {
+     "default": 0,
+     "maximum": 1000,
+     "minimum": 0,
+     "title": "Background Radius",
+     "type": "number"
+    },
+    "blur_sigma": {
+     "default": 0,
+     "maximum": 50,
+     "minimum": 0,
+     "title": "Blur Sigma",
+     "type": "number"
+    },
+    "diameter": {
+     "anyOf": [
+      {
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Diameter"
+    },
+    "engine": {
+     "default": "threshold",
+     "enum": [
+      "threshold",
+      "cellpose"
+     ],
+     "title": "Engine",
+     "type": "string"
+    },
+    "exclude_edges": {
+     "default": false,
+     "title": "Exclude Edges",
+     "type": "boolean"
+    },
+    "fill_holes": {
+     "default": true,
+     "title": "Fill Holes",
+     "type": "boolean"
+    },
+    "histogram": {
+     "default": "256",
+     "enum": [
+      "256",
+      "full"
+     ],
+     "title": "Histogram",
+     "type": "string"
+    },
+    "manual_threshold": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Manual Threshold"
+    },
+    "max_area_px": {
+     "anyOf": [
+      {
+       "minimum": 1,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Max Area Px"
+    },
+    "method": {
+     "default": "Otsu",
+     "enum": [
+      "Default",
+      "Otsu",
+      "Triangle",
+      "Yen",
+      "Li",
+      "IsoData",
+      "Moments"
+     ],
+     "title": "Method",
+     "type": "string"
+    },
+    "min_area_px": {
+     "default": 50,
+     "minimum": 1,
+     "title": "Min Area Px",
+     "type": "integer"
+    },
+    "use_watershed": {
+     "default": true,
+     "title": "Use Watershed",
+     "type": "boolean"
+    }
+   },
+   "title": "SegmentationParams",
+   "type": "object"
+  },
+  "ThresholdRequest": {
+   "additionalProperties": false,
+   "properties": {
+    "channel": {
+     "default": 0,
+     "minimum": 0,
+     "title": "Channel",
+     "type": "integer"
+    },
+    "dark_background": {
+     "default": true,
+     "title": "Dark Background",
+     "type": "boolean"
+    },
+    "histogram": {
+     "default": "256",
+     "enum": [
+      "256",
+      "full"
+     ],
+     "title": "Histogram",
+     "type": "string"
+    },
+    "method": {
+     "default": "Otsu",
+     "enum": [
+      "Default",
+      "Otsu",
+      "Triangle",
+      "Yen",
+      "Li",
+      "IsoData",
+      "Moments"
+     ],
+     "title": "Method",
+     "type": "string"
+    },
+    "projection": {
+     "default": "slice",
+     "enum": [
+      "slice",
+      "max",
+      "sum",
+      "mean"
+     ],
+     "title": "Projection",
+     "type": "string"
+    },
+    "t": {
+     "default": 0,
+     "minimum": 0,
+     "title": "T",
+     "type": "integer"
+    },
+    "z": {
+     "default": 0,
+     "minimum": 0,
+     "title": "Z",
+     "type": "integer"
+    }
+   },
+   "title": "ThresholdRequest",
+   "type": "object"
+  },
+  "ThresholdResponse": {
+   "properties": {
+    "all_methods": {
+     "additionalProperties": {
+      "type": "number"
+     },
+     "title": "All Methods",
+     "type": "object"
+    },
+    "foreground_percent": {
+     "title": "Foreground Percent",
+     "type": "number"
+    },
+    "foreground_px": {
+     "title": "Foreground Px",
+     "type": "integer"
+    },
+    "histogram": {
+     "enum": [
+      "256",
+      "full"
+     ],
+     "title": "Histogram",
+     "type": "string"
+    },
+    "lower": {
+     "title": "Lower",
+     "type": "number"
+    },
+    "method": {
+     "title": "Method",
+     "type": "string"
+    },
+    "upper": {
+     "title": "Upper",
+     "type": "number"
+    }
+   },
+   "required": [
+    "method",
+    "histogram",
+    "lower",
+    "upper",
+    "foreground_px",
+    "foreground_percent",
+    "all_methods"
+   ],
+   "title": "ThresholdResponse",
+   "type": "object"
+  },
+  "WesternBlotParams": {
+   "additionalProperties": false,
+   "description": "Everything needed to repeat a blot analysis. Lanes and bands are filled in once detected.",
+   "properties": {
+    "band_names": {
+     "description": "Names for the band rows, top to bottom.",
+     "items": {
+      "type": "string"
+     },
+     "title": "Band Names",
+     "type": "array"
+    },
+    "bands": {
+     "items": {
+      "$ref": "#/$defs/BandModel"
+     },
+     "title": "Bands",
+     "type": "array"
+    },
+    "channel": {
+     "default": 0,
+     "minimum": 0,
+     "title": "Channel",
+     "type": "integer"
+    },
+    "control_group": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Control Group"
+    },
+    "dark_background": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Dark Background"
+    },
+    "expected_lanes": {
+     "anyOf": [
+      {
+       "maximum": 60,
+       "minimum": 1,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Expected Lanes"
+    },
+    "lane_groups": {
+     "description": "Group of each lane, left to right.",
+     "items": {
+      "type": "string"
+     },
+     "title": "Lane Groups",
+     "type": "array"
+    },
+    "lanes": {
+     "items": {
+      "$ref": "#/$defs/LaneModel"
+     },
+     "title": "Lanes",
+     "type": "array"
+    },
+    "method": {
+     "default": "gel_analyzer",
+     "enum": [
+      "gel_analyzer",
+      "rolling_ball",
+      "local_edge"
+     ],
+     "title": "Method",
+     "type": "string"
+    },
+    "min_band_height": {
+     "default": 0.03,
+     "exclusiveMinimum": 0,
+     "maximum": 1,
+     "title": "Min Band Height",
+     "type": "number"
+    },
+    "reference_band": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Loading control used for normalisation, for example GAPDH.",
+     "title": "Reference Band"
+    },
+    "rolling_radius": {
+     "default": 50,
+     "exclusiveMinimum": 0,
+     "maximum": 1000,
+     "title": "Rolling Radius",
+     "type": "number"
+    }
+   },
+   "title": "WesternBlotParams",
+   "type": "object"
+  },
+  "WesternBlotResult": {
+   "properties": {
+    "analysis_id": {
+     "title": "Analysis Id",
+     "type": "string"
+    },
+    "control_group": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Control Group"
+    },
+    "method": {
+     "enum": [
+      "gel_analyzer",
+      "rolling_ball",
+      "local_edge"
+     ],
+     "title": "Method",
+     "type": "string"
+    },
+    "params": {
+     "$ref": "#/$defs/WesternBlotParams"
+    },
+    "profiles": {
+     "items": {
+      "$ref": "#/$defs/LaneProfile"
+     },
+     "title": "Profiles",
+     "type": "array"
+    },
+    "reference_band": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Reference Band"
+    },
+    "rows": {
+     "items": {
+      "$ref": "#/$defs/BandResult"
+     },
+     "title": "Rows",
+     "type": "array"
+    },
+    "summary": {
+     "items": {
+      "$ref": "#/$defs/GroupSummary"
+     },
+     "title": "Summary",
+     "type": "array"
+    },
+    "warnings": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Warnings",
+     "type": "array"
+    }
+   },
+   "required": [
+    "analysis_id",
+    "params",
+    "rows",
+    "summary",
+    "profiles",
+    "control_group",
+    "reference_band",
+    "method",
+    "warnings"
+   ],
+   "title": "WesternBlotResult",
+   "type": "object"
+  }
+ },
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Engine contracts"
+}

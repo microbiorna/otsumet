@@ -1,0 +1,34 @@
+# Progress
+
+## Faz 1 — İskelet, marka, lisans, demo veri
+- [x] Git deposu, `.gitignore`, `origin`
+- [x] `brand.config.json`, `scripts/rebrand.mjs` + testleri
+- [x] `LICENSE` (AGPL-3.0 tam metin), `COMMERCIAL-LICENSE.md`, `CONTRIBUTING.md` (CLA)
+- [x] `packages/shared-types` iskeleti
+- [x] `generate_demo_data.py` + demo TIFF'ler ve ground truth
+- [x] `generate_fiji_macros.py` + `.ijm` makroları
+- [x] Makroların gerçek Fiji'de çalıştırılması ve referans CSV'ler
+
+## Faz 2 — Python motoru
+- [x] `.venv`, `pyproject.toml`
+- [x] `core/`: eşikleme, arka plan, ölçüm, jel profili, kolokalizasyon
+- [x] `io/`: TIFF/OME-TIFF/PNG/JPEG + CZI/LIF adaptörleri
+- [x] `modules/`: Western blot, IF, batch, export, AI
+- [x] FastAPI + token'lı sidecar el sıkışması
+- [x] `engine.spec` + `build-sidecar.mjs`
+- [x] pytest doğruluk paketi yeşil
+
+## Faz 3 — Masaüstü
+- [ ] Tauri v2 yapılandırması ve Rust kabuğu
+- [ ] WebGL2 kanvas, HUD, ROI/şerit araçları
+- [ ] Western blot, IF, batch akışları; AI, export, lisans panelleri
+- [ ] `tsc`, build, tarayıcıda uçtan uca deneme
+
+## Faz 4 — Web sitesi
+- [ ] `/`, `/pricing`, `/download`, `/docs`, `/licensing`
+- [ ] Build ve görsel kontrol
+
+## Faz 5 — Yayın hattı ve son doğrulama
+- [ ] Kök `package.json`, `Makefile`, `ci.yml`, `release.yml`
+- [ ] Lisans denetimi
+- [ ] Tüm test ve build'ler baştan sona yeşil

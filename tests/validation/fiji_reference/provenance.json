@@ -1,0 +1,21 @@
+{
+ "imagej": "1.54p",
+ "coloc2": "3.1.0",
+ "generated": "2026-12-24",
+ "platform": "Darwin arm64",
+ "input_sha256_pixels": {
+  "demo_wb.tif": "50b9859a35f226af2965e7026b972e2acc27624ca87e558c2ef89cf5d7b3b563",
+  "demo_if_zstack.tif": "e5f2cc157a291f5facc879f6d71863d31c89f12340f6fa59e7c8d2636cb242de",
+  "demo_if_labels.tif": "1851c1d115dc9dc2c682d3408eefb1b5e74e9bb692c54f9c8a813c52faf908b7",
+  "phantom_measure.tif": "157ccddea9a1989c3e6c150c186922d6eedd22631f8dc048e00f1e80ce27b3bb",
+  "phantom_measure_labels.tif": "53c5bce34eb7af1344fb33811c30d631af7729df4669ce49ee6f42064bd861d4",
+  "phantom_blobs.tif": "6edaeefe39495f5f2c767cc32e28d6ae05cb174c32357821f8df76032d8637e8",
+  "phantom_background16.tif": "a2f3b0be275af46487ae656c400e55a349f09efc90cb65c8fd4a237415f8a0be",
+  "phantom_background32.tif": "b45b83990a0abfe98e6145a07d782795faac0ddd74f0ba0adb06483838696896",
+  "phantom_pearson.tif": "ff7b38e5d0675fde4fe15acff5b44aae66ac3e04cb0996f57f7f8c7ab2ee9153",
+  "phantom_manders.tif": "fac6a05080e3afc8f9f4bef3df9029ab077330cdf7ec829e2636f55e1901a269",
+  "coloc_a.tif": "b4473790d4e4240f08ff09799dbaa65fda69e0903539550ea923878b54f77408",
+  "coloc_b.tif": "e56eaa7b0151abf1ce893c024bdf075e2e0cbbd391d3f2ea5fbc5df67239078d",
+  "dapi_slice.tif": "476a45f8bd2ac4a277862f981d6a45f0970d888a93bd64a86fda56c04610b144"
+ }
+}

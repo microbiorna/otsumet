@@ -1,0 +1,45 @@
+dataset,regression,quantity,value
+demo,Costes,slope,0.8639824721018464
+demo,Costes,intercept,195.3258981766512
+demo,Costes,ch1max,1305
+demo,Costes,ch2max,1323
+demo,Costes,Pearson's R value (no threshold),0.47433753294677033
+demo,Costes,Pearson's R value (below threshold),1.2584626600654271E-6
+demo,Costes,Pearson's R value (above threshold),0.24613286148475289
+demo,Costes,Manders' M1 (Above zero intensity of Ch2),1.0
+demo,Costes,Manders' M2 (Above zero intensity of Ch1),1.0
+demo,Costes,Manders' tM1 (Above autothreshold of Ch2),0.4953342921545597
+demo,Costes,Manders' tM2 (Above autothreshold of Ch1),0.45818728819766535
+demo,Bisection,slope,0.8639824721018464
+demo,Bisection,intercept,195.3258981766512
+demo,Bisection,ch1max,1305
+demo,Bisection,ch2max,1323
+demo,Bisection,Pearson's R value (no threshold),0.47433753294677033
+demo,Bisection,Pearson's R value (below threshold),1.2584626600654271E-6
+demo,Bisection,Pearson's R value (above threshold),0.24613286148475289
+demo,Bisection,Manders' M1 (Above zero intensity of Ch2),1.0
+demo,Bisection,Manders' M2 (Above zero intensity of Ch1),1.0
+demo,Bisection,Manders' tM1 (Above autothreshold of Ch2),0.4953342921545597
+demo,Bisection,Manders' tM2 (Above autothreshold of Ch1),0.45818728819766535
+pearson,Costes,slope,1.2159656840236868
+pearson,Costes,intercept,-319.3174983354693
+pearson,Costes,ch1max,17382
+pearson,Costes,ch2max,20816
+pearson,Costes,Pearson's R value (no threshold),0.5999998027641473
+pearson,Costes,Pearson's R value (below threshold),3.637412530930674E-5
+pearson,Costes,Pearson's R value (above threshold),0.4432246605888591
+pearson,Costes,Manders' M1 (Above zero intensity of Ch2),1.0
+pearson,Costes,Manders' M2 (Above zero intensity of Ch1),0.9999904734296952
+pearson,Costes,Manders' tM1 (Above autothreshold of Ch2),0.7985232105794328
+pearson,Costes,Manders' tM2 (Above autothreshold of Ch1),0.7815725809818955
+pearson,Bisection,slope,1.2159656840236868
+pearson,Bisection,intercept,-319.3174983354693
+pearson,Bisection,ch1max,17381
+pearson,Bisection,ch2max,20816
+pearson,Bisection,Pearson's R value (no threshold),0.5999998027641473
+pearson,Bisection,Pearson's R value (below threshold),-4.71400928503008E-5
+pearson,Bisection,Pearson's R value (above threshold),0.4432246605888591
+pearson,Bisection,Manders' M1 (Above zero intensity of Ch2),1.0
+pearson,Bisection,Manders' M2 (Above zero intensity of Ch1),0.9999904734296952
+pearson,Bisection,Manders' tM1 (Above autothreshold of Ch2),0.7985232105794328
+pearson,Bisection,Manders' tM2 (Above autothreshold of Ch1),0.7816244672207224

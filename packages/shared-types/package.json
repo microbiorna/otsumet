@@ -1,0 +1,14 @@
+{
+  "name": "@workspace/shared-types",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "TypeScript types and JSON Schema generated from the engine's pydantic models",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema.json": "./schema/engine.schema.json"
+  },
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "devDependencies": { "json-schema-to-typescript": "^15.0.4", "typescript": "^7.1.2" }
+}

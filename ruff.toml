@@ -1,0 +1,8 @@
+line-length = 120
+target-version = "py312"
+extend-exclude = ["node_modules", "apps", "packages"]
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B", "NPY", "RUF"]
+# Long lines are left to judgement; the rest fight scientific notation (σ, µ, ×) in text.
+ignore = ["E501", "RUF001", "RUF002", "RUF003", "RUF005", "B008", "RUF012"]

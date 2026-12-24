@@ -1,0 +1,14 @@
+{
+  "$comment": "Single source of truth for all brand strings. Edit, then run `npm run rebrand` (or `make rebrand`).",
+  "name": "QuantStudio",
+  "slug": "quantstudio",
+  "tagline": "ImageJ-exact measurement without the ImageJ interface",
+  "description": "Quantify western blots, immunofluorescence and confocal stacks with ImageJ-equivalent math, in a guided desktop app for macOS and Windows.",
+  "domain": "example.com",
+  "email": "hello@example.com",
+  "githubUrl": "https://github.com/your-org/quantstudio",
+  "bundleIdentifier": "com.example.quantstudio",
+  "copyrightHolder": "Erdem Bayraktar",
+  "copyrightYear": "2026",
+  "version": "0.1.0"
+}
