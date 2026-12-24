@@ -66,7 +66,7 @@ def _number(pattern: str, text: str) -> float | None:
 
 
 def _channels(text: str, image: ImageInfo | None) -> list[int]:
-    """Channels named in the text, in order of appearance: by name, dye colour, or number."""
+    """Channels named in the text, in order of appearance: by name, dye color, or number."""
     hits: list[tuple[int, int]] = []
     if image:
         for ch in image.channels:
@@ -74,8 +74,8 @@ def _channels(text: str, image: ImageInfo | None) -> list[int]:
             if len(name) >= 2 and not name.startswith("channel ") and (i := text.find(name)) >= 0:
                 hits.append((i, ch.index))
                 continue
-            colour = _HEX.get(ch.color.lower())
-            if colour and (m := re.search(_COLORS[colour], text)):
+            color = _HEX.get(ch.color.lower())
+            if color and (m := re.search(_COLORS[color], text)):
                 hits.append((m.start(), ch.index))
     for m in re.finditer(r"(?:channels?|ch|c|kanal)\s*\.?\s*(\d)|(\d)\s*\.?\s*(?:kanal|channel)", text):
         index = int(m.group(1) or m.group(2)) - 1
@@ -190,7 +190,11 @@ def parse_rules(text: str, image: ImageInfo | None = None) -> Recipe:
             seg.engine = "cellpose"
         if re.search(r"16[\s-]?bit hist|full hist|tam hist", t):
             seg.histogram = "full"
-        size = _number(r"(?:min\w*\s*(?:size|area|alan|boyut)?|larger than|bigger than|en az)\D{0,12}(\d+)\s*(?:px|pixels?|piksel)", t) or _number(r"(\d+)\s*(?:px|pixels?|piksel)\w*\s*(?:'?den|dan)?\s*(?:küçük|small)", t)
+        size = (
+            _number(r"(?:min\w*\s*(?:size|area|alan\w*|boyut\w*)?|larger than|bigger than|at least|en az)\D{0,12}(\d+)\s*(?:px|pixels?|piksel)", t)
+            or _number(r"(?:under|below|smaller than|less than|fewer than)\s*(\d+)\s*(?:px|pixels?)", t)
+            or _number(r"(\d+)\s*(?:px|piksel)\w*(?:\s*'?[dt][ea]n)?\s*(?:küçük|az)", t)
+        )
         if size:
             seg.min_area_px = max(int(size), 1)
         if re.search(r"exclude[^.]*edges?|on edges?|kenar\w*[^.]*(hariç|çıkar|dahil etme)", t):

@@ -6,6 +6,7 @@
  */
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
@@ -24,11 +25,17 @@ if (process.argv.includes("--native")) {
     process.exit(1);
   }
   const engine = spawn(python, ["-m", "engine", "--watch-stdin"], { cwd: join(root, "services/engine"), stdio: ["pipe", "pipe", "inherit"] });
-  engine.once("exit", (code) => process.exit(code ?? 1));
+  let ui = null;
+  engine.once("exit", (code) => {
+    ui?.kill();
+    process.exit(code ?? 1);
+  });
   createInterface({ input: engine.stdout }).once("line", (line) => {
     const { port, token } = JSON.parse(line);
     console.log(`Engine ready on 127.0.0.1:${port}`);
-    const ui = spawn(npx, ["vite"], { cwd: desktop, stdio: "inherit", shell: windows, env: { ...process.env, VITE_ENGINE_URL: `http://127.0.0.1:${port}`, VITE_ENGINE_TOKEN: token } });
+    // Vite is started directly rather than through npx, so that stopping it really stops it.
+    const vite = join(dirname(createRequire(import.meta.url).resolve("vite/package.json")), "bin/vite.js");
+    ui = spawn(process.execPath, [vite], { cwd: desktop, stdio: "inherit", env: { ...process.env, VITE_ENGINE_URL: `http://127.0.0.1:${port}`, VITE_ENGINE_TOKEN: token } });
     ui.once("exit", (code) => {
       engine.stdin.end();
       process.exit(code ?? 0);

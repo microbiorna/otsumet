@@ -103,7 +103,7 @@ def segment(
 
 
 def expand_labels(labels: np.ndarray, distance: float) -> np.ndarray:
-    """Grows each nucleus by ``distance`` pixels without crossing into its neighbour."""
+    """Grows each nucleus by ``distance`` pixels without crossing into its neighbor."""
     if distance <= 0:
         return labels
     dist, (iy, ix) = ndi.distance_transform_edt(labels == 0, return_indices=True)

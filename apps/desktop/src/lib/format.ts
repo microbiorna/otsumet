@@ -4,7 +4,7 @@ const group = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 
 export const integer = (v: number) => group.format(v);
 
-/** A raw grey level: integers as they are, floats with just enough decimals. */
+/** A raw gray level: integers as they are, floats with just enough decimals. */
 export const gray = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(Math.abs(v) < 10 ? 4 : 2));
 
 export function fixed(v: number | null | undefined, digits = 2): string {

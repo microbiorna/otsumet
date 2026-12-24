@@ -25,8 +25,8 @@
 - [x] `tsc`, build, tarayıcıda uçtan uca deneme
 
 ## Faz 4 — Web sitesi
-- [ ] `/`, `/pricing`, `/download`, `/docs`, `/licensing`
-- [ ] Build ve görsel kontrol
+- [x] `/`, `/pricing`, `/download`, `/docs`, `/licensing`
+- [x] Build ve görsel kontrol (axe: 0 ihlal; mobil ve masaüstü, iki tema)
 
 ## Faz 5 — Yayın hattı ve son doğrulama
 - [ ] Kök `package.json`, `Makefile`, `ci.yml`, `release.yml`

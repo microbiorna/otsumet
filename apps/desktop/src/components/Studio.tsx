@@ -30,7 +30,7 @@ export function Studio({ onSettings }: { onSettings: () => void }) {
             <Divider />
           </>
         )}
-        <Panel id="viewer" minSize={320}><Viewer /></Panel>
+        <Panel id="viewer" minSize={320}><main className="size-full"><Viewer /></main></Panel>
         <Divider />
         <Panel id="inspector" defaultSize={384} minSize={320} maxSize={640} groupResizeBehavior="preserve-pixel-size"><Inspector /></Panel>
       </Group>
@@ -57,7 +57,7 @@ function Toolbar({ onSettings, left, onLeft }: { onSettings: () => void; left: b
       <div data-tauri-drag-region className="flex min-w-0 items-center gap-1">
         <Tooltip label="Start screen"><Button variant="ghost" size="icon" aria-label="Start screen" onClick={goHome}><House /></Button></Tooltip>
         <Tooltip label={left ? "Hide channels" : "Show channels"} keys={chord("B")}><Button variant="ghost" size="icon" aria-label="Toggle channel panel" aria-pressed={left} onClick={onLeft} data-shortcut="toggle-left"><PanelLeft /></Button></Tooltip>
-        <span className="ml-1.5 truncate font-medium" title={image?.path ?? undefined}>{image?.name}</span>
+        <h1 className="ml-1.5 truncate font-medium" title={image?.path ?? undefined}>{image?.name}</h1>
         {series.length > 1 && image?.path && <Select label="Series" className="ml-2 w-40" value={String(image.series)} options={series.map((n, i) => ({ value: String(i), label: n }))} onChange={(v) => void openImage(image.path!, mode, Number(v))} />}
       </div>
       <div role="toolbar" aria-label="Tools" className="flex items-center gap-0.5">
@@ -87,7 +87,7 @@ const TABS: { id: PanelTab; label: string }[] = [
 function Inspector() {
   const { tab, running, error } = useStudio();
   return (
-    <aside className="flex h-full flex-col bg-panel">
+    <aside aria-label="Analysis" className="flex h-full flex-col bg-panel">
       <div role="tablist" aria-label="Analysis" className="relative flex h-10 shrink-0 items-stretch border-b px-1.5">
         {TABS.map((t, i) => (
           <button
@@ -104,7 +104,7 @@ function Inspector() {
             {t.label}
           </button>
         ))}
-        {running && <span role="status" aria-label="Analysing" className="absolute inset-x-0 -bottom-px h-px overflow-hidden"><span className="absolute inset-y-0 w-1/4 animate-[sweep_1.1s_linear_infinite] bg-text" /></span>}
+        {running && <span role="status" aria-label="Analyzing" className="absolute inset-x-0 -bottom-px h-px overflow-hidden"><span className="absolute inset-y-0 w-1/4 animate-[sweep_1.1s_linear_infinite] bg-text" /></span>}
       </div>
       {error && (
         <div role="alert" className="flex items-start justify-between gap-3 border-b px-3 py-2.5">

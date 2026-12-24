@@ -130,7 +130,7 @@ def test_background(case, tif, fiji_image) -> None:
     if image.dtype == np.float32:
         assert diff.max() < 2e-4  # ImageJ computes in single precision
     else:
-        assert diff.max() <= 1  # a grey level, where float32 rounding falls on the other side of .5
+        assert diff.max() <= 1  # a gray level, where float32 rounding falls on the other side of .5
         assert (diff > 0).mean() < 0.0025
 
 
@@ -166,7 +166,7 @@ def test_projections(data_dir: Path, fiji_dir: Path) -> None:
     for r in rows(fiji_dir / "projections.csv"):
         p = image.project(int(r["channel"]), names[r["projection"]]).astype(np.float64)
         assert p.mean() == pytest.approx(float(r["Mean"]), rel=1e-6)
-        # ImageJ lists the maximum of an averaged composite as a whole grey level.
+        # ImageJ lists the maximum of an averaged composite as a whole gray level.
         assert (np.rint(p.max()) if r["projection"].startswith("Average") else p.max()) == pytest.approx(float(r["Max"]), rel=1e-6)
         assert p.sum() == pytest.approx(float(r["RawIntDen"]), rel=1e-6)
 
@@ -188,7 +188,7 @@ def test_coloc2(dataset: str, fiji_dir: Path, tif) -> None:
     assert c.m1 == pytest.approx(ref("Manders' M1 (Above zero intensity of Ch2)"), abs=1e-12)
     assert c.m2 == pytest.approx(ref("Manders' M2 (Above zero intensity of Ch1)"), abs=1e-12)
     assert c.costes.slope == pytest.approx(ref("slope"), rel=3e-5)
-    # Coloc 2's own Costes and Bisection searches differ by one grey level on these images.
+    # Coloc 2's own Costes and Bisection searches differ by one gray level on these images.
     assert abs(c.costes.ch1 - ref("ch1max")) <= 1
     assert abs(c.costes.ch2 - ref("ch2max")) <= 1
     assert c.tm1 == pytest.approx(ref("Manders' tM1 (Above autothreshold of Ch2)"), abs=1e-4)

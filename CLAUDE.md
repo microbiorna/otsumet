@@ -38,5 +38,5 @@ make rebrand        # apply brand.config.json
 
 - After changing a pydantic model run `make types`.
 - Numbers in the UI use the mono font with tabular figures (`className="num"`).
-- Colour in the UI is reserved for fluorescence channels and data; chrome stays neutral.
+- Color in the UI is reserved for fluorescence channels and data; chrome stays neutral.
 - Record non-obvious choices as one line in `DECISIONS.md`.

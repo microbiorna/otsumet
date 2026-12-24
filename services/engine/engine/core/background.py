@@ -3,7 +3,7 @@
 Both algorithms follow the public-domain ImageJ 1.x ``BackgroundSubtracter`` (S. Sternberg
 1983; M. Castle and M. Schmid), re-expressed as array operations in float64:
 
-* **Rolling ball** is a grey-scale opening of the (shrunken) image with a ball.
+* **Rolling ball** is a gray-scale opening of the (shrunken) image with a ball.
 * **Sliding paraboloid** replaces the ball with parabolas slid along rows, columns and
   both diagonals. A parabola ``-c*x**2`` sliding under a line touches exactly the vertices
   of the lower convex hull of ``v + c*x**2``, so each pass is a hull computation.
@@ -66,7 +66,7 @@ def _shrink(img: np.ndarray, f: int) -> np.ndarray:
 
 
 def _opening(img: np.ndarray, ball: np.ndarray) -> np.ndarray:
-    """Grey opening with a non-flat structuring element; outside pixels never constrain the ball."""
+    """Gray opening with a non-flat structuring element; outside pixels never constrain the ball."""
     r = ball.shape[0] // 2
     h, w = img.shape
     padded = np.pad(img, 2 * r, constant_values=np.inf)

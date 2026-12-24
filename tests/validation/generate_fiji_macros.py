@@ -160,7 +160,7 @@ xs = newArray({', '.join(str(lane['x']) for lane in lanes)});
 laneWidth = {lanes[0]['width']};
 bandY = newArray({', '.join(str(int(b['y'])) for b in lanes[0]['bands'].values())});
 bandName = newArray({', '.join(f'"{b}"' for b in lanes[0]['bands'])});
-half = 45; // rows from the band centre to each valley point
+half = 45; // rows from the band center to each valley point
 open(data + "demo_wb.tif");
 run("Set Scale...", "distance=0 known=0 unit=pixel");
 areas = "lane,band,start,end,area\\n";

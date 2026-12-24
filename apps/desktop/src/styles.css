@@ -5,8 +5,8 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
- * The chrome is neutral on purpose: a tinted interface shifts how channel colours are
- * perceived. Colour appears only in fluorescence channels and in charts.
+ * The chrome is neutral on purpose: a tinted interface shifts how channel colors are
+ * perceived. Color appears only in fluorescence channels and in charts.
  */
 :root {
   --bg: #090b0e;
@@ -39,7 +39,7 @@
   --line-strong: rgba(12, 17, 24, 0.2);
   --text: #12161c;
   --muted: #4c5562;
-  --faint: #646d7a;
+  --faint: #5c6572;
   --ink: #fbfbfc;
   --solid: #171b22;
   --stage: #d4d8de;

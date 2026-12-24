@@ -28,6 +28,15 @@ def test_english_cell_count(stack) -> None:
     assert (p.projection, p.segmentation.method, p.segmentation.use_watershed, p.segmentation.exclude_edges) == ("max", "Triangle", False, True)
 
 
+@pytest.mark.parametrize(
+    "text",
+    ["count nuclei, skip anything under 100 pixels", "count nuclei larger than 100 px", "count cells, min size 100 px", "çekirdekleri say, 100 pikselden küçük olanları atla", "hücreleri say, en az 100 piksel", "count nuclei, ignore those smaller than 100 px"],
+)
+def test_size_limits(stack, text) -> None:
+    p = ai.interpret(text, stack).recipe.immunofluorescence
+    assert p is not None and p.segmentation.min_area_px == 100
+
+
 def test_blot_groups_and_loading_control() -> None:
     r = ai.interpret("Quantify the blot, normalize to GAPDH, lanes 1-2 are control, 3-4 siRNA, 5-6 Drug 1x").recipe
     p = r.western_blot
@@ -43,7 +52,7 @@ def test_turkish_blot() -> None:
     assert (p.method, p.rolling_radius, p.expected_lanes, p.reference_band) == ("rolling_ball", 40, 8, "β-actin")
 
 
-def test_colocalization_by_colour(stack) -> None:
+def test_colocalization_by_color(stack) -> None:
     p = ai.interpret("Kolokalizasyon: yeşil ile macenta kanal, slice 4", stack).recipe.colocalization
     assert p is not None and (p.channel_a, p.channel_b, p.z) == (1, 2, 3)
 

@@ -18,13 +18,13 @@ def read(path: Path, series: int = 0) -> ImageData:
             im = im.convert("RGB")
         elif im.mode in ("CMYK", "YCbCr"):
             im = im.convert("RGB")
-            warnings.append("Converted from a print colour space to RGB; intensities are approximate.")
+            warnings.append("Converted from a print color space to RGB; intensities are approximate.")
         data = np.asarray(im)
         mode = im.mode
     if data.dtype == np.int32 and data.min() >= 0 and data.max() <= 65535:  # Pillow widens some 16-bit PNGs
         data = data.astype(np.uint16)
     if path.suffix.lower() == ".png" and mode in ("RGB", "RGBA"):
-        with path.open("rb") as f:  # Pillow silently reduces 16-bit colour PNGs to 8 bits
+        with path.open("rb") as f:  # Pillow silently reduces 16-bit color PNGs to 8 bits
             if f.read(26)[24] == 16:
                 import imagecodecs
 
@@ -37,7 +37,7 @@ def read(path: Path, series: int = 0) -> ImageData:
         if data.shape[2] in (2, 4):  # drop alpha
             data = data[..., : data.shape[2] - 1]
         if data.shape[2] == 3 and (data[..., 0] == data[..., 1]).all() and (data[..., 1] == data[..., 2]).all():
-            data = data[..., 0]  # a grey image saved as RGB
+            data = data[..., 0]  # a gray image saved as RGB
         elif data.shape[2] == 3:
             names = ["Red", "Green", "Blue"]
         else:

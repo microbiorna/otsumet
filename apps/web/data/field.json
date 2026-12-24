@@ -1,0 +1,43 @@
+{
+ "width": 416,
+ "height": 234,
+ "pixelSizeUm": 0.207,
+ "cells": [
+  4,
+  5,
+  6,
+  7,
+  9,
+  10,
+  11,
+  12,
+  14
+ ],
+ "first": 6,
+ "channels": [
+  {
+   "name": "DAPI",
+   "color": "#3b82ff",
+   "min": 267,
+   "max": 15350,
+   "top": 18587,
+   "background": 310.07870809522706
+  },
+  {
+   "name": "Marker",
+   "color": "#22e36b",
+   "min": 227,
+   "max": 10697,
+   "top": 19840,
+   "background": 260.5578896058679
+  },
+  {
+   "name": "Partner",
+   "color": "#ff3df0",
+   "min": 252,
+   "max": 11150,
+   "top": 24227,
+   "background": 285.98251837425516
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-"""Western blot densitometry: find lanes and bands, integrate, normalise, compare groups."""
+"""Western blot densitometry: find lanes and bands, integrate, normalize, compare groups."""
 
 from __future__ import annotations
 
@@ -74,27 +74,27 @@ def detect_lanes(image: np.ndarray, dark_background: bool, expected: int | None 
     widths = np.array([b - a for a, b in segments])
     typical = float(np.median(widths))
     segments = [s for s, n in zip(segments, widths, strict=True) if n >= 0.4 * typical]
-    centres = [(a + b) / 2 for a, b in segments]
-    if len(centres) >= 3:  # fill gaps that are a whole number of lane pitches wide
-        pitch = float(np.median(np.diff(centres)))
-        filled = [centres[0]]
-        for c in centres[1:]:
+    centers = [(a + b) / 2 for a, b in segments]
+    if len(centers) >= 3:  # fill gaps that are a whole number of lane pitches wide
+        pitch = float(np.median(np.diff(centers)))
+        filled = [centers[0]]
+        for c in centers[1:]:
             missing = round((c - filled[-1]) / pitch) - 1
             step = (c - filled[-1]) / (missing + 1)
             filled += [filled[-1] + step * (k + 1) for k in range(max(missing, 0))]
             filled.append(c)
-        centres = filled
+        centers = filled
         width = min(1.12 * typical, 0.94 * pitch)
     else:
         width = 1.12 * typical
-    if expected and expected != len(centres) and expected > 1:
-        pitch = (centres[-1] - centres[0]) / (expected - 1) if len(centres) > 1 else image.shape[1] / expected
-        first = centres[0] if len(centres) > 1 else pitch / 2
-        centres = [first + i * pitch for i in range(expected)]
+    if expected and expected != len(centers) and expected > 1:
+        pitch = (centers[-1] - centers[0]) / (expected - 1) if len(centers) > 1 else image.shape[1] / expected
+        first = centers[0] if len(centers) > 1 else pitch / 2
+        centers = [first + i * pitch for i in range(expected)]
         width = min(width, 0.94 * pitch)
     w = max(round(width), 4)
     out = []
-    for i, c in enumerate(centres, start=1):
+    for i, c in enumerate(centers, start=1):
         x = int(np.clip(round(c - w / 2), 0, image.shape[1] - w))
         out.append(Lane(i, x, w))
     return out
@@ -117,8 +117,8 @@ def detect_bands(image: np.ndarray, lanes: list[Lane], dark_background: bool, mi
     rows: list[list[tuple[int, gel.Peak]]] = [[found[0]]]
     for item in found[1:]:
         row = rows[-1]
-        centre = float(np.mean([p.position for _, p in row]))
-        if item[1].position - centre <= 0.45 * typical and item[0] not in {i for i, _ in row}:
+        center = float(np.mean([p.position for _, p in row]))
+        if item[1].position - center <= 0.45 * typical and item[0] not in {i for i, _ in row}:
             row.append(item)
         else:
             rows.append([item])
@@ -168,7 +168,7 @@ def quantify(
     image: np.ndarray, lanes: list[Lane], bands: list[Band], *, dark_background: bool, method: str = "gel_analyzer",
     rolling_radius: float = 50.0, reference_band: str | None = None, control_group: str | None = None,
 ) -> dict:
-    """Integrates every band and derives normalised values and fold changes.
+    """Integrates every band and derives normalized values and fold changes.
 
     ``method``
         ``gel_analyzer``  profile area above the valley-to-valley line (ImageJ's Gel Analyzer);
@@ -177,7 +177,7 @@ def quantify(
                           that floor is measured just outside the band and removed;
         ``local_edge``    2D sum minus the median of the rows just outside the band.
 
-    All three report ``volume`` in grey levels summed over pixels, so they are comparable:
+    All three report ``volume`` in gray levels summed over pixels, so they are comparable:
     a profile area times the lane width is a 2D volume.
     """
     if method not in ("gel_analyzer", "rolling_ball", "local_edge"):
@@ -229,7 +229,7 @@ def quantify(
         for r in rows:
             ref = reference.get(r["lane"], 0.0)
             if ref <= 0:
-                warnings.append(f"Lane {r['lane']}: the loading control has no signal, so the lane cannot be normalised.")
+                warnings.append(f"Lane {r['lane']}: the loading control has no signal, so the lane cannot be normalized.")
             else:
                 r["normalized"] = r["volume"] / ref
 
@@ -261,7 +261,7 @@ def quantify(
                 "band": name, "group": g, "n": len(v), "mean": float(np.mean(v)), "sd": sd,
                 "sem": sd / math.sqrt(len(v)) if sd is not None else None, "values": v,
             })
-    sign = 1.0 if dark_background else -1.0  # back to the image's own grey levels for plotting
+    sign = 1.0 if dark_background else -1.0  # back to the image's own gray levels for plotting
     return {
         "rows": rows, "summary": summary, "control_group": control, "reference_band": reference_band, "method": method,
         "profiles": [

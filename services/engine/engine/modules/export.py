@@ -125,7 +125,7 @@ def methods(a: Analysis) -> str:
     p, r, img = a.params, a.result, a.image
     bits = {"uint8": "8-bit", "uint16": "16-bit", "float32": "32-bit floating-point"}.get(img["dtype"], img["dtype"])
     cite = f"{brand()['name']} v{__version__} ({brand()['copyrightHolder']}, https://{brand()['domain']})"
-    raw = f"Images were analysed in {cite}. All measurements were made on the raw {bits} pixel values in double precision; display adjustments did not affect quantification."
+    raw = f"Images were analyzed in {cite}. All measurements were made on the raw {bits} pixel values in double precision; display adjustments did not affect quantification."
     if a.kind == "western_blot":
         lanes = len(p["lanes"])
         how = {
@@ -135,7 +135,7 @@ def methods(a: Analysis) -> str:
         }[p["method"]]
         text = f"{raw} Densitometry was performed on {lanes} lanes. {how}"
         if r["reference_band"]:
-            text += f" Band signals were normalised to {r['reference_band']} in the same lane."
+            text += f" Band signals were normalized to {r['reference_band']} in the same lane."
         text += f" Values are expressed as fold change relative to {('the mean of the ' + r['control_group'] + ' group') if r['control_group'] else 'the first lane'}."
     elif a.kind == "colocalization":
         names = img["channels"]
@@ -144,7 +144,7 @@ def methods(a: Analysis) -> str:
             text += f" Background was subtracted with the rolling-ball algorithm (radius {p['subtract_radius']:g} pixels)."
         text += " Pearson's correlation coefficient and Manders' overlap coefficients M1 and M2 (Manders et al., 1993) were calculated."
         if r["costes"]:
-            text += f" Thresholded coefficients tM1 and tM2 were obtained with the automatic regression method of Costes et al. (2004), which set thresholds of {r['costes']['threshold_a']:.0f} and {r['costes']['threshold_b']:.0f} grey levels."
+            text += f" Thresholded coefficients tM1 and tM2 were obtained with the automatic regression method of Costes et al. (2004), which set thresholds of {r['costes']['threshold_a']:.0f} and {r['costes']['threshold_b']:.0f} gray levels."
     elif a.kind == "immunofluorescence":
         names, s = img["channels"], p["segmentation"]
         text = f"{raw} Nuclei were segmented in the {names[p['nuclear_channel']]} channel on {_plane_text(p)}"
@@ -152,7 +152,7 @@ def methods(a: Analysis) -> str:
             text += " with Cellpose (Stringer et al., 2021)."
         else:
             t = r["threshold"]
-            text += f" by {'a manual threshold' if t['method'] == 'Manual' else 'the ' + t['method'] + ' threshold'} ({t['lower']:.0f} grey levels)"
+            text += f" by {'a manual threshold' if t['method'] == 'Manual' else 'the ' + t['method'] + ' threshold'} ({t['lower']:.0f} gray levels)"
             text += ", and touching nuclei were separated by a distance-transform watershed." if s["use_watershed"] else "."
         text += f" Objects smaller than {s['min_area_px']} pixels{' and objects touching the image border' if s['exclude_edges'] else ''} were excluded."
         if p["cell_expansion_px"]:
@@ -160,7 +160,7 @@ def methods(a: Analysis) -> str:
         text += f" In total {r['count']} cells were measured. Corrected total cell fluorescence was calculated as CTCF = raw integrated density − (cell area × mean background intensity), with background measured in {'a user-defined cell-free region' if p['background_roi'] else 'cell-free areas of the same image'}."
         for x in r["summary"]:
             if x["positivity_cutoff"] is not None:
-                text += f" Cells with a mean {x['name']} intensity of at least {x['positivity_cutoff']:.0f} grey levels were scored as positive."
+                text += f" Cells with a mean {x['name']} intensity of at least {x['positivity_cutoff']:.0f} gray levels were scored as positive."
     else:
         text = f"{raw} Integrated density was calculated as area × mean intensity and raw integrated density as the sum of pixel values, following ImageJ definitions."
     if img["pixel_size_um"]:
@@ -230,7 +230,7 @@ def _figure_coloc(a: Analysis, plt: Any) -> Any:
         ax.plot(x, c["slope"] * x + c["intercept"], color="#d9480f", linewidth=1)
         ax.axvline(c["threshold_a"], color=MUTED, linewidth=0.7, linestyle=(0, (4, 3)))
         ax.axhline(c["threshold_b"], color=MUTED, linewidth=0.7, linestyle=(0, (4, 3)))
-    ax.set(xlim=(s["x_min"], s["x_max"]), ylim=(s["y_min"], s["y_max"]), xlabel=f"{names[r['channel_a']]} (grey levels)", ylabel=f"{names[r['channel_b']]} (grey levels)")
+    ax.set(xlim=(s["x_min"], s["x_max"]), ylim=(s["y_min"], s["y_max"]), xlabel=f"{names[r['channel_a']]} (gray levels)", ylabel=f"{names[r['channel_b']]} (gray levels)")
     tm = f", tM1 = {r['tm1']:.3f}, tM2 = {r['tm2']:.3f}" if r["tm1"] is not None else ""
     ax.set_title(f"r = {r['pearson']:.3f}{tm}", fontsize=8, loc="left")
     fig.colorbar(image, ax=ax, label="log10(pixels + 1)", shrink=0.85)
@@ -255,7 +255,7 @@ def _figure_if(a: Analysis, plt: Any) -> Any:
         if len(values):
             ax.hlines(np.median(values), -0.26, 0.26, color=INK, linewidth=1.2)
         ax.set(xlim=(-0.5, 0.5), xticks=[], title=s["name"])
-        ax.set_ylabel("CTCF (grey levels)")
+        ax.set_ylabel("CTCF (gray levels)")
     fig.tight_layout()
     return fig
 
@@ -265,7 +265,7 @@ def _figure_regions(a: Analysis, plt: Any) -> Any:
     fig, ax = plt.subplots(figsize=(max(2.8, 0.45 * len(rows) + 1), 2.6))
     ax.bar(range(len(rows)), [x["stats"]["mean"] for x in rows], width=0.62, color="#d5dbe3", edgecolor=INK, linewidth=0.8)
     ax.set_xticks(range(len(rows)), [f"{x['name']}\n{a.image['channels'][x['channel']]}" for x in rows], fontsize=7)
-    ax.set_ylabel("Mean intensity (grey levels)")
+    ax.set_ylabel("Mean intensity (gray levels)")
     return fig
 
 

@@ -12,7 +12,7 @@ xs = newArray(44, 166, 288, 410, 532, 654, 776, 898);
 laneWidth = 96;
 bandY = newArray(218, 446);
 bandName = newArray("target", "GAPDH");
-half = 45; // rows from the band centre to each valley point
+half = 45; // rows from the band center to each valley point
 open(data + "demo_wb.tif");
 run("Set Scale...", "distance=0 known=0 unit=pixel");
 areas = "lane,band,start,end,area\n";

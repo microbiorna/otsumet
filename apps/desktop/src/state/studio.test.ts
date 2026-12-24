@@ -76,7 +76,7 @@ describe("editing", () => {
     setGroup([1], "KO");
     expect(useStudio.getState().wb.control_group).toBe("KO");
   });
-  it("gives a hand-drawn lane the band rows of its neighbours", () => {
+  it("gives a hand-drawn lane the band rows of its neighbors", () => {
     useStudio.setState({ mode: "western_blot", wb: { lanes: [{ index: 1, x: 50, width: 10 }], bands: [{ lane: 1, name: "A", start: 10, end: 20, position: 15 }] } });
     addLane(5, 10);
     const { lanes, bands } = useStudio.getState().wb;

@@ -48,7 +48,7 @@ export function Welcome({ onSettings }: { onSettings: () => void }) {
           <div className="grid content-start gap-4 sm:grid-cols-2">
             <Workflow
               wide image={blotImage} ratio="aspect-[980/410]" alt="Western blot with a target band row and a GAPDH row in eight lanes" title="Western blot"
-              text="Find lanes and bands, normalise to a loading control, compare groups." onOpen={() => void openFromDialog("western_blot")} onDemo={() => void openDemo("western_blot")}
+              text="Find lanes and bands, normalize to a loading control, compare groups." onOpen={() => void openFromDialog("western_blot")} onDemo={() => void openDemo("western_blot")}
             />
             <Workflow
               image={cellsImage} ratio="aspect-[1240/632]" alt="Fluorescence image of cells with blue nuclei, green and magenta vesicles" title="Cells and confocal stacks"

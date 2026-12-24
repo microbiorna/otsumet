@@ -1,4 +1,4 @@
-/** Lookup tables. They colour the preview only; the engine never sees them. */
+/** Lookup tables. They color the preview only; the engine never sees them. */
 
 export type LutId = "gray" | "inverted" | "blue" | "green" | "red" | "magenta" | "yellow" | "cyan" | "viridis" | "fire";
 
@@ -27,7 +27,7 @@ export const LUTS: Record<LutId, { name: string; swatch: string; at: (t: number)
 
 export const LUT_IDS = Object.keys(LUTS) as LutId[];
 
-/** The engine suggests a colour per channel; pick the matching table. */
+/** The engine suggests a color per channel; pick the matching table. */
 export const lutForColor = (color: string): LutId => LUT_IDS.find((id) => id !== "gray" && LUTS[id].swatch === color.toLowerCase()) ?? "gray";
 
 /** RGBA rows of 256 entries, one per table, for upload as a texture. */

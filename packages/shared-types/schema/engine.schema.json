@@ -2576,7 +2576,7 @@
       }
      ],
      "default": null,
-     "description": "Loading control used for normalisation, for example GAPDH.",
+     "description": "Loading control used for normalization, for example GAPDH.",
      "title": "Reference Band"
     },
     "rolling_radius": {

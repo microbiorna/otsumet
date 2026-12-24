@@ -36,13 +36,13 @@ describe("scale bar", () => {
 });
 
 describe("lookup tables", () => {
-  it("run from black to the channel colour", () => {
+  it("run from black to the channel color", () => {
     expect(LUTS.green.at(0)).toEqual([0, 0, 0]);
     expect(LUTS.green.at(1)).toEqual([0x22, 0xe3, 0x6b]);
     expect(LUTS.inverted.at(0)).toEqual([255, 255, 255]);
     expect(lutTexture()).toHaveLength(LUT_IDS.length * 1024);
   });
-  it("match the engine's suggested colours", () => {
+  it("match the engine's suggested colors", () => {
     expect(lutForColor("#3B82FF")).toBe("blue");
     expect(lutForColor("#123456")).toBe("gray");
   });

@@ -1,5 +1,5 @@
 /**
- * GPU viewer. Raw planes are uploaded once as 32-bit floats; contrast, gamma, colour and
+ * GPU viewer. Raw planes are uploaded once as 32-bit floats; contrast, gamma, color and
  * cell outlines are computed per screen pixel in the shader. Dragging a slider therefore
  * changes a uniform and nothing else, which is why it stays at the display's frame rate
  * and cannot alter the data.

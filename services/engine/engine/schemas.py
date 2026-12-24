@@ -201,7 +201,7 @@ class WesternBlotParams(Strict):
     expected_lanes: int | None = Field(None, ge=1, le=60)
     min_band_height: float = Field(0.03, gt=0, le=1)
     band_names: list[str] = Field(default_factory=list, description="Names for the band rows, top to bottom.")
-    reference_band: str | None = Field(None, description="Loading control used for normalisation, for example GAPDH.")
+    reference_band: str | None = Field(None, description="Loading control used for normalization, for example GAPDH.")
     lane_groups: list[str] = Field(default_factory=list, description="Group of each lane, left to right.")
     control_group: str | None = None
     lanes: list[LaneModel] = Field(default_factory=list)

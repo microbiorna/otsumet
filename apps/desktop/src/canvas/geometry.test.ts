@@ -20,7 +20,7 @@ describe("view", () => {
     expect(after[1]).toBeCloseTo(before[1], 9);
     expect(zoomAt(view, anchor, 1e9).scale).toBe(MAX_SCALE);
   });
-  it("fits and centres", () => {
+  it("fits and centers", () => {
     const v = fitView({ width: 1000, height: 500 }, { width: 1056, height: 900 });
     expect(v.scale).toBe(1);
     expect(v.y).toBe(200);

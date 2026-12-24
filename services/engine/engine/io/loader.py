@@ -89,7 +89,7 @@ def sha256_file(path: Path) -> str:
 
 
 def make_image(data: np.ndarray, axes: str, **meta: object) -> ImageData:
-    """Normalises any axis order to TZCYX and freezes the array against accidental writes."""
+    """Normalizes any axis order to TZCYX and freezes the array against accidental writes."""
     axes = axes.upper()
     if data.dtype == bool:
         data = data.astype(np.uint8) * 255
@@ -133,7 +133,7 @@ def make_image(data: np.ndarray, axes: str, **meta: object) -> ImageData:
 
 
 def default_colors(names: list[str]) -> list[str]:
-    """Colour from the dye name where it is recognisable, otherwise the next unused one."""
+    """Color from the dye name where it is recognizable, otherwise the next unused one."""
     out: list[str | None] = []
     for name in names:
         hit = next((c for pattern, c in DYE_COLORS if re.search(pattern, name, re.I)), None)

@@ -98,7 +98,7 @@ def trace_outline(mask: np.ndarray) -> np.ndarray:
 
     Follows pixel edges with 8-connectivity, keeping only points where the direction changes,
     in the order ImageJ's wand emits them. The order matters: the perimeter's corner rule
-    looks at pairs of neighbouring corners.
+    looks at pairs of neighboring corners.
     """
     h, w = mask.shape
     padded = np.zeros((h + 2, w + 2), np.uint8)
@@ -230,7 +230,7 @@ def ctcf(raw_int_den: float, area_px: float, background_mean: float) -> float:
 
 
 def shape_mask(shape: tuple[int, int], kind: str, points: list[list[float]]) -> np.ndarray:
-    """Rasterises a drawn region. A pixel belongs to it when its centre lies inside.
+    """Rasterizes a drawn region. A pixel belongs to it when its center lies inside.
 
     ``rect`` and ``ellipse`` take two opposite corners; ``polygon`` takes its vertices.
     """
@@ -254,7 +254,7 @@ def shape_mask(shape: tuple[int, int], kind: str, points: list[list[float]]) -> 
         y_lo, y_hi = max(int(p[:, 1].min()), 0), min(math.ceil(p[:, 1].max()), h)
         cx = np.arange(w) + 0.5
         a, b = p, np.roll(p, -1, axis=0)
-        for y in range(y_lo, y_hi):  # even-odd scanline fill at pixel centres
+        for y in range(y_lo, y_hi):  # even-odd scanline fill at pixel centers
             yc = y + 0.5
             crosses = (a[:, 1] > yc) != (b[:, 1] > yc)
             if crosses.any():

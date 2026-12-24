@@ -94,7 +94,7 @@ function BlotResults() {
       <Warnings items={r.warnings} />
       <Block title={`${shown || "Bands"}, fold change`} aside={targets.length > 1 && <Select label="Band" className="w-32" value={shown} options={targets.map((t) => ({ value: t, label: t }))} onChange={setTarget} />}>
         <FoldChart data={data} label={shown} control={r.control_group} />
-        <p className="mt-1 text-xs text-faint">{r.reference_band ? `Divided by ${r.reference_band} in the same lane. ` : "Not normalised: choose a loading control under Guide. "}Dots are lanes; whiskers are one SD.</p>
+        <p className="mt-1 text-xs text-faint">{r.reference_band ? `Divided by ${r.reference_band} in the same lane. ` : "Not normalized: choose a loading control under Guide. "}Dots are lanes; whiskers are one SD.</p>
       </Block>
       <Block title="Lane profile" aside={<Select label="Lane" className="w-32" value={String(profile?.lane ?? 1)} options={r.profiles.map((p) => ({ value: String(p.lane), label: `Lane ${p.lane}` }))} onChange={(v) => setLane(Number(v))} />}>
         {profile && <ProfileChart profile={profile} reference={r.reference_band} />}

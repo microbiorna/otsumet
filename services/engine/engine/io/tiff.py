@@ -83,7 +83,7 @@ def read(path: Path, series: int = 0) -> ImageData:
             fmt, meta = "TIFF", _baseline(tif)
         warnings = []
         if page is not None and page.photometric == tifffile.PHOTOMETRIC.PALETTE:
-            warnings.append("This is an indexed-colour image. Palette indices, not colours, are measured.")
+            warnings.append("This is an indexed-color image. Palette indices, not colors, are measured.")
         if page is not None and page.photometric == tifffile.PHOTOMETRIC.MINISWHITE:
             warnings.append("The file marks zero as white. Stored values are measured as they are, without inverting.")
         if lossy:

@@ -1,0 +1,66 @@
+{
+ "request": "Count nuclei in slice 4 and tell me what share is positive in the green channel. Skip anything under 100 pixels.",
+ "steps": [
+  "Use DAPI from slice 4 to find nuclei.",
+  "Threshold with the Otsu method, then split touching nuclei by watershed.",
+  "Discard objects under 100 px.",
+  "Measure area, mean, IntDen, RawIntDen and CTCF in DAPI, Marker, on raw pixels.",
+  "Call a cell Marker-positive when its mean is above an automatic cutoff."
+ ],
+ "recipe": {
+  "measure_channels": [
+   0,
+   1
+  ],
+  "z": 3,
+  "segmentation": {
+   "method": "Otsu",
+   "use_watershed": true,
+   "min_area_px": 100
+  },
+  "positivity": [
+   {
+    "channel": 1
+   }
+  ]
+ },
+ "result": {
+  "cells": 24,
+  "positive": 15,
+  "percent": 62.5,
+  "threshold": 6004.0
+ },
+ "methods": "Images were analyzed in {{name}} v{{version}} ({{holder}}, https://{{domain}}). All measurements were made on the raw 16-bit pixel values in double precision; display adjustments did not affect quantification. Densitometry was performed on 8 lanes. Lane intensity profiles were obtained by averaging pixel values across each lane, and the signal of each band was calculated as the area between the profile and a straight baseline joining the valleys on either side of the peak, equivalent to the ImageJ Gel Analyzer (Schneider et al., 2012). Band signals were normalized to GAPDH in the same lane. Values are expressed as fold change relative to the mean of the Control group. The pixel size was 65 \u00b5m.",
+ "audit": {
+  "sha256": "b1417ab6e0a882596317fdfaf96cdd1c02df1e17ae5cdc7206312b0661a07536",
+  "dtype": "uint16",
+  "results_sha256": "2a868d6f48e7ce989899da6f1e86a55d2ce48135ba098484fb02cdb6d89403ae",
+  "file": "demo_wb.tif"
+ },
+ "fold": [
+  {
+   "group": "Control",
+   "mean": 1.0,
+   "sd": 0.0033361339380643122,
+   "design": 1.0
+  },
+  {
+   "group": "siRNA",
+   "mean": 0.5015655862928095,
+   "sd": 0.000648099146679642,
+   "design": 0.5
+  },
+  {
+   "group": "Drug 1x",
+   "mean": 2.009780110878753,
+   "sd": 0.00037248929218612804,
+   "design": 2.0
+  },
+  {
+   "group": "Drug 3x",
+   "mean": 3.010946766296072,
+   "sd": 0.0002490876123689638,
+   "design": 3.0
+  }
+ ]
+}

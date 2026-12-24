@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* The same tokens as the desktop app, so the site and the product read as one instrument. */
+:root {
+  --bg: #090b0e;
+  --panel: #101318;
+  --raised: #161a22;
+  --hover: #1c212b;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --text: #e9ecf1;
+  --muted: #a2abb8;
+  --faint: #7f8896;
+  --ink: #0b0d10;
+  --solid: #e9ecf1;
+  --data-1: #4c8dff;
+  --data-2: #14a06f;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --raised: #edeff3;
+  --hover: #e6e9ee;
+  --line: rgba(12, 17, 24, 0.11);
+  --line-strong: rgba(12, 17, 24, 0.24);
+  --text: #12161c;
+  --muted: #4c5562;
+  --faint: #5c6572;
+  --ink: #fbfbfc;
+  --solid: #171b22;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-ink: var(--ink);
+  --color-solid: var(--solid);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * { border-color: var(--line); }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -0.022em; text-wrap: balance; }
+  h1 { letter-spacing: -0.038em; }
+  p, li, dd { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--line-strong); }
+  math { font-size: 1.12em; }
+}
+
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
+}
+@utility shell { margin-inline: auto; width: 100%; max-width: 1200px; padding-inline: clamp(20px, 4vw, 40px); }
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+}
+input[type="range"]::-webkit-slider-runnable-track { height: 3px; border-radius: 9px; background: var(--line-strong); }
+input[type="range"]::-moz-range-track { height: 3px; border-radius: 9px; background: var(--line-strong); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; margin-top: -6.5px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--text); background: var(--panel); transition: transform 0.15s var(--ease-out); }
+input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--text); background: var(--panel); }
+input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.15); }
+
+@keyframes pop-in { from { opacity: 0; transform: translateY(6px) scale(0.985); } }
+@keyframes fade-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

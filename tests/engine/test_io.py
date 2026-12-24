@@ -52,7 +52,7 @@ def test_sixteen_bit_png(tmp_path) -> None:
     np.testing.assert_array_equal(img.plane(), a)
 
 
-def test_sixteen_bit_colour_png(tmp_path) -> None:
+def test_sixteen_bit_color_png(tmp_path) -> None:
     import imagecodecs
 
     a = (np.arange(20 * 30 * 3, dtype=np.uint16).reshape(20, 30, 3) * 36).astype(np.uint16)

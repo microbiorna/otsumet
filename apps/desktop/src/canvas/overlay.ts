@@ -17,7 +17,7 @@ export interface OverlayScene {
   draft: { kind: Region["kind"] | "lane" | "background"; points: Vec[] } | null;
   /** Light line work for dark pictures, dark line work for inverted blots. */
   ink: "light" | "dark";
-  /** Text colour for labels that sit beside the image, on the empty stage. */
+  /** Text color for labels that sit beside the image, on the empty stage. */
   stageInk: string;
 }
 

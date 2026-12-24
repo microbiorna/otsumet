@@ -24,7 +24,7 @@ By signing, you agree that for every contribution you submit to this project:
 5. **Third-party material is disclosed.** You name the source and license of anything you did not write.
 6. **No warranty.** You provide the contribution as is.
 
-If you contribute on behalf of an organisation, write to hello@example.com for the corporate version.
+If you contribute on behalf of an organization, write to hello@example.com for the corporate version.
 
 ## Never copy GPL code
 

@@ -5,7 +5,7 @@ Implemented from the publications (Manders et al. 1993, J. Microsc. 169:375; Cos
 is GPL, so its source was not consulted; conventions such as ">=" were inferred from output.
 
 Agreement with Coloc 2 3.1.0: Pearson to 1e-14, regression slope to 3e-5, Costes thresholds
-to one grey level (Coloc 2's own two search modes differ by as much), tM1/tM2 to 1e-4.
+to one gray level (Coloc 2's own two search modes differ by as much), tM1/tM2 to 1e-4.
 """
 
 from __future__ import annotations
@@ -69,7 +69,7 @@ def costes_threshold(a: np.ndarray, b: np.ndarray) -> CostesThreshold | None:
     """Costes' regression threshold, or ``None`` when the channels are not positively correlated.
 
     The orthogonal regression line ties the two thresholds together. Walking down that line
-    from the brightest value, the threshold is the first grey level at which the pixels below
+    from the brightest value, the threshold is the first gray level at which the pixels below
     it are no longer correlated. A pixel is "below" at level t exactly when its critical value
     ``min(ch1, (ch2 - b)/m)`` is under t, so one sort plus running sums gives r at every level
     without revisiting the image.
@@ -83,7 +83,7 @@ def costes_threshold(a: np.ndarray, b: np.ndarray) -> CostesThreshold | None:
     slope = (vy - vx + math.sqrt((vy - vx) ** 2 + 4 * cov * cov)) / (2 * cov)
     intercept = my - slope * mx
 
-    # Step along the channel with the wider range, so that no grey level is skipped.
+    # Step along the channel with the wider range, so that no gray level is skipped.
     step_x = slope <= 1
     lead, other = (x, y) if step_x else (y, x)
     k, c = (slope, intercept) if step_x else (1 / slope, -intercept / slope)

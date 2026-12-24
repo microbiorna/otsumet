@@ -372,7 +372,7 @@ export function Viewer() {
   }, []);
 
   return (
-    <div ref={root} tabIndex={0} role="application" aria-label={image ? `Image viewer, ${image.name}` : "Image viewer"} className="relative size-full touch-none overflow-hidden bg-stage outline-none" data-testid="viewer">
+    <div ref={root} tabIndex={0} role="application" aria-label={image ? `Image viewer, ${image.name}` : "Image viewer"} className="relative size-full touch-none overflow-hidden bg-stage outline-none" data-testid="canvas">
       <canvas ref={overlay} aria-hidden className="pointer-events-none absolute inset-0 size-full" />
       {failure && <p className="absolute inset-0 m-auto h-fit max-w-sm text-center text-muted">{failure}</p>}
       <div className={cn("pointer-events-none absolute inset-x-3 bottom-3 flex items-end justify-between gap-3", failure && "hidden")}>

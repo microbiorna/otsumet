@@ -75,7 +75,7 @@ def detect_peaks(profile: np.ndarray, *, min_height: float = 0.03, smooth: float
 
     ``min_height`` is relative to the lane's tallest band. Valleys are where the
     baseline-corrected profile falls to 1% of the peak, widened by 40% to take in the tail
-    of a Gaussian band, but never past the lowest point between two neighbouring bands.
+    of a Gaussian band, but never past the lowest point between two neighboring bands.
     """
     y = ndi.gaussian_filter1d(profile, smooth, mode="nearest")
     flat = y - rubber_band(profile, smooth)

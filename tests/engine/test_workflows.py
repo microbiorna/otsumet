@@ -64,8 +64,8 @@ def test_audit_trail(client, runs) -> None:
 def test_methods_text_states_what_was_done(client, runs) -> None:
     text = {k: client.get(f"/analyses/{v}/report").json()["methods"] for k, v in runs.items()}
     assert all("raw 16-bit pixel values" in t for t in text.values())
-    assert "normalised to GAPDH" in text["western_blot"] and "ImageJ Gel Analyzer" in text["western_blot"]
-    assert "24 cells" in text["immunofluorescence"] and "Otsu threshold (6004 grey levels)" in text["immunofluorescence"]
+    assert "normalized to GAPDH" in text["western_blot"] and "ImageJ Gel Analyzer" in text["western_blot"]
+    assert "24 cells" in text["immunofluorescence"] and "Otsu threshold (6004 gray levels)" in text["immunofluorescence"]
     assert "Costes et al. (2004)" in text["colocalization"] and "1305 and 1323" in text["colocalization"]
 
 

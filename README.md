@@ -3,7 +3,7 @@
 Western blot, immunofluorescence and confocal quantification with ImageJ's math and without ImageJ's interface. A native desktop app for macOS and Windows, built on an open Python engine.
 
 - **Same numbers as Fiji.** Thresholds, region statistics, rolling ball, sliding paraboloid, watershed, gel profiles and colocalization are compared with output recorded from a real Fiji on every test run.
-- **Raw pixels only.** Measurements run in 64-bit floating point on the original 8, 16 or 32-bit values. Contrast, gamma and colour live on the GPU and never reach the math.
+- **Raw pixels only.** Measurements run in 64-bit floating point on the original 8, 16 or 32-bit values. Contrast, gamma and color live on the GPU and never reach the math.
 - **An assistant that cannot invent data.** It turns a sentence into parameters you can read and edit. The deterministic engine does the measuring, after you approve.
 - **Traceable.** Every export carries the file's SHA-256, all parameters, the version and a ready-to-paste Materials & Methods paragraph.
 
@@ -14,13 +14,13 @@ Measured against Fiji with ImageJ 1.54p and Coloc 2 3.1.0. The reference files a
 | Operation | Cases | Largest difference |
 |---|---|---|
 | Auto-threshold: Default, Otsu, Triangle, Yen, Li, IsoData, Moments | 132 | none |
-| Analyze Particles, 13 descriptors | 417 particles | 2 × 10⁻⁸ relative |
-| Rolling ball and sliding paraboloid, 32-bit | 4 | 1 × 10⁻⁴ grey levels |
-| Rolling ball and sliding paraboloid, 16-bit | 18 | 1 grey level, in under 0.25% of pixels |
+| Analyze Particles, 13 descriptors | 417 particles | 2 × 10⁻⁹ relative |
+| Rolling ball and sliding paraboloid, 32-bit | 4 | 1 × 10⁻⁴ gray levels |
+| Rolling ball and sliding paraboloid, 16-bit | 18 | 1 gray level, in under 0.25% of pixels |
 | Binary watershed | 4 masks, 1,694 objects | none, pixel for pixel |
 | Gel lane profiles and peak areas | 8 lanes, 16 bands | 1 × 10⁻⁹ relative |
 | Pearson, M1, M2 | 2 | 1 × 10⁻¹² |
-| Costes thresholds; tM1, tM2 | 2 | 1 grey level; 1 × 10⁻⁴ |
+| Costes thresholds; tM1, tM2 | 2 | 1 gray level; 1 × 10⁻⁴ |
 
 One known disagreement is deliberate: ImageJ 1.54p overflows a 32-bit integer in the Moments method on a full 16-bit histogram. We return the correct threshold, and a test shows that the overflow accounts for the difference.
 
@@ -43,7 +43,7 @@ make dev
 | `make test` | Everything CI runs: engine, Fiji cross-check, types, linters, builds, license audit |
 | `make app` | Builds the native installer for this computer (needs Rust) |
 | `make build-sidecar` | Packages the Python engine into one binary |
-| `make web` | Runs the website at http://localhost:3000 |
+| `make web` | Runs the website at http://localhost:3417 |
 | `make fiji-reference` | Re-records the reference numbers from your own Fiji |
 | `make rebrand` | Applies `brand.config.json` everywhere |
 

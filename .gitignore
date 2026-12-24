@@ -46,3 +46,7 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+
+# Written by next build
+apps/web/AGENTS.md
+apps/web/CLAUDE.md

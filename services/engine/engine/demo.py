@@ -40,9 +40,9 @@ def _to_uint16(img: np.ndarray) -> np.ndarray:
 def make_western_blot(seed: int = 20260115) -> Synthetic:
     """Eight lanes, target band on top and GAPDH below, on a sloped noisy background.
 
-    Every band is normalised so that its noise-free pixels sum to exactly its stated
+    Every band is normalized so that its noise-free pixels sum to exactly its stated
     volume. Lanes are loaded unevenly on purpose: raw target volumes do *not* follow the
-    0.5/1/2/3 design, only GAPDH-normalised ones do.
+    0.5/1/2/3 design, only GAPDH-normalized ones do.
     """
     rng = np.random.default_rng(seed)
     h, w = 620, 1040
@@ -116,8 +116,8 @@ def make_if_zstack(seed: int = 20260116, size: int = 512, depth: int = 7) -> Syn
     rng = np.random.default_rng(seed)
     yy, xx = np.mgrid[0:size, 0:size].astype(np.float64)
     offsets = np.array([310.0, 260.0, 285.0])
-    centres = _place_nuclei(rng, size)
-    n = len(centres)
+    centers = _place_nuclei(rng, size)
+    n = len(centers)
     positive = np.zeros(n, bool)
     positive[rng.permutation(n)[: round(n * 0.625)]] = True
 
@@ -139,7 +139,7 @@ def make_if_zstack(seed: int = 20260116, size: int = 512, depth: int = 7) -> Syn
         stack += weight[:, None, None] * plane
 
     nuclei: list[dict[str, Any]] = []
-    for i, (cx, cy) in enumerate(centres):
+    for i, (cx, cy) in enumerate(centers):
         a, b, theta = rng.uniform(21.0, 24.0), rng.uniform(18.5, 20.5), rng.uniform(0, math.pi)
         dx, dy = xx - cx, yy - cy
         u, v = dx * math.cos(theta) + dy * math.sin(theta), -dx * math.sin(theta) + dy * math.cos(theta)

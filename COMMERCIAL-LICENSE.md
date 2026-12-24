@@ -13,13 +13,13 @@ You need the Commercial License if you cannot, or do not want to, meet the AGPL'
 
 | Situation | AGPL-3.0 | Commercial |
 |---|---|---|
-| Analyse your own data, publish the results | Yes | Yes |
+| Analyze your own data, publish the results | Yes | Yes |
 | Modify the code for internal use on your own machines | Yes | Yes |
 | Distribute a modified version **with** its complete source under the AGPL | Yes | Yes |
 | Ship it inside a closed-source product (OEM) | No | Yes |
 | Offer it, or a modified version, over a network without publishing the source | No | Yes |
 | Link the engine into proprietary software | No | Yes |
-| Your organisation's policy prohibits AGPL software | No | Yes |
+| Your organization's policy prohibits AGPL software | No | Yes |
 | Warranty, indemnity, support terms or a purchase order | No | Yes |
 
 Results you produce (measurements, figures, reports, protocols) belong to you under both licenses.

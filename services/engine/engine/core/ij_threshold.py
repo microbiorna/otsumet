@@ -6,14 +6,14 @@ Two histogram modes are supported, as in ImageJ:
     ImageJ's default. A 16-bit or 32-bit image is first mapped to 8 bits over its
     min..max range, the method runs on 256 bins, and the result is scaled back.
 ``"full"``
-    ImageJ's "16-bit histogram" option. The method runs on one bin per grey level,
+    ImageJ's "16-bit histogram" option. The method runs on one bin per gray level,
     trimmed to the occupied range. 16-bit images only.
 
-The methods follow their original publications and the behaviour of the public-domain
+The methods follow their original publications and the behavior of the public-domain
 ImageJ 1.x ``AutoThresholder``, including its tie-breaking and rounding rules. One
 deliberate difference: sums are exact here. ImageJ 1.54 accumulates some of them in 32-bit
 integers, which overflow in two cases: Moments on a full 16-bit histogram (always, once
-grey levels exceed 1290), and IsoData and Li on very large images. We return the correct
+gray levels exceed 1290), and IsoData and Li on very large images. We return the correct
 value there; ``test_moments_full_histogram`` shows that the gap is exactly that overflow.
 """
 
@@ -143,7 +143,7 @@ def _li(h: np.ndarray) -> int:
 
 
 def _moments(h: np.ndarray) -> int:
-    """Tsai (1985): preserve the first three grey-level moments."""
+    """Tsai (1985): preserve the first three gray-level moments."""
     p = h.astype(np.float64) / float(h.sum())
     i = np.arange(p.size, dtype=np.float64)
     m1, m2, m3 = (float(np.cumsum(x)[-1]) for x in (i * p, i * i * p, i * i * i * p))
@@ -170,7 +170,7 @@ METHODS: dict[str, Callable[[np.ndarray], int]] = {
 
 @dataclass(frozen=True)
 class Threshold:
-    """An inclusive grey-level range ``lower <= pixel <= upper`` marked as foreground."""
+    """An inclusive gray-level range ``lower <= pixel <= upper`` marked as foreground."""
 
     method: str
     histogram: HistogramMode
@@ -196,7 +196,7 @@ def histogram_threshold(hist: np.ndarray, method: str, *, bilevel_minus_one: boo
     occupied = np.flatnonzero(hist)
     if occupied.size == 0:
         raise ValueError("The histogram is empty, so there is nothing to threshold.")
-    if occupied.size <= 2:  # one or two grey levels: the split is unambiguous
+    if occupied.size <= 2:  # one or two gray levels: the split is unambiguous
         return int(occupied[-1]) - (1 if bilevel_minus_one else 0)
     if hist.size > 256:
         first, last = int(occupied[0]), int(occupied[-1])

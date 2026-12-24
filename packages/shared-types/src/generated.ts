@@ -172,7 +172,7 @@ export interface WesternBlotParams {
   method?: "gel_analyzer" | "rolling_ball" | "local_edge";
   min_band_height?: number;
   /**
-   * Loading control used for normalisation, for example GAPDH.
+   * Loading control used for normalization, for example GAPDH.
    */
   reference_band?: string | null;
   rolling_radius?: number;

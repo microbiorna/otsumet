@@ -8,9 +8,8 @@ Pictures of the product show data the product can open, with the same values.
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
-
 from engine import demo
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 DESKTOP = ROOT / "apps/desktop/src/assets"

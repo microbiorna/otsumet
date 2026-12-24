@@ -33,3 +33,10 @@ One line per decision. Newest phase last.
 - **macOS 14+:** numpy/scipy'nin macOS wheel'leri bunu gerektiriyor.
 - **Tarayıcı modunda dosya yolu elle yazılır:** Tarayıcı gerçek yol vermez; paketli uygulamada sistem penceresi açılır.
 - **Arayüz dili İngilizce:** Site ile aynı; asistan Türkçe ve İngilizce istek anlar.
+
+## Faz 4
+- **Sitedeki her sayı motordan geliyor:** `scripts/make-site-data.py` üretir; ekran görüntüleri `tests/e2e/studio.mjs --screenshots` ile gerçek uygulamadan alınır.
+- **Statik dışa aktarım:** Sunucu gerektirmez. Teklif formu `NEXT_PUBLIC_QUOTE_ENDPOINT` yoksa ziyaretçinin e-posta uygulamasını açar.
+- **İndirme sayfası dürüst:** İlk sürüm yayımlanana kadar (`data/release.json`) bağlantıların çalışmadığını söyler; yayından sonra `scripts/publish-hashes.mjs` SHA-256 değerlerini yazar.
+- **Port 3417:** 3000 ve 3100 bu makinede başka bir proje tarafından kullanılıyor.
+- **Amerikan yazımı:** ImageJ terimleriyle (gray, normalized) tutarlı.

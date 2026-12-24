@@ -5,7 +5,7 @@ Follows the public-domain ImageJ 1.x ``EDM`` and ``MaximumFinder`` (M. Schmid):
 1. Euclidean distance map (image borders do not count as background).
 2. Seeds are the maxima of a ridge-corrected map that stand out by more than ``tolerance``.
 3. Every other peak is levelled down to its saddle, so only seeds can grow.
-4. Seeds dilate level by level, highest first. A lookup over the eight neighbours forbids
+4. Seeds dilate level by level, highest first. A lookup over the eight neighbors forbids
    any step that would join two particles, which is what leaves the one-pixel cut lines.
 """
 
@@ -18,20 +18,20 @@ from scipy import ndimage as ndi
 from skimage.morphology import local_maxima, reconstruction
 
 SQRT2 = math.sqrt(2.0)
-#: Neighbours clockwise from the top, as (dy, dx).
-NEIGHBOURS = [(-1, 0), (-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1)]
+#: Neighbors clockwise from the top, as (dy, dx).
+NEIGHBORS = [(-1, 0), (-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1)]
 #: Order in which directions are tried at each level: diagonals first.
 PASSES = [7, 3, 1, 5, 0, 4, 2, 6]
 
 
 def _fate_table() -> np.ndarray:
-    """For each neighbour pattern, the directions in which growing into the centre is allowed."""
+    """For each neighbor pattern, the directions in which growing into the center is allowed."""
     table = np.zeros(256, np.int64)
     for item in range(256):
         is_set = [bool(item >> i & 1) for i in range(8)]
         allowed = sum(1 << i for i in range(8) if is_set[(i + 4) % 8])
         filled = list(is_set)
-        for i in range(0, 8, 2):  # a side neighbour connects to both corners next to it
+        for i in range(0, 8, 2):  # a side neighbor connects to both corners next to it
             if is_set[i]:
                 filled[(i + 1) % 8] = filled[(i + 7) % 8] = True
         transitions = sum(filled[i] != filled[(i + 1) % 8] for i in range(8))
@@ -43,14 +43,14 @@ FATE = _fate_table()
 
 
 def _ridge_height(edm: np.ndarray) -> np.ndarray:
-    """Distance map corrected on ridges, where the true maximum can lie between pixel centres."""
+    """Distance map corrected on ridges, where the true maximum can lie between pixel centers."""
     f32 = np.float32
     p = np.pad(edm, 1)
     v = edm
     height = v + f32(0.5 * SQRT2)
     on_ridge = np.zeros(v.shape, bool)
     for d in range(4):
-        (ay, ax), (by, bx) = NEIGHBOURS[d], NEIGHBOURS[d + 4]
+        (ay, ax), (by, bx) = NEIGHBORS[d], NEIGHBORS[d + 4]
         a = p[1 + ay : 1 + ay + v.shape[0], 1 + ax : 1 + ax + v.shape[1]]
         b = p[1 + by : 1 + by + v.shape[0], 1 + bx : 1 + bx + v.shape[1]]
         crest = (v >= a) & (v >= b)
@@ -86,7 +86,7 @@ def watershed_mask(mask: np.ndarray, tolerance: float = 0.5) -> np.ndarray:
     padded = np.zeros((h + 2, stride), np.int64)
     padded[1:-1, 1:-1] = level
     flat = padded.ravel()
-    offsets = np.array([dy * stride + dx for dy, dx in NEIGHBOURS])
+    offsets = np.array([dy * stride + dx for dy, dx in NEIGHBORS])
     bits = 1 << np.arange(8)
     active = np.flatnonzero((flat > 0) & (flat < 255))
     order = np.argsort(flat[active], kind="stable")

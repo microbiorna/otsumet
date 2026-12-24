@@ -10,7 +10,7 @@ import { Field, NumberField, Segmented, Select, Slider, Tooltip } from "./ui/con
 export function ChannelPanel() {
   const image = useStudio((s) => s.image)!;
   return (
-    <div className="flex h-full flex-col overflow-y-auto bg-panel">
+    <aside aria-label="Image" className="flex h-full flex-col overflow-y-auto bg-panel">
       <Section title="Channels" aside={<RawBadge bits={image.bit_depth} float={image.dtype.startsWith("float")} />}>
         <div className="-mx-1 flex flex-col gap-0.5">
           {image.channels.map((c) => <Channel key={c.index} index={c.index} />)}
@@ -19,7 +19,7 @@ export function ChannelPanel() {
       {(image.z_slices > 1 || image.time_points > 1) && <Stack />}
       <Layers />
       <ImageFacts />
-    </div>
+    </aside>
   );
 }
 
@@ -69,7 +69,7 @@ function Channel({ index }: { index: number }) {
         <div className="px-2.5 pb-2.5">
           <Levels index={index} />
           <div className="mt-2 grid grid-cols-[1fr_auto] items-center gap-2">
-            <Select label={`${channel.name} colour`} value={d.lut} onChange={(lut) => setDisplay(index, { lut })} options={LUT_IDS.map((id) => ({ value: id, label: LUTS[id].name, swatch: LUTS[id].swatch }))} />
+            <Select label={`${channel.name} color`} value={d.lut} onChange={(lut) => setDisplay(index, { lut })} options={LUT_IDS.map((id) => ({ value: id, label: LUTS[id].name, swatch: LUTS[id].swatch }))} />
             <Tooltip label="Reset contrast">
               <Button variant="ghost" size="icon-sm" aria-label={`Reset ${channel.name} contrast`} onClick={() => resetDisplay(index)}><RotateCcw /></Button>
             </Tooltip>
@@ -200,10 +200,12 @@ function Layers() {
           />
         )}
         {mode === "western_blot" && lanes.length > 0 && (
+          <li>
           <details className="group">
             <summary className="flex h-7 list-none items-center gap-1 rounded-sm px-1 text-xs text-faint hover:text-text"><ChevronDown className="size-3 -rotate-90 transition-transform group-open:rotate-0" />Edit lanes</summary>
-            {lanes.map((l) => <Row key={l.index} name={`Lane ${l.index}`} detail={l.group || "no group"} action={<Button variant="ghost" size="icon-sm" aria-label={`Delete lane ${l.index}`} onClick={() => removeLane(l.index)}><Trash2 /></Button>} />)}
+            <ul>{lanes.map((l) => <Row key={l.index} name={`Lane ${l.index}`} detail={l.group || "no group"} action={<Button variant="ghost" size="icon-sm" aria-label={`Delete lane ${l.index}`} onClick={() => removeLane(l.index)}><Trash2 /></Button>} />)}</ul>
           </details>
+          </li>
         )}
         {backgroundRegion && <Row name="Background" detail="dashed" action={<Button variant="ghost" size="icon-sm" aria-label="Delete background region" onClick={() => setBackground(null)}><Trash2 /></Button>} />}
         {regions.map((r) => (

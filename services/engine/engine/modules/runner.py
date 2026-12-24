@@ -65,7 +65,7 @@ def run_western_blot(image: ImageData, p: WesternBlotParams) -> tuple[WesternBlo
     names = {b.name for b in bands}
     reference, control = p.reference_band, p.control_group
     if reference and reference not in names:
-        notes.append(f"The loading control {reference} was not found, so values are not normalised.")
+        notes.append(f"The loading control {reference} was not found, so values are not normalized.")
         reference = None
     if control and control not in {lane.group for lane in lanes}:
         notes.append(f"No lane belongs to the control group {control}, so the first group is used instead.")

@@ -1,6 +1,6 @@
 """Draws the app icon and the favicon.
 
-The mark is a blot after normalisation: three target bands of rising intensity over three
+The mark is a blot after normalization: three target bands of rising intensity over three
 equal loading controls.
 
     python scripts/make-icon.py && (cd apps/desktop && npx tauri icon src-tauri/icons/source.png -o src-tauri/icons)
