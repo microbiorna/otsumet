@@ -39,6 +39,7 @@
 - [x] Rust kabuğu: macOS arm64'te derlendi, paketlendi ve çalıştırıldı; Intel ve Windows için `cargo check`
 - [x] Sürüm hattı: önbellek, motor ve uygulama duman testi, `SHA256SUMS.txt`, `-rc` ön sürümleri
 - [x] GitHub Actions'ta üç platform yeşil: `v0.1.0-rc2`
+- [x] Üçüncü parti lisans metinleri kurulum dosyalarında, Windows kurulumu CI'da deneniyor: `v0.1.0-rc3`
 
 ### Henüz doğrulanamayanlar
 - [ ] İmzalı ve noter onaylı macOS paketi, imzalı Windows paketi: sertifika yok
