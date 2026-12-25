@@ -2,7 +2,7 @@ import type { Health } from "@workspace/shared-types";
 import { useEffect, useState, type FormEvent } from "react";
 import { brand } from "@/lib/brand";
 import { engine } from "@/lib/engine";
-import { chord } from "@/lib/platform";
+import { chord, isTauri, openNotices } from "@/lib/platform";
 import { usePrefs, type Theme } from "@/state/prefs";
 import { Button } from "./ui/button";
 import { Dialog } from "./ui/dialog";
@@ -39,9 +39,20 @@ export function Settings({ open, onOpenChange }: { open: boolean; onOpenChange: 
         <footer className="border-t pt-3 text-xs leading-[1.6] text-faint">
           <p>{brand.name} {brand.version}. {health ? `Engine ${health.version} is running${health.cellpose ? `, Cellpose on ${health.cellpose_device?.toUpperCase()}` : ""}.` : "The engine is not responding."}</p>
           <p>© {brand.copyrightYear} {brand.copyrightHolder}. AGPL-3.0 or commercial license. For research use only, not for diagnosis.</p>
+          {isTauri && <Notices />}
         </footer>
       </div>
     </Dialog>
+  );
+}
+
+function Notices() {
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <p>
+      <button type="button" className="underline decoration-line-strong underline-offset-3 hover:text-text" onClick={() => openNotices().then(() => setError(null), (e: unknown) => setError(String(e)))}>Licenses of the included software</button>
+      {error && <span role="alert" className="ml-2">The file did not open: {error}</span>}
+    </p>
   );
 }
 

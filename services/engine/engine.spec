@@ -29,7 +29,9 @@ a = Analysis(
     hiddenimports=hidden,
     # Not used, or not wanted in a permissively licensed bundle. Cellpose and PyTorch are never bundled.
     excludes=[
-        "tkinter", "PyQt5", "PyQt6", "PySide2", "PySide6", "IPython", "jupyter", "pytest", "cellpose", "torch", "cv2", "pandas",
+        "tkinter", "PyQt5", "PyQt6", "PySide2", "PySide6", "IPython", "jupyter", "cellpose", "torch", "cv2", "pandas",
+        "pytest", "_pytest", "pygments", "setuptools", "_distutils_hack",
+        "certifi",  # MPL-2.0; matplotlib would take it from the computer that builds. The system's certificates are used instead.
         "imagecodecs._heif", "imagecodecs._avif", "imagecodecs._rgbe", "matplotlib.tests", "numpy.tests",
     ],
     noarchive=False,

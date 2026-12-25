@@ -38,12 +38,15 @@ jobs:
         with: { workspaces: apps/desktop/src-tauri, shared-key: "${{ matrix.target }}" }
 
       - name: Install dependencies
+        # In a .venv, because the runner's own Python has packages that we did not lock, and PyInstaller would bundle them.
         run: |
-          python -m pip install -r services/engine/requirements.lock
-          python -m pip install --no-deps -e services/engine
+          python -m venv .venv
+          python=.venv/$([ "$RUNNER_OS" = Windows ] && echo Scripts || echo bin)/python
+          "$python" -m pip install -r services/engine/requirements.lock
+          "$python" -m pip install --no-deps -e services/engine
           npm ci
       - name: Build the engine, test it, and hand it to Tauri
-        run: PYTHON="$(python -c 'import sys; print(sys.executable)')" node scripts/build-sidecar.mjs
+        run: node scripts/build-sidecar.mjs
 
       - name: Build installers
         working-directory: apps/desktop
@@ -59,14 +62,35 @@ jobs:
           for v in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID; do [ -n "${!v}" ] || unset "$v"; done
           npx tauri build --target ${{ matrix.target }} --bundles ${{ matrix.bundles }}
 
-      - name: Start the built app
+      - name: Check the app and start it
+        if: runner.os == 'macOS'
         run: |
-          out=apps/desktop/src-tauri/target/${{ matrix.target }}/release
-          if [ "$RUNNER_OS" = Windows ]; then
-            node scripts/smoke-app.mjs "$out/$(node -p "require('./brand.config.json').slug").exe"
-          else
-            node scripts/smoke-app.mjs "$(find "$out/bundle/macos" -path '*.app/Contents/MacOS/*' -type f ! -name engine)"
-          fi
+          app=$(find "apps/desktop/src-tauri/target/${{ matrix.target }}/release/bundle/macos" -maxdepth 1 -name '*.app')
+          test -s "$app/Contents/Resources/LICENSE.txt"
+          grep -q '^Third-party software in' "$app/Contents/Resources/THIRD-PARTY-LICENSES.txt"
+          node scripts/smoke-app.mjs "$(find "$app/Contents/MacOS" -type f ! -name engine)"
+
+      - name: Unpack the .msi, install with the .exe, and start the installed app
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $bundle = "apps/desktop/src-tauri/target/${{ matrix.target }}/release/bundle"
+          $brand = Get-Content brand.config.json -Raw | ConvertFrom-Json
+          $unpacked = Join-Path $env:RUNNER_TEMP msi
+          $installed = Join-Path $env:LOCALAPPDATA $brand.name
+          $msi = Start-Process msiexec "/a `"$((Get-Item $bundle/msi/*.msi).FullName)`" /qn TARGETDIR=`"$unpacked`"" -Wait -PassThru
+          if ($msi.ExitCode) { throw "The .msi could not be unpacked: $($msi.ExitCode)" }
+          $exe = Start-Process (Get-Item $bundle/nsis/*.exe).FullName /S -Wait -PassThru
+          if ($exe.ExitCode) { throw "The installer failed: $($exe.ExitCode)" }
+          foreach ($folder in $unpacked, $installed) {
+            foreach ($file in 'LICENSE.txt', 'THIRD-PARTY-LICENSES.txt', 'engine.exe', "$($brand.slug).exe") {
+              $found = Get-ChildItem $folder -Recurse -Filter $file | Where-Object Length
+              if (-not $found) { throw "$file is missing in $folder" }
+              if ($file -like 'THIRD*' -and -not (Select-String -Path $found.FullName -Pattern '^Third-party software in' -Quiet)) { throw "$file in $folder is only the placeholder" }
+            }
+          }
+          node scripts/smoke-app.mjs (Join-Path $installed "$($brand.slug).exe")
+          exit $LASTEXITCODE
 
       - uses: actions/upload-artifact@v7
         with:

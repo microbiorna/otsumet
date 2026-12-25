@@ -18,6 +18,7 @@
     "rebrand": "node scripts/rebrand.mjs",
     "build:sidecar": "node scripts/build-sidecar.mjs",
     "audit:licenses": "node scripts/audit-licenses.mjs",
+    "licenses": "node scripts/third-party-licenses.mjs",
     "test:scripts": "node --test scripts/*.test.mjs"
   },
   "homepage": "https://otsumet.com",

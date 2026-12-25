@@ -65,3 +65,12 @@ One line per decision. Newest phase last.
 - **`-rcN` etiketleri ön sürümdür:** Uygulama sürümü `0.1.0` kalır, çünkü MSI sayısal olmayan sürüm eki kabul etmez.
 - **`option-ext` (MPL-2.0) istisnası:** Tauri'nin kullanıcı klasörlerini bulmak için kullandığı küçük paket uygulamaya giriyor. MPL yalnızca kendi dosyalarını bağlar, dosya değiştirilmedi; ticari lisansı etkilemez. Diğer MPL paketleri yalnızca derlemede kullanılıyor.
 - **Kurulumda lisans onay penceresi yok:** AGPL madde 9, programı çalıştırmak için kabul istemez; DMG'deki "Agree" penceresi toplu kurulumu da engelliyordu. Metin uygulamanın içinde `LICENSE.txt` olarak geliyor.
+
+## Üçüncü parti lisans metinleri
+- **Tek dosya, derlemede üretilir:** `THIRD-PARTY-LICENSES.txt`, `tauri build` sırasında o sistemin paketine gerçekten girenlerden toplanır (PyInstaller listesi, Vite raporu, `cargo tree`); depoya konmaz, çünkü sistemden sisteme değişir. Ayarlar penceresinden açılır.
+- **Metni olmayan paket derlemeyi durdurur:** `make test` aynı denetimi üç sistemin bağımlılıkları için yapar. Yayımlanan pakette metin yoksa projenin deposundan alınıp `scripts/licenses/` altına kondu (objc2, alloc-stdlib, webview2-com, WebView2 yükleyicisi, Python'un içindeki kitaplıklar).
+- **`pydantic_core` ve `jiter` içindeki Rust paketleri de listede:** Tekerlekler metinleri taşımıyor; içerik listesi (SBOM) okunup metinler crates.io'dan alınıyor. Rust standart kitaplığının alt paketlerinde sürüm bilinmediği için en yeni sürümün metni kullanılır.
+- **`certifi` (MPL-2.0) çıkarıldı:** rc2'nin macOS motorlarına, kilit dosyamızda olmadığı hâlde derleyen bilgisayarın Python'undan girmişti. Sürümler artık `.venv` içinde derleniyor ve kilitte olmayan paket derlemeyi durduruyor. Sertifikalar zaten işletim sisteminden alınıyor (`truststore`).
+- **`setuptools`, `pytest` ve `pygments` motordan çıkarıldı:** Kullanılmıyorlardı; motor yaklaşık 4 MB küçüldü.
+- **GCC çalışma zamanı kabul edildi:** Windows'ta NumPy ve SciPy'nin OpenBLAS'ı içinde GPL-3.0 + GCC Runtime Library Exception ile geliyor. İstisna, dağıtıma koşul getirmez; ticari lisans metni bunu, `option-ext`'i ve PyInstaller önyükleyicisini adıyla söylüyor.
+- **Windows kurulumu CI'da gerçekten yapılıyor:** `.exe` sessizce kurulur, `.msi` açılır, iki dosya aranır ve kurulan uygulama başlatılır.

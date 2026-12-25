@@ -38,6 +38,6 @@ jobs:
         run: |
           mkdir -p apps/desktop/dist && echo '<!doctype html>' > apps/desktop/dist/index.html
           triple=$(rustc -vV | sed -n 's/host: //p'); ext=$([ "$RUNNER_OS" = Windows ] && echo .exe || true)
-          touch "apps/desktop/src-tauri/binaries/engine-$triple$ext"
+          touch "apps/desktop/src-tauri/binaries/engine-$triple$ext" apps/desktop/src-tauri/binaries/THIRD-PARTY-LICENSES.txt
       - run: cargo clippy --locked -- -D warnings
         working-directory: apps/desktop/src-tauri

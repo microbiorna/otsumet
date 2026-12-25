@@ -29,6 +29,7 @@ test: engine-test ui-test ## everything CI runs
 	npm run -s rebrand -- --check
 	npm run -s types -- --check
 	npm run -s audit:licenses
+	npm run -s licenses -- --check
 	npm run build -w apps/web
 	node scripts/check-links.mjs
 

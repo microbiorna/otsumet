@@ -7,7 +7,7 @@
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "npm run build",
+    "beforeBuildCommand": "npm run build && node ../../scripts/third-party-licenses.mjs",
     "frontendDist": "../dist"
   },
   "app": {
@@ -42,7 +42,8 @@
     "homepage": "https://otsumet.com",
     "license": "AGPL-3.0-only",
     "resources": {
-      "../../../LICENSE": "LICENSE.txt"
+      "../../../LICENSE": "LICENSE.txt",
+      "binaries/THIRD-PARTY-LICENSES.txt": "THIRD-PARTY-LICENSES.txt"
     },
     "externalBin": [
       "binaries/engine"

@@ -9,7 +9,7 @@
  * PyInstaller cannot cross-compile, so each platform builds its own.
  */
 import { spawn, spawnSync } from "node:child_process";
-import { chmodSync, copyFileSync, existsSync, mkdirSync, statSync } from "node:fs";
+import { chmodSync, copyFileSync, existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
@@ -55,6 +55,9 @@ if (!process.argv.includes("--skip-test")) {
 mkdirSync(dirname(target), { recursive: true });
 copyFileSync(source, target);
 chmodSync(target, 0o755);
+// Tauri insists that every bundled file exists, also in development. A real build replaces this one.
+const notices = join(dirname(target), "THIRD-PARTY-LICENSES.txt");
+if (!existsSync(notices)) writeFileSync(notices, "Written by scripts/third-party-licenses.mjs when the installers are built.\n");
 console.log(`${target} (${(statSync(target).size / 1e6).toFixed(0)} MB)`);
 
 /** Runs a real analysis in the packaged binary; missing hidden imports only show up here. */

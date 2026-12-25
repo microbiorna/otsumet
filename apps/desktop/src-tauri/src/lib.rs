@@ -8,6 +8,17 @@ fn reveal_path(path: String) -> Result<(), String> {
     tauri_plugin_opener::reveal_item_in_dir(path).map_err(|e| e.to_string())
 }
 
+/// Opens the license texts of the bundled software. A copy, because an editor that saves into the
+/// app would break its signature.
+#[tauri::command]
+fn open_notices(app: tauri::AppHandle) -> Result<(), String> {
+    const FILE: &str = "THIRD-PARTY-LICENSES.txt";
+    let source = app.path().resource_dir().map_err(|e| e.to_string())?;
+    let copy = std::env::temp_dir().join(FILE);
+    std::fs::copy(source.join(FILE), &copy).map_err(|e| e.to_string())?;
+    tauri_plugin_opener::open_path(copy, None::<&str>).map_err(|e| e.to_string())
+}
+
 /// Prints a startup failure of the interface, which otherwise only shows inside the window.
 #[tauri::command]
 fn report_failure(message: String) {
@@ -65,6 +76,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             engine::engine_connection,
             reveal_path,
+            open_notices,
             report_failure
         ])
         .setup(|app| {

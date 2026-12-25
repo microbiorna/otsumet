@@ -45,6 +45,9 @@ export async function revealFile(path: string): Promise<void> {
   if (isTauri) await invoke("reveal_path", { path });
 }
 
+/** Opens the license texts of the software inside the app. The browser version is not distributed, so it has none. */
+export const openNotices = () => invoke<void>("open_notices");
+
 /** Files dropped on the window. Only the native shell knows their paths. */
 export async function onFilesDropped(handler: (paths: string[]) => void, hover: (over: boolean) => void): Promise<() => void> {
   if (!isTauri) return () => {};

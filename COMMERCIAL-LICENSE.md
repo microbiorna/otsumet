@@ -63,7 +63,9 @@ The Licensee may not:
 
 ## 5. Third-party components
 
-The Software includes open-source components under permissive licenses (MIT, BSD, ISC, Apache-2.0 and comparable terms). Those components remain under their own licenses, and nothing here limits rights granted by them. The project does not include GPL or AGPL third-party code; `npm run audit:licenses` verifies this.
+The Software includes open-source components under permissive licenses (MIT, BSD, ISC, Apache-2.0 and comparable terms). Their names and license texts are in `THIRD-PARTY-LICENSES.txt`, which is installed with the Software. Those components remain under their own licenses, and nothing here limits rights granted by them.
+
+Three components have copyleft licenses that do not extend to the Software: `option-ext` (MPL-2.0, which covers only its own files; they are used unchanged), the PyInstaller bootloader (GPL-2.0-or-later with an exception for the programs it starts) and, on Windows, the GCC runtime inside the numerical libraries (GPL-3.0-or-later with the GCC Runtime Library Exception). The project includes no other GPL or AGPL third-party code; `npm run audit:licenses` checks the declared licenses.
 
 ## 6. Research use only
 

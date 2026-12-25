@@ -38,6 +38,7 @@ make rebrand        # apply brand.config.json
 ## Conventions
 
 - After changing a pydantic model run `make types`.
+- The installers carry `THIRD-PARTY-LICENSES.txt`, written during `tauri build` by `scripts/third-party-licenses.mjs`. A dependency without a license text stops the build: add the text to `scripts/licenses/` and name it in `VENDORED`.
 - Numbers in the UI use the mono font with tabular figures (`className="num"`).
 - Color in the UI is reserved for fluorescence channels and data; chrome stays neutral.
 - Record non-obvious choices as one line in `DECISIONS.md`.

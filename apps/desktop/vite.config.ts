@@ -15,6 +15,7 @@ export default defineConfig({
   server: { port: 1420, strictPort: true, watch: { ignored: ["**/src-tauri/**"] } },
   envPrefix: ["VITE_", "TAURI_ENV_"],
   build: {
+    license: { fileName: ".vite/license.json" }, // read by scripts/third-party-licenses.mjs
     target: ["es2022", "safari16.4", "chrome111"],
     chunkSizeWarningLimit: 900,
     rollupOptions: { output: { manualChunks: (id: string) => (id.includes("recharts") || id.includes("d3-") ? "charts" : undefined) } },
