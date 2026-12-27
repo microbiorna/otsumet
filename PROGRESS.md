@@ -40,7 +40,9 @@
 - [x] Sürüm hattı: önbellek, motor ve uygulama duman testi, `SHA256SUMS.txt`, `-rc` ön sürümleri
 - [x] GitHub Actions'ta üç platform yeşil: `v0.1.0-rc2`
 - [x] Üçüncü parti lisans metinleri kurulum dosyalarında, Windows kurulumu CI'da deneniyor: `v0.1.0-rc3`
+- [x] Depo herkese açık, `v0.1.0` yayında; indirme bağlantıları anonim olarak doğrulandı, gerçek SHA-256 özetleri sitede
 
 ### Henüz doğrulanamayanlar
 - [ ] İmzalı ve noter onaylı macOS paketi, imzalı Windows paketi: sertifika yok
 - [ ] `.htaccess` LiteSpeed üzerinde: yalnızca Apache'de sınandı
+- [ ] Çevrimdışı lisans: ortak anahtar henüz uygulamada yok, imzalanan lisanslar kabul edilmez

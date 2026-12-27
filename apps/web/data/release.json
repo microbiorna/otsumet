@@ -1,5 +1,10 @@
 {
   "$comment": "The version that the website offers. Updated by scripts/publish-hashes.mjs from the release's SHA256SUMS.txt.",
   "version": "0.1.0",
-  "sha256": {}
+  "sha256": {
+    "Otsumet_0.1.0_aarch64.dmg": "170b3e6ddb67249fdcd0698502f8cc2271e2d949355851c4026d5b4731d0dd30",
+    "Otsumet_0.1.0_x64-setup.exe": "86e668723cec428ea20beb61a2a180bdb3351dcd29465f2e21858f6aba2709c0",
+    "Otsumet_0.1.0_x64.dmg": "00522f5546eeabb04c2f28ce821bed4ce3488644cf84f09c3b44bca0e8e7e813",
+    "Otsumet_0.1.0_x64_en-US.msi": "a7670e93a2140543043aeec03393a2a8700bb56d4c85e61becc75349ed89c654"
+  }
 }
