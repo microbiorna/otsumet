@@ -2,7 +2,7 @@ name: Release
 # v0.1.0 publishes a release, v0.1.0-rc1 a prerelease. Both must match the version in brand.config.json.
 on:
   push: { tags: ["v*"] }
-permissions: { contents: write }
+permissions: { contents: read }
 
 jobs:
   verify:
@@ -105,6 +105,7 @@ jobs:
   publish:
     needs: [verify, build]
     runs-on: ubuntu-latest
+    permissions: { contents: write }
     steps:
       - uses: actions/download-artifact@v8
         with: { path: in }
@@ -119,5 +120,22 @@ jobs:
       - name: Publish
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          case "$GITHUB_REF_NAME" in *-rc*) kind=--prerelease ;; *) kind=--latest ;; esac
-          gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes $kind
+          case "$GITHUB_REF_NAME" in *-rc*) kind="--prerelease --latest=false" ;; *) kind="--prerelease=false --latest" ;; esac
+          cd out
+          app=$(ls *aarch64.dmg | cut -d_ -f1)
+          cat > ../notes.md <<EOF
+          | Your computer | File |
+          |---|---|
+          | Mac with Apple silicon (M1 or newer), macOS 14 or later | \`$(ls *aarch64.dmg)\` |
+          | Mac with an Intel processor, macOS 14 or later | \`$(ls *x64.dmg)\` |
+          | Windows 10 or 11, 64-bit | \`$(ls *.exe)\` |
+          | Windows, installed by an administrator | \`$(ls *.msi)\` |
+
+          The installers do not carry an Apple or Microsoft certificate, so the system stops them once. Compare your file with \`SHA256SUMS.txt\`, then let it through:
+
+          - **macOS:** drag the app into Applications and run \`xattr -cr /Applications/$app.app\` in Terminal.
+          - **Windows:** when SmartScreen appears, choose *More info*, then *Run anyway*.
+
+          For research use only. Not for diagnostic procedures.
+          EOF
+          gh release create "$GITHUB_REF_NAME" ./* --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --notes-file ../notes.md --generate-notes $kind

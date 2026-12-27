@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Marks a release as published on the website and records its checksums.
+ * Makes the website offer the version in brand.config.json, with the checksums of its release.
  *   node scripts/publish-hashes.mjs path/to/SHA256SUMS.txt
+ * Run it once the release is public, then `make package-web`.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -21,11 +22,11 @@ for (const line of readFileSync(source, "utf8").split("\n")) {
   if (m) sha256[m[2].replace(name.replaceAll(" ", "."), name)] = m[1];
 }
 const count = Object.keys(sha256).length;
-if (!count) {
-  console.error("No checksums found in that file.");
+if (!count || !Object.keys(sha256).every((file) => file.includes(`_${version}_`))) {
+  console.error(`That file does not hold the checksums of version ${version}.`);
   process.exit(1);
 }
 const path = join(root, "apps/web/data/release.json");
 const { $comment } = JSON.parse(readFileSync(path, "utf8"));
-writeFileSync(path, JSON.stringify({ $comment, version, published: true, sha256 }, null, 2) + "\n");
+writeFileSync(path, JSON.stringify({ $comment, version, sha256 }, null, 2) + "\n");
 console.log(`Recorded ${count} checksums for version ${version}.`);

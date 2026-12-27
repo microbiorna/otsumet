@@ -8,7 +8,7 @@ import { patchToml, replaceBrand, run, slugify } from "./rebrand.mjs";
 const BRAND = {
   name: "OldName", slug: "oldname", tagline: "t", description: "d", domain: "old.example", url: "https://old.example",
   supportEmail: "hi@old.example", licensingEmail: "sales@old.example", repoUrl: "https://github.com/o/oldname",
-  releasesBaseUrl: "https://github.com/o/oldname/releases/latest/download", bundleId: "com.old.app", copyrightHolder: "Ada", copyrightYear: "2026", version: "0.1.0",
+  releasesBaseUrl: "https://github.com/o/oldname/releases/download/v{version}", bundleId: "com.old.app", copyrightHolder: "Ada", copyrightYear: "2026", version: "0.1.0",
 };
 let root;
 const read = (p) => readFileSync(join(root, p), "utf8");
@@ -49,7 +49,7 @@ test("--check fails on drift and on brand names hardcoded in source", () => {
 
 test("a new repository moves the download address with it", () => {
   run(root, ["--repo", "https://github.com/new/place"], () => {});
-  assert.equal(JSON.parse(read("brand.config.json")).releasesBaseUrl, "https://github.com/new/place/releases/latest/download");
+  assert.equal(JSON.parse(read("brand.config.json")).releasesBaseUrl, "https://github.com/new/place/releases/download/v{version}");
   assert.match(read("README.md"), /https:\/\/github\.com\/new\/place hi@old\.example/);
   assert.throws(() => run(root, ["--releases", "http://cdn.example/"], () => {}), /https/);
 });

@@ -1,5 +1,5 @@
 {
-  "$comment": "Single source of truth for all brand strings. Edit, then run `npm run rebrand` (or `make rebrand`). Set repoPublic to true once the repository is public, and point releasesBaseUrl elsewhere to serve installers from a CDN or your own hosting.",
+  "$comment": "Single source of truth for all brand strings. Edit, then run `npm run rebrand` (or `make rebrand`). repoPublic decides whether the website links to the source code. Point releasesBaseUrl elsewhere to serve installers from a CDN or your own hosting; {version} in it stands for the published version.",
   "name": "Otsumet",
   "slug": "otsumet",
   "tagline": "ImageJ-exact measurement without the ImageJ interface",
@@ -10,8 +10,8 @@
   "licensingEmail": "licensing@otsumet.com",
   "bundleId": "com.otsumet.app",
   "repoUrl": "https://github.com/microbiorna/otsumet",
-  "repoPublic": false,
-  "releasesBaseUrl": "https://github.com/microbiorna/otsumet/releases/latest/download",
+  "repoPublic": true,
+  "releasesBaseUrl": "https://github.com/microbiorna/otsumet/releases/download/v{version}",
   "copyrightHolder": "Erdem Bayraktar",
   "copyrightYear": "2026",
   "version": "0.1.0"

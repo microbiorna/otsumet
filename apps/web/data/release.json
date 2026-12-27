@@ -1,6 +1,5 @@
 {
-  "$comment": "Updated by scripts/publish-hashes.mjs from the release's SHA256SUMS.txt.",
+  "$comment": "The version that the website offers. Updated by scripts/publish-hashes.mjs from the release's SHA256SUMS.txt.",
   "version": "0.1.0",
-  "published": false,
   "sha256": {}
 }

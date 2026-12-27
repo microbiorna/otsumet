@@ -74,3 +74,11 @@ One line per decision. Newest phase last.
 - **`setuptools`, `pytest` ve `pygments` motordan çıkarıldı:** Kullanılmıyorlardı; motor yaklaşık 4 MB küçüldü.
 - **GCC çalışma zamanı kabul edildi:** Windows'ta NumPy ve SciPy'nin OpenBLAS'ı içinde GPL-3.0 + GCC Runtime Library Exception ile geliyor. İstisna, dağıtıma koşul getirmez; ticari lisans metni bunu, `option-ext`'i ve PyInstaller önyükleyicisini adıyla söylüyor.
 - **Windows kurulumu CI'da gerçekten yapılıyor:** `.exe` sessizce kurulur, `.msi` açılır, iki dosya aranır ve kurulan uygulama başlatılır.
+
+## v0.1.0: herkese açık ilk sürüm
+- **Depo açılmadan önce tarandı:** Tüm dallar ve etiketlerdeki her dosya sürümü, commit iletileri, görüntü üst verileri ve Actions günlükleri. Tek eşleşme testteki uydurma `sk-secret-123`; gerçek sır yok.
+- **`v0.1.0-rc2` sürümü taslağa çekildi:** Kurulum dosyalarında üçüncü parti lisans metinleri yok ve macOS motorunda `certifi` var; herkese dağıtılmamalı. Etiketi duruyor. `rc3` ön sürüm olarak açık.
+- **İndirme adresleri `latest` değil sürüme bağlı:** Dosya adları sürüm numarası taşıdığı için `releases/latest/download/...`, bir sonraki sürüm çıktığı anda sitede 404 verirdi. `releasesBaseUrl` içindeki `{version}` bunun içindir.
+- **Site `release.json` sürümünü sunar, `brand.config.json` sürümünü değil:** Yeni sürüm hazırlanırken site eskisini doğru özetlerle vermeyi sürdürür; `publish-hashes.mjs` çalışınca yenisine geçer. "Yayımlanmadı" kilidi bu yüzden gereksizleşti ve kaldırıldı.
+- **Yazma yetkisi yalnızca yayın işinde:** Depo herkese açık olduğundan derleme ve test işleri salt okunur belirteçle çalışır.
+- **Çevrimdışı lisans anahtarı v0.1.0'da yok:** `licensing.py` içindeki `PUBLIC_KEY` boş; `issue-license.mjs` ile imzalanan lisansları bu sürüm kabul etmez. Özel anahtarı satıcının üretip saklaması gerekir; ortak anahtar sonraki sürüme eklenmeli.

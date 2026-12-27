@@ -182,7 +182,7 @@ export function run(root, argv, log = console.log) {
   const given = args.values;
   if (given.name && !given.slug) given.slug = slugify(given.name);
   if (given.domain && !given.url) given.url = `https://${given.domain}`;
-  if (given.repoUrl && !given.releasesBaseUrl) given.releasesBaseUrl = `${given.repoUrl}/releases/latest/download`;
+  if (given.repoUrl && !given.releasesBaseUrl) given.releasesBaseUrl = `${given.repoUrl}/releases/download/v{version}`;
   Object.assign(brand, args.values);
   validate(brand);
 

@@ -9,8 +9,8 @@
   "licensingEmail": "licensing@otsumet.com",
   "bundleId": "com.otsumet.app",
   "repoUrl": "https://github.com/microbiorna/otsumet",
-  "repoPublic": false,
-  "releasesBaseUrl": "https://github.com/microbiorna/otsumet/releases/latest/download",
+  "repoPublic": true,
+  "releasesBaseUrl": "https://github.com/microbiorna/otsumet/releases/download/v{version}",
   "copyrightHolder": "Erdem Bayraktar",
   "copyrightYear": "2026",
   "version": "0.1.0"

@@ -7,6 +7,13 @@ Western blot, immunofluorescence and confocal quantification with ImageJ's math 
 - **An assistant that cannot invent data.** It turns a sentence into parameters you can read and edit. The deterministic engine does the measuring, after you approve.
 - **Traceable.** Every export carries the file's SHA-256, all parameters, the version and a ready-to-paste Materials & Methods paragraph.
 
+## Download
+
+Installers for macOS 14 or later (Apple silicon and Intel) and Windows 10 or 11 are on the [releases page](https://github.com/microbiorna/otsumet/releases/latest), with their SHA-256 checksums. They do not carry an Apple or Microsoft certificate, so the system stops them once:
+
+- **macOS:** drag the app into Applications, then run `xattr -cr /Applications/Otsumet.app` in Terminal.
+- **Windows:** when SmartScreen appears, choose *More info*, then *Run anyway*.
+
 ## How close to Fiji?
 
 Measured against Fiji with ImageJ 1.54p and Coloc 2 3.1.0. The reference files and the macros that made them are in [`tests/validation`](tests/validation).
@@ -63,10 +70,10 @@ make dev
 Name, addresses and download location live in [`brand.config.json`](brand.config.json). After editing it, `make rebrand` updates every file that cannot read it directly. To serve installers from another place, change one value:
 
 ```bash
-npm run rebrand -- --releases https://downloads.example.org/latest
+npm run rebrand -- --releases 'https://downloads.example.org/{version}'
 ```
 
-Set `repoPublic` to `true` once the repository is public; the website then shows the source links.
+The website offers the version in `apps/web/data/release.json`. After a new release is public, `node scripts/publish-hashes.mjs SHA256SUMS.txt` moves it forward and records the checksums; then run `make package-web`.
 
 ## License
 
