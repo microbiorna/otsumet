@@ -97,4 +97,4 @@ One line per decision. Newest phase last.
 - **Base64 katı çözülür:** Son karakterin boş bitleri yüzünden değiştirilmiş bir lisans geçerli sayılabiliyordu; test her konumu tek tek değiştirir.
 - **Bitiş tarihi son geçerli gündür:** Kullanıcının bilgisayarındaki takvime göre.
 - **Anahtar yedeği satıcının işi:** Özel anahtar `~/.config/otsumet/license-signing.key`; kaybolursa bu sürümlere yeni lisans verilemez, sızarsa ortak anahtar yeni bir sürümle değiştirilmeli.
-- **Sürüm numarası 0.1.0'da bırakıldı:** `v0.1.1`, canlı site doğrulanıp anahtar yedeklendikten sonra yayın commit'inde yükseltilecek.
+- **`v0.1.1` iki koşuldan sonra etiketlendi:** Canlı site `make check-live` ile doğrulandı ve özel anahtar yedeklendi. Etiket önce GitHub'a, üç platform yeşil olunca `origin`'e gider.

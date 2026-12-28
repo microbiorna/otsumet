@@ -1,6 +1,6 @@
 {
   "name": "otsumet",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Quantify western blots, immunofluorescence and confocal stacks with ImageJ-equivalent math, in a guided desktop app for macOS and Windows.",
   "license": "AGPL-3.0-only",

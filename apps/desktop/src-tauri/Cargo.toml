@@ -1,6 +1,6 @@
 [package]
 name = "desktop-shell"
-version = "0.1.0"
+version = "0.1.1"
 description = "Otsumet desktop shell"
 authors = ["Erdem Bayraktar"]
 license = "AGPL-3.0-only"

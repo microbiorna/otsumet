@@ -46,10 +46,9 @@
 - [x] Canlı sitedeki `text/html` hatası: neden bulundu, paket ve `.htaccess` düzeltildi, `make check-live` eklendi
 - [x] Üretim lisans anahtarı ve gömülü ortak anahtar; paketlenmiş motorda ve arayüzde denendi
 - [x] Lemon Squeezy kaldırıldı, sağlayıcı arayüzü; satın alma proforma ve e-posta ile
-- [ ] Yeni zip yüklenecek, `make check-live` temiz geçecek
-- [ ] Özel anahtar yedeklenecek
-- [ ] Sürüm 0.1.1'e yükseltilip etiketlenecek
+- [x] Yeni zip yüklendi; canlı site paketle birebir aynı, Chrome'da hata yok
+- [x] Özel anahtar yedeklendi
+- [x] Sürüm 0.1.1'e yükseltildi
 
 ### Henüz doğrulanamayanlar
 - [ ] İmzalı ve noter onaylı macOS paketi, imzalı Windows paketi: sertifika yok
-- [ ] Yeni `.htaccess` ve zip canlı LiteSpeed'de: yüklemeden sonra `make check-live`
