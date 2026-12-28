@@ -41,6 +41,7 @@ tests/validation/output/
 .env.*
 !.env.example
 *.pem
+*.key
 *.p12
 *.pfx
 

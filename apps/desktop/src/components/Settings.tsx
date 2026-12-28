@@ -84,16 +84,17 @@ function License() {
       {license?.message && <p className="mt-1 text-xs text-faint">{license.message}</p>}
       {paid ? (
         <div className="mt-2 flex items-center justify-between gap-4">
-          <p className="text-muted">{license.valid_until ? `Valid until ${new Date(license.valid_until).toLocaleDateString()}.` : "Does not expire."}</p>
+          <p className="text-muted">{license.valid_until ? `Valid until ${new Date(license.valid_until).toLocaleDateString(undefined, { timeZone: "UTC" })}.` : "Does not expire."}</p>
           <Button size="sm" disabled={busy} onClick={() => void attempt(async () => setLicense(await engine.deactivate()))}>Remove license</Button>
         </div>
       ) : (
         <form onSubmit={submit} className="mt-2">
           <div className="flex gap-2">
-            <Input value={key} onChange={(e) => setKey(e.target.value)} aria-label="License key" placeholder="Paste a license key or offline license" className="num text-xs" />
+            <Input value={key} onChange={(e) => setKey(e.target.value)} aria-label="License" placeholder="Paste your license, LIC1.…" className="num text-xs" />
             <Button type="submit" size="sm" disabled={busy || key.trim().length < 8}>Activate</Button>
           </div>
           <p className="mt-1.5 text-xs text-faint">Pro and Lab add folder runs, Excel, publication figures and language models. Every measurement is free.</p>
+          <p className="mt-1 text-xs text-faint">To get a license, write to <span className="selectable">{brand.licensingEmail}</span>. It arrives by email and is checked on this computer, without internet.</p>
         </form>
       )}
       {error && <p role="alert" className="mt-2 border-l-2 border-danger pl-2 text-muted">{error}</p>}

@@ -49,12 +49,36 @@ def _wait_for_closed_pipe() -> None:
         time.sleep(0.5)
 
 
+def self_test() -> None:
+    """Renders one analysis in every export format and prints the sizes. Some libraries are loaded by
+    name, so only a run of the packaged engine shows whether one is missing. Nothing is handed out."""
+    import tempfile
+    from pathlib import Path
+
+    from engine import demo
+    from engine.io import load_image
+    from engine.modules import export, runner
+    from engine.schemas import WesternBlotParams
+    from engine.session import Store
+
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        path = Path(folder) / "blot.tif"
+        demo.write_tiff("western_blot", path)
+        image = load_image(path)
+        params, result, _ = runner.run(image, WesternBlotParams())
+        a = Store().add_analysis("western_blot", params.model_dump(), result, image)
+        print(json.dumps({"event": "self-test", "bytes": {f: len(export.render(a, f)) for f in ("csv", "xlsx", "json", "md", "svg", "png")}}), flush=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="engine", description="Image analysis engine")
     ap.add_argument("--port", type=int, default=0, help="0 picks a free port")
     ap.add_argument("--watch-stdin", action="store_true", help="exit when stdin closes")
     ap.add_argument("--version", action="version", version=__version__)
+    ap.add_argument("--self-test", action="store_true", help="render one analysis in every export format, then exit")
     args = ap.parse_args()
+    if args.self_test:
+        return self_test()
 
     # Trust the operating system's certificates, including those a university proxy adds.
     import truststore
