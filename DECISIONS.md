@@ -99,3 +99,4 @@ One line per decision. Newest phase last.
 - **Anahtar yedeği satıcının işi:** Özel anahtar `~/.config/otsumet/license-signing.key`; kaybolursa bu sürümlere yeni lisans verilemez, sızarsa ortak anahtar yeni bir sürümle değiştirilmeli.
 - **`v0.1.1` iki koşuldan sonra etiketlendi:** Canlı site `make check-live` ile doğrulandı ve özel anahtar yedeklendi. Etiket önce GitHub'a, üç platform yeşil olunca `origin`'e gider.
 - **`v0.1.0` sürümü taslağa çekildi:** Lemon Squeezy açığını taşıyor ve imzalı lisansları kabul etmiyor. Etiketi duruyor; indirme adresleri artık 404 verir, site zaten v0.1.1'i sunuyor.
+- **Herkese açık tek sürüm `v0.1.1`:** `v0.1.0-rc3` de aynı gerekçeyle taslağa çekildi; `rc2` zaten taslaktı. Etiketlerin hepsi duruyor.
