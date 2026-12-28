@@ -49,6 +49,7 @@
 - [x] Yeni zip yüklendi; canlı site paketle birebir aynı, Chrome'da hata yok
 - [x] Özel anahtar yedeklendi
 - [x] Sürüm 0.1.1'e yükseltildi
+- [x] `v0.1.1` yayında: üç platform yeşil, özetler doğrulandı, yayımlanan Mac uygulamaları üretim anahtarıyla imzalı lisansı kabul ediyor; site v0.1.1'i sunuyor
 
 ### Henüz doğrulanamayanlar
 - [ ] İmzalı ve noter onaylı macOS paketi, imzalı Windows paketi: sertifika yok

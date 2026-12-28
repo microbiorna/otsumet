@@ -1,10 +1,10 @@
 {
   "$comment": "The version that the website offers. Updated by scripts/publish-hashes.mjs from the release's SHA256SUMS.txt.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "sha256": {
-    "Otsumet_0.1.0_aarch64.dmg": "170b3e6ddb67249fdcd0698502f8cc2271e2d949355851c4026d5b4731d0dd30",
-    "Otsumet_0.1.0_x64-setup.exe": "86e668723cec428ea20beb61a2a180bdb3351dcd29465f2e21858f6aba2709c0",
-    "Otsumet_0.1.0_x64.dmg": "00522f5546eeabb04c2f28ce821bed4ce3488644cf84f09c3b44bca0e8e7e813",
-    "Otsumet_0.1.0_x64_en-US.msi": "a7670e93a2140543043aeec03393a2a8700bb56d4c85e61becc75349ed89c654"
+    "Otsumet_0.1.1_aarch64.dmg": "c603b72a2f80912343fe02ba476771df4a69f2860ba6c6d68a6879f2a93fad8f",
+    "Otsumet_0.1.1_x64-setup.exe": "ef67dab94109d190eaab665ab4e3b4982483b02e3c99356bd60400f16589c270",
+    "Otsumet_0.1.1_x64.dmg": "f409a9e03a9a72d181b03a409cdab9e1779288177ce8943c23dbc81ccb71539a",
+    "Otsumet_0.1.1_x64_en-US.msi": "f041bfc39faa0e15bbf9bd715df223459d50f786c37060c0cc94e3b8d255bf64"
   }
 }
