@@ -9,8 +9,9 @@ const QUESTIONS: [string, React.ReactNode][] = [
   ["Can I publish results from the free version?", "Yes. The numbers are the same in every plan, there is no watermark, and your results belong to you. Please cite the software."],
   ["What stops working when a paid plan ends?", "Folder runs, Excel export, publication figures and language models. Your files, protocols and every measurement feature stay available."],
   ["Is an AGPL program allowed at my company?", <>Often it is, for internal use without modification. If your policy forbids it, or you want to embed the engine or keep changes private, you need the <Link href="/licensing/" className="underline underline-offset-4">commercial license</Link>.</>],
+  ["How do I buy a license?", <>Choose a plan above and create a proforma quote. Send it to <a href={`mailto:${brand.licensingEmail}`} className="underline underline-offset-4">{brand.licensingEmail}</a>. We confirm the order and the payment details by email, and your license follows by email once the order is confirmed.</>],
   ["Can we pay by purchase order or bank transfer?", "Yes, for Lab and Enterprise. Request a quote and send it to your purchasing department; the license follows once the order is confirmed."],
-  ["Does it work on instrument computers without internet?", "Yes. All analysis runs on the computer itself. Lab and Enterprise licenses can be activated offline with a signed license."],
+  ["Does it work on instrument computers without internet?", "Yes. All analysis runs on the computer itself, and so does the license check. Paste the license from the email into Settings; the program contacts no server for it."],
 ];
 
 export default function Pricing() {

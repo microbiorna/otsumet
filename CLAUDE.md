@@ -11,6 +11,7 @@ make test           # everything CI runs
 make engine-test    # pytest only
 make types          # regenerate packages/shared-types from the pydantic models
 make package-web    # build the site and zip it for cPanel -> dist/
+make check-live     # after the upload: does the live site serve exactly that zip?
 make demo-data      # regenerate synthetic images, ground truth and .ijm macros
 make fiji-reference # run the macros in a local Fiji and refresh fiji_reference/
 make build-sidecar  # PyInstaller, smoke test -> apps/desktop/src-tauri/binaries/
@@ -40,5 +41,6 @@ make rebrand        # apply brand.config.json
 - After changing a pydantic model run `make types`.
 - The installers carry `THIRD-PARTY-LICENSES.txt`, written during `tauri build` by `scripts/third-party-licenses.mjs`. A dependency without a license text stops the build: add the text to `scripts/licenses/` and name it in `VENDORED`.
 - Numbers in the UI use the mono font with tabular figures (`className="num"`).
+- License sources live in `engine/modules/license_providers.py` only. A store must subclass `StoreProvider`, which checks the organization and product. No setting or environment variable may unlock an official build.
 - Color in the UI is reserved for fluorescence channels and data; chrome stays neutral.
 - Record non-obvious choices as one line in `DECISIONS.md`.

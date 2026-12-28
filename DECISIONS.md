@@ -21,7 +21,7 @@ One line per decision. Newest phase last.
 - **Rolling ball bant yöntemi, bant dışındaki gürültü tabanını da çıkarır:** Aksi halde zayıf bantlar %1,5 fazla çıkıyordu.
 - **AI:** Anthropic için resmi SDK (`claude-opus-5-6`), OpenAI/Ollama için tek küçük HTTP yardımcı. Modele yalnızca istek metni ve kanal adları gidiyor; dosya adı, SHA ve piksel gitmiyor.
 - **API anahtarı saklanmaz:** Yalnızca o istek için kullanılır ya da ortam değişkeninden okunur.
-- **Lisans doğrulama:** Lemon Squeezy çevrimiçi; Paddle/PO/çevrimdışı kurulumlar için Ed25519 imzalı belirteç. Kaynaktan çalıştırınca her özellik açık (AGPL bunu zaten sağlıyor).
+- **Lisans doğrulama:** Lemon Squeezy çevrimiçi; Paddle/PO/çevrimdışı kurulumlar için Ed25519 imzalı belirteç. Kaynaktan çalıştırınca her özellik açık (AGPL bunu zaten sağlıyor). *Lemon Squeezy v0.1.1 hazırlığında kaldırıldı, aşağıya bakın.*
 - **İzin verilen lisanslar MIT/BSD/ISC/Apache + PSF ve HPND:** matplotlib, typing-extensions ve Pillow bu izin verici, copyleft olmayan lisansları kullanıyor. PyInstaller GPL'dir ama yalnızca derleme aracıdır ve üretilen pakete istisna tanır.
 
 ## Faz 3
@@ -55,7 +55,7 @@ One line per decision. Newest phase last.
 - **Git kimliği:** `hello@otsumet.com`; kişisel e-posta depolara gitmiyor.
 - **Teklif formu sunucusuz:** Proforma tarayıcıda oluşur; yazdırma/PDF, hazır e-posta ve kopyalama. "Vergi faturası değildir" yazar; satıcının adresi ve vergi numarası bilinmediği için belgede yok.
 - **`.htaccess` alan adı içermez:** Her yönlendirme tek adımda biter; `/.well-known/` AutoSSL yenilemesi için HTTP'de açık kalır. Yerel Apache 2.4'te zip açılarak sınandı; LiteSpeed'de sınanmadı.
-- **Zip'i Node yazıyor:** `zip` komutu Windows'ta yok ve tarihleri değiştirir; aynı girdi aynı dosyayı verir.
+- **Zip'i Node yazıyor:** `zip` komutu Windows'ta yok. *Sabit dosya tarihi v0.1.1 hazırlığında kaldırıldı, aşağıya bakın.*
 - **Rust proje içinde:** `cargo` yalnızca `.toolchain/` altına kuruldu (git dışı), sistem yoluna dokunulmadı.
 - **`backgroundThrottling: disabled`:** WebKit, görünmeyen pencereyi askıya alıyordu; ekran kilitliyken arayüz motora hiç bağlanamadı. Küçültülmüş pencerede toplu analiz de bu yüzden dururdu.
 - **Windows'ta stdin yoklanır, okunmaz:** Bekleyen bir okuma, yüklenirken stdin'e bakan kitaplıkları kilitleyebilir.
@@ -82,3 +82,19 @@ One line per decision. Newest phase last.
 - **Site `release.json` sürümünü sunar, `brand.config.json` sürümünü değil:** Yeni sürüm hazırlanırken site eskisini doğru özetlerle vermeyi sürdürür; `publish-hashes.mjs` çalışınca yenisine geçer. "Yayımlanmadı" kilidi bu yüzden gereksizleşti ve kaldırıldı.
 - **Yazma yetkisi yalnızca yayın işinde:** Depo herkese açık olduğundan derleme ve test işleri salt okunur belirteçle çalışır.
 - **Çevrimdışı lisans anahtarı v0.1.0'da yok:** `licensing.py` içindeki `PUBLIC_KEY` boş; `issue-license.mjs` ile imzalanan lisansları bu sürüm kabul etmez. Özel anahtarı satıcının üretip saklaması gerekir; ortak anahtar sonraki sürüme eklenmeli.
+
+## v0.1.1 hazırlığı: canlı site hatası ve lisanslama
+- **Canlı sitedeki `text/html` hatasının nedeni sabit dosya tarihiydi:** Paketleyici her dosyaya 2026-01-01 yazıyordu. LiteSpeed, sıkıştırılmış kopyasını dosyanın tarihi değişene kadar kullanır; yeni zip açılınca tarih değişmediği için tarayıcılara eski HTML'in gzip/brotli kopyası gitti (67 dosyanın 17'si). O HTML'in istediği CSS ve JS artık yoktu, yerine `404.html` döndü ve `nosniff` bunu engelledi. `curl` sıkıştırma istemediği için hatayı göstermez.
+- **Zip gerçek derleme zamanını taşır:** Hem yerel saat hem UTC alanı yazılır; sunucunun saat dilimi sonucu değiştirmez. Aynı girdinin aynı dosyayı vermesinden vazgeçildi.
+- **`FileETag MTime Size` kaldırıldı:** ETag'i boyut ve tarihe indiriyordu; aynı boyuttaki iki farklı `index.html` (194714 bayt) aynı ETag'i almıştı.
+- **`-f`/`-d` kuralı yönlendirmelerin altında:** Her sayfa diskte bir klasör; kural en üstte olsaydı `http://` ve `www.` hiç yönlenmezdi. `/_next/` ise gerçekten en üstte ve hiçbir kurala girmez.
+- **Bir yıllık önbellek dosya adına bağlı, klasöre değil:** Böylece eksik bir dosyanın 404 yanıtı asla bir yıl saklanmaz. Paketleyici, kuralın tam olarak `_next/static/` dosyalarına uyduğunu ve sayfaların istediği her dosyanın pakette olduğunu denetler.
+- **`make check-live`:** Canlı siteyi zip ile düz, gzip ve brotli olarak bayt bayt karşılaştırır.
+- **Lemon Squeezy kaldırıldı:** Mağaza denetimi yoktu; başka bir satıcının geçerli anahtarı Pro/Lab'ı açabiliyordu. Tek etkin kaynak imzalı lisans (`offline-signed`).
+- **Mağaza eklemek `StoreProvider` ister:** Kuruluş ve ürün kimliği olmadan nesne kurulamaz ve karşılaştırma alt sınıfta atlanamaz. Polar veya Creem kodu yazılmadı; hesap açılmadan gerçek yanıtlarla denenemez.
+- **Resmî derlemedeki iki arka kapı da kapandı:** `ENGINE_DEV=1` her özelliği açıyor, `LICENSE_PUBLIC_KEY` başka bir ortak anahtar tanımlıyordu. Duman testi artık `--self-test` ile dışa aktarmayı dener ve lisanssız motorun ücretli biçimleri reddettiğini doğrular.
+- **Kaydedilen "plan" bilgisine güvenilmez:** `license.json` lisansın kendisini tutar, her kullanımda yeniden doğrulanır.
+- **Base64 katı çözülür:** Son karakterin boş bitleri yüzünden değiştirilmiş bir lisans geçerli sayılabiliyordu; test her konumu tek tek değiştirir.
+- **Bitiş tarihi son geçerli gündür:** Kullanıcının bilgisayarındaki takvime göre.
+- **Anahtar yedeği satıcının işi:** Özel anahtar `~/.config/otsumet/license-signing.key`; kaybolursa bu sürümlere yeni lisans verilemez, sızarsa ortak anahtar yeni bir sürümle değiştirilmeli.
+- **Sürüm numarası 0.1.0'da bırakıldı:** `v0.1.1`, canlı site doğrulanıp anahtar yedeklendikten sonra yayın commit'inde yükseltilecek.

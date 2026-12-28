@@ -42,7 +42,14 @@
 - [x] Üçüncü parti lisans metinleri kurulum dosyalarında, Windows kurulumu CI'da deneniyor: `v0.1.0-rc3`
 - [x] Depo herkese açık, `v0.1.0` yayında; indirme bağlantıları anonim olarak doğrulandı, gerçek SHA-256 özetleri sitede
 
+## v0.1.1 hazırlığı
+- [x] Canlı sitedeki `text/html` hatası: neden bulundu, paket ve `.htaccess` düzeltildi, `make check-live` eklendi
+- [x] Üretim lisans anahtarı ve gömülü ortak anahtar; paketlenmiş motorda ve arayüzde denendi
+- [x] Lemon Squeezy kaldırıldı, sağlayıcı arayüzü; satın alma proforma ve e-posta ile
+- [ ] Yeni zip yüklenecek, `make check-live` temiz geçecek
+- [ ] Özel anahtar yedeklenecek
+- [ ] Sürüm 0.1.1'e yükseltilip etiketlenecek
+
 ### Henüz doğrulanamayanlar
 - [ ] İmzalı ve noter onaylı macOS paketi, imzalı Windows paketi: sertifika yok
-- [ ] `.htaccess` LiteSpeed üzerinde: yalnızca Apache'de sınandı
-- [ ] Çevrimdışı lisans: ortak anahtar henüz uygulamada yok, imzalanan lisanslar kabul edilmez
+- [ ] Yeni `.htaccess` ve zip canlı LiteSpeed'de: yüklemeden sonra `make check-live`

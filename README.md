@@ -51,6 +51,7 @@ make dev
 | `make app` | Builds the native installer for this computer (needs Rust) |
 | `make build-sidecar` | Packages the Python engine into one binary |
 | `make package-web` | Builds the website and packs it for cPanel: `dist/otsumet-web-cpanel.zip` |
+| `make check-live` | After the upload: checks that the live site serves exactly that package |
 | `make web` | Runs the website at http://localhost:3417 |
 | `make fiji-reference` | Re-records the reference numbers from your own Fiji |
 | `make rebrand` | Applies `brand.config.json` everywhere |
@@ -74,6 +75,20 @@ npm run rebrand -- --releases 'https://downloads.example.org/{version}'
 ```
 
 The website offers the version in `apps/web/data/release.json`. After a new release is public, `node scripts/publish-hashes.mjs SHA256SUMS.txt` moves it forward and records the checksums; then run `make package-web`.
+
+## Uploading the website
+
+Extract `dist/otsumet-web-cpanel.zip` over the existing files in the document root, then run `make check-live`. The check asks for every file plain, with gzip and with brotli, because LiteSpeed keeps compressed copies: a page can be new for `curl` and still be the old one for every browser.
+
+## Issuing licenses
+
+Pro and Lab are unlocked by a text that starts with `LIC1.`. It is signed with a private key and checked inside the app, without internet.
+
+```bash
+node scripts/issue-license.mjs --plan lab --holder "Example Lab" --expires 2027-12-31
+```
+
+The private key is read from `~/.config/otsumet/license-signing.key` and never belongs in the repository. The public key and the interface for future stores are in `services/engine/engine/modules/license_providers.py`.
 
 ## License
 
