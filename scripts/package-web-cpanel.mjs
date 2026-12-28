@@ -9,7 +9,7 @@
  */
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { crc32, deflateRawSync } from "node:zlib";
 
@@ -39,9 +39,38 @@ if (callsServer.length) {
   process.exit(1);
 }
 
-/** Minimal ZIP writer: UTF-8 names, Unix permissions (644 files, 755 folders), fixed dates so equal input gives an equal file. */
-function zip(entries) {
-  const DATE = ((2026 - 1980) << 9) | (1 << 5) | 1;
+// A page that asks for a missing script gets 404.html in return, which browsers refuse to run.
+const present = new Set(files);
+const wanted = new Set();
+for (const f of files.filter((f) => /\.(html|txt|css|js)$/.test(f))) {
+  const text = readFileSync(join(out, f), "utf8");
+  for (const [path] of text.matchAll(/(?<=\/)_next\/static\/[\w./~-]+\.\w+/g)) wanted.add(path);
+  if (f.endsWith(".css")) for (const [, url] of text.matchAll(/url\(["']?(?!data:|#|\/|https?:)([^"')?#]+)/g)) wanted.add(posix.join(posix.dirname(f), url));
+}
+const absent = [...wanted].filter((f) => !present.has(f));
+if (absent.length || !wanted.size) {
+  console.error(`The pages refer to files that are not in the export: ${absent.join(", ") || "no reference found at all"}`);
+  process.exit(1);
+}
+// "Cache for a year" may only apply to addresses that change with their content.
+const immutable = new RegExp(/<FilesMatch "([^"]+)">\s+Header set Cache-Control "[^"]*immutable/.exec(readFileSync(join(out, ".htaccess"), "utf8"))[1]);
+const misjudged = files.filter((f) => statSync(join(out, f)).isFile() && f.startsWith("_next/static/") !== immutable.test(f));
+if (misjudged.length) {
+  console.error(`The cache rule in .htaccess does not fit these files: ${misjudged.join(", ")}`);
+  process.exit(1);
+}
+
+/**
+ * Minimal ZIP writer: UTF-8 names, Unix permissions (644 files, 755 folders), `now` as the date of
+ * every file. The date must be real: LiteSpeed keeps serving its old compressed copy of a page
+ * until the date of the file changes, and browsers compare it too.
+ */
+function zip(entries, now) {
+  // The first pair is in local time, as the format demands. The extra field repeats it in UTC, which unzip prefers.
+  const TIME = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+  const DATE = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+  const utc = Buffer.from([0x55, 0x54, 5, 0, 1, 0, 0, 0, 0]);
+  utc.writeUInt32LE(Math.floor(now.getTime() / 1000), 5);
   const body = [];
   const directory = [];
   let offset = 0;
@@ -54,17 +83,19 @@ function zip(entries) {
     common.writeUInt16LE(20, 0);
     common.writeUInt16LE(0x0800, 2);
     common.writeUInt16LE(stored ? 0 : 8, 4);
+    common.writeUInt16LE(TIME, 6);
     common.writeUInt16LE(DATE, 8);
     common.writeUInt32LE(crc32(data), 10);
     common.writeUInt32LE(bytes.length, 14);
     common.writeUInt32LE(data.length, 18);
     common.writeUInt16LE(label.length, 22);
-    body.push(Buffer.from("PK\x03\x04", "latin1"), common, label, bytes);
+    common.writeUInt16LE(utc.length, 24);
+    body.push(Buffer.from("PK\x03\x04", "latin1"), common, label, utc, bytes);
     const extra = Buffer.alloc(14);
     extra.writeUInt32LE(((folder ? 0o40755 : 0o100644) << 16 >>> 0) + (folder ? 0x10 : 0), 6);
     extra.writeUInt32LE(offset, 10);
-    directory.push(Buffer.from("PK\x01\x02\x14\x03", "latin1"), common, extra, label);
-    offset += 4 + 26 + label.length + bytes.length;
+    directory.push(Buffer.from("PK\x01\x02\x14\x03", "latin1"), common, extra, label, utc);
+    offset += 4 + 26 + label.length + utc.length + bytes.length;
   }
   const central = Buffer.concat(directory);
   const end = Buffer.alloc(22);
@@ -81,5 +112,5 @@ const entries = files.map((f) => {
   return { name: folder ? `${f}/` : f, folder, data: folder ? Buffer.alloc(0) : readFileSync(join(out, f)) };
 });
 mkdirSync(dirname(target), { recursive: true });
-writeFileSync(target, zip(entries));
+writeFileSync(target, zip(entries, new Date()));
 console.log(`${target} (${(statSync(target).size / 1e6).toFixed(2)} MB, ${entries.filter((e) => !e.folder).length} files)`);
